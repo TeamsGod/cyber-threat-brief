@@ -2527,8 +2527,9 @@ footer{color:var(--mute);font-family:"JetBrains Mono",monospace}
 }
 </script>
 <script>
-{
-const D=JSON.parse(document.getElementById('data').textContent);
+(async()=>{
+let D;
+try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json()}catch(e){D=JSON.parse(document.getElementById('data').textContent)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 $('stamp').textContent=D.generated;
@@ -2598,7 +2599,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!srcDb)return;
   unsub=srcDb.collection('sources').onSnapshot(snap=>{got=true;clearTimeout(tm);if(msg.textContent.startsWith('Could not load'))msg.textContent='';renderCustom([...snap.docs].sort((a,b)=>((a.data()||{}).name||'').localeCompare((b.data()||{}).name||'')))},err=>{got=true;clearTimeout(tm);msg.className='smsg err';msg.textContent='Could not load the team source list.'});
 })();
 $('foot').textContent=`Generated ${D.generated} from public security news and CISA KEV. CVSS and counts are as reported by the cited sources; confirm against vendor advisories before change approval.`;
-}
+})();
 </script>
 </body>
 </html>

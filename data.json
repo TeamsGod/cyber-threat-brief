@@ -1,11 +1,11 @@
 {
- "date": "2026-12-13",
- "generated": "Sunday 13 December 2026, 06:55 CET",
- "headline": "Three KEV deadlines land today: finish the IIS out-of-band patch, FortiManager and TeamCity before Monday",
- "lede": "A quiet weekend in news terms, but nothing from this week has cooled: NemesIIS keys stolen before patching still give attackers a way back in, and the Exchange OWA zero-day still has no fix. CISA deadlines for the second IIS flaw, FortiManager and the newly listed JetBrains TeamCity build-agent hijack all fall today, while Citrix, WatchGuard and Apache shipped critical fixes that are not yet exploited.",
+ "date": "2026-12-14",
+ "generated": "Monday 14 December 2026, 07:10 CET",
+ "headline": "Patch or pull exposed Vite dev servers today, and confirm the IIS, FortiManager and TeamCity fixes whose KEV deadlines passed yesterday",
+ "lede": "A quiet weekend added no new Microsoft emergency, but the backlog is unforgiving: the Vite dev-server flaw used to drop Havoc implants hits its CISA deadline today, and anything still unpatched for the out-of-band IIS bug, FortiManager or TeamCity is now past the federal cut-off. The Exchange OWA zero-day still has no fix, and NemesIIS machine keys stolen before patching remain the biggest persistence risk going into the work week.",
  "figs": [
   [
-   "8",
+   "9",
    "patch-today items"
   ],
   [
@@ -13,8 +13,8 @@
    "exploited flaws tracked"
   ],
   [
-   "3",
-   "KEV deadlines today"
+   "1",
+   "KEV deadline today"
   ],
   [
    "1",
@@ -22,22 +22,6 @@
   ]
  ],
  "timeline": [
-  [
-   "Dec 6",
-   "x",
-   "Microsoft discloses exploited Exchange OWA spoofing zero-day CVE-2026-145693; mitigation only.",
-   "Any on-prem Exchange user who opens a crafted email in OWA can have their mailbox read and used to send mail. With no patch, only the mitigation protects you.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html"
-    ],
-    [
-     "Kapitan Hack",
-     "https://kapitanhack.pl/nowy-zero-day-w-microsoft-exchange-luka-cve-2026-145693-jest-aktywnie-wykorzystywana-a-poprawki-nie-ma/"
-    ]
-   ]
-  ],
   [
    "Dec 7",
    "d",
@@ -113,7 +97,7 @@
   [
    "Dec 11",
    "x",
-   "Microsoft's out-of-band IIS fix (CVE-2026-105519) lands. CISA adds FortiManager, PAN-OS SAML and JetBrains TeamCity to KEV. Google discloses Plume Castle's SharePoint zero-day and NetScaler bootkit; Citrix ships six critical NetScaler fixes.",
+   "Microsoft's out-of-band IIS fix (CVE-2026-105519) lands. CISA adds FortiManager, PAN-OS SAML, JetBrains TeamCity and the exploited Vite dev-server flaw to KEV. Google discloses Plume Castle's SharePoint zero-day and NetScaler bootkit; Citrix ships six critical NetScaler fixes.",
    "A second exploited IIS flaw means the December rollup alone is not enough. Plume Castle shows that SharePoint and NetScaler compromises can lead to Domain Admin and persist through firmware upgrades.",
    [
     [
@@ -125,8 +109,8 @@
      "https://securityaffairs.com/205223/hacking/u-s-cisa-adds-jetbrains-teamcity-fortinet-and-palo-alto-networks-pan-os-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
     ],
     [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
+     "Security Affairs",
+     "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
     ]
    ]
   ],
@@ -149,20 +133,36 @@
   [
    "Dec 13",
    "d",
-   "TODAY: CISA KEV deadline for IIS CVE-2026-105519, FortiManager/FortiAnalyzer CVE-2026-147577 and JetBrains TeamCity CVE-2026-136858.",
-   "All three are reachable without credentials. If any is still open on Monday morning, treat the host as possibly compromised and hunt before you patch.",
+   "CISA KEV deadline passed for IIS CVE-2026-105519, FortiManager/FortiAnalyzer CVE-2026-147577 and JetBrains TeamCity CVE-2026-136858. StormBamboo phishing with Nepal-Tibet flood lures reported.",
+   "All three are reachable without credentials, so any host still unpatched this morning should be hunted for compromise before it is patched.",
    [
     [
      "Security Affairs",
      "https://securityaffairs.com/205223/hacking/u-s-cisa-adds-jetbrains-teamcity-fortinet-and-palo-alto-networks-pan-os-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
     ],
     [
-     "SecurityWeek",
-     "https://www.securityweek.com/microsoft-ships-out-of-band-fix-for-another-exploited-iis-flaw/"
-    ],
-    [
      "BleepingComputer",
      "https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 14",
+   "d",
+   "TODAY: CISA KEV deadline for Vite dev server CVE-2026-140097, exploited to deploy Havoc C2 implants.",
+   "Any Vite dev server reachable from the internet can be taken over without a login. Developer laptops and preview environments are the usual blind spot, so find and close them today.",
+   [
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
     ]
    ]
   ],
@@ -240,7 +240,7 @@
    "Microsoft",
    8.1,
    1,
-   "Exploited zero-day; out-of-band fix Dec 10; KEV due TODAY (Dec 13)",
+   "Exploited zero-day; out-of-band fix Dec 10; KEV deadline passed Dec 13",
    "Apply the out-of-band Windows and .NET update and restart; Azure WAF rules until patched",
    "Endpoints protected by Forms authentication and config-based access rules can be reached on unpatched servers, leading to code execution on the web server.",
    [
@@ -319,7 +319,7 @@
    "Fortinet",
    9.6,
    1,
-   "Exploited; unauthenticated RCE; KEV due TODAY (Dec 13)",
+   "Exploited; unauthenticated RCE; KEV deadline passed Dec 13",
    "Upgrade to 7.6.9 or 8.0.3; restrict the admin interface to admin IPs; check Fortinet's IoCs",
    "Unauthenticated code execution on the management server that controls your Fortinet estate, making it a single point of compromise for every managed device.",
    [
@@ -344,7 +344,7 @@
    "JetBrains",
    9.1,
    1,
-   "Exploitation attempts since Dec 3 (watchTowr); on KEV, due TODAY (Dec 13); JetBrains says no confirmed exploitation",
+   "Exploitation attempts since Dec 3 (watchTowr); KEV deadline passed Dec 13; JetBrains says no confirmed exploitation",
    "Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or install the security patch plugin; restrict /app/agents to known agent IPs; check teamcity-server.log for agent token mismatches",
    "An unauthenticated attacker who guesses an agent ID can impersonate a build agent, receive its jobs and the secrets passed to them, and return tampered artifacts that run in later builds: a direct CI/CD supply-chain path.",
    [
@@ -401,6 +401,27 @@
     [
      "CSO Online",
      "https://www.csoonline.com/article/4259511/ciscos-medium-severity-email-gateway-flaws-combine-into-a-critical-root-access-threat.html"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "CVE-2026-140097",
+   "Vite dev server (module ID escaping)",
+   "Vite",
+   9.1,
+   1,
+   "Exploited; on KEV since Dec 11, due TODAY (Dec 14); disclosed Nov 30",
+   "Update Vite in every project; find dev servers exposed beyond localhost (--host) and shut them; hunt for cellbudget.exe and Havoc beacons",
+   "Unauthenticated HTTP requests to an exposed dev server bypass its file restrictions and run commands. Unit 42 traced a chain ending in a Havoc implant whose C2 traffic mimics Kubernetes API calls, plus a kernel driver dropper.",
+   [
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
     ]
    ]
   ],
@@ -642,23 +663,6 @@
   ],
   [
    "P1",
-   "CVE-2026-140097",
-   "Vite dev server",
-   "Vite",
-   9.1,
-   1,
-   "Exploited; fix released in November",
-   "Update Vite; never expose dev servers to the internet",
-   "Exposed dev servers allow file reads and remote code execution; attackers are using it to install the Havoc C2 implant.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
-    ]
-   ]
-  ],
-  [
-   "P1",
    "CVE-2026-52910",
    "Linux kernel cBPF reuseport (4.5 to 7.1-rc2)",
    "Linux",
@@ -859,19 +863,26 @@
   "note": "Tallies differ by source: BleepingComputer counts 1,541 flaws and Security Boulevard 1,323 with 102 critical. Bars are to scale.",
   "list": [
    "<b>Exchange on-prem is the weak spot.</b> CVE-2026-145693 is exploited and unpatched (Exchange Online is not affected); keep the mitigation in place, and install KB5133455 for the two zero-click RCEs.",
-   "<b>IIS front ends: three layers.</b> December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519, KEV due today) and the cumulative update (IIS2Bleed). Rotate machine keys on anything exposed before patching.",
+   "<b>IIS front ends: three layers.</b> December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519, KEV deadline passed Dec 13) and the cumulative update (IIS2Bleed). Rotate machine keys on anything exposed before patching.",
    "<b>Hybrid identity.</b> Entra Connect Syncjacking lets an attacker with on-prem rights take over a privileged cloud account: treat sync servers as Tier 0.",
    "<b>Azure APIM Classic.</b> No patch to install, but rotate stored secrets if you ran exposed Classic tiers.",
    "<b>Known issue: Exchange SU.</b> Admins report Exchange services left disabled after installing the December SU; check services post-install. Exchange Online's hybrid report wrongly flags build 15.2.2562.58 as outdated, which Microsoft calls a service-side bug.",
-   "<b>Known issue: Windows Hello.</b> KB5135566 stops some users signing in with Windows Hello; plan helpdesk capacity before mass rollout."
+   "<b>Known issue: Windows Hello.</b> KB5135566 stops some users signing in with Windows Hello; plan helpdesk capacity before mass rollout.",
+   "<b>Entra: new resource policy.</b> Microsoft Entra added an option that lets admins block unwanted changes to identity resources; worth evaluating for Tier 0 objects such as sync and break-glass accounts."
   ]
  },
  "stories": [
   [
    "Supply chain",
-   "TeamCity build-agent hijack joins KEV",
-   "CISA listed JetBrains TeamCity CVE-2026-136858 with a deadline of today; watchTowr saw attempts a day after disclosure. Hijacked agents leak build secrets and can poison artifacts.",
-   "https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents"
+   "Exploited Vite flaw hits its KEV deadline today",
+   "CISA gave agencies until 14 December to fix CVE-2026-140097; attackers use exposed Vite dev servers to plant Havoc implants hidden in steganographic data tables.",
+   "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
+  ],
+  [
+   "Espionage",
+   "StormBamboo phishes with Nepal-Tibet flood lures",
+   "A China-linked group sent flood-themed lures to more than 200 targets to install the Sliver implant, a reminder that open-source C2 is common in state campaigns.",
+   "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html"
   ],
   [
    "Microsoft",
@@ -916,12 +927,6 @@
    "https://securityaffairs.com/205293/cyber-crime/operation-checkmate-disrupts-chaos-ransomware-network-linked-to-670-victims.html"
   ],
   [
-   "Crypto",
-   "Ledger SDK randomness flaw exposes private keys",
-   "Taproot accounts signed with older Bitcoin app versions and seven other apps are at risk; users should update and move funds.",
-   "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
-  ],
-  [
    "AI threats",
    "AI-assisted attacks hit US unemployment systems",
    "At least 17 states were targeted and several portals remain offline, adding to FBI warnings about agentic intrusion frameworks.",
@@ -930,8 +935,12 @@
  ],
  "steps": [
   [
-   "Close today's three KEV items",
-   "Confirm the out-of-band IIS update, FortiManager 7.6.9/8.0.3 and TeamCity 2026.1.7/2026.2.3/2026.3 are installed. Defender XDR: DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-105519\",\"CVE-2026-147577\",\"CVE-2026-136858\")."
+   "Close the KEV backlog, Vite first",
+   "Vite is due today; the IIS out-of-band update, FortiManager 7.6.9/8.0.3 and TeamCity 2026.1.7/2026.2.3/2026.3 were due yesterday. Defender XDR: DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-140097\",\"CVE-2026-105519\",\"CVE-2026-147577\",\"CVE-2026-136858\")."
+  ],
+  [
+   "Find exposed Vite dev servers",
+   "Look for node processes listening beyond localhost on Vite's default port 5173 and for cellbudget.exe. Defender XDR: DeviceNetworkEvents | where ActionType == \"ListeningConnectionCreated\" and LocalPort == 5173 and LocalIP !in (\"127.0.0.1\",\"::1\"); DeviceProcessEvents | where FileName =~ \"cellbudget.exe\"."
   ],
   [
    "Hunt for NemesIIS on every IIS host",
@@ -948,10 +957,6 @@
   [
    "Verify the Exchange OWA mitigation",
    "Confirm the CVE-2026-42897 mitigation rule is active on every Exchange server after the December SU, and that Exchange services restarted cleanly."
-  ],
-  [
-   "Lock down Entra Connect and APIM",
-   "Restrict local admins on sync servers, alert on sync-account changes, and rotate Azure APIM Classic named values and HCP Terraform tokens."
   ]
  ],
  "sources": [
@@ -1062,6 +1067,66 @@
   [
    "Security Affairs: Czech Interior Ministry attack",
    "https://securityaffairs.com/205379/hacking/czech-interior-ministry-shuts-down-systems-after-serious-cyberattack.html"
+  ],
+  [
+   "Security Affairs: CISA adds Vite flaw to KEV",
+   "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
+  ],
+  [
+   "The Hacker News: Vite flaw exploited to deploy Havoc",
+   "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+  ],
+  [
+   "The Hacker News: StormBamboo Nepal-Tibet flood lures",
+   "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html"
+  ],
+  [
+   "Help Net Security: Entra resource policy",
+   "https://www.helpnetsecurity.com/2026/12/11/microsoft-entra-resource-policy/"
+  ],
+  [
+   "AI-assisted attacks hit US unemployment systems",
+   "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/"
+  ],
+  [
+   "BleepingComputer",
+   "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
+  ],
+  [
+   "Certum, AmRest and Wizz Air disclose incidents",
+   "https://sekurak.pl/cyberatak-na-certum-zapewniajacej-m-in-uslugi-potwierdzajacej-tozsamosc-w-internecie/"
+  ],
+  [
+   "Cisco Talos",
+   "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
+  ],
+  [
+   "Emperador kills EDR with a custom driver tool",
+   "https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/"
+  ],
+  [
+   "HashiCorp confirms HCP Terraform customer impact",
+   "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+  ],
+  [
+   "Huntress",
+   "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+  ],
+  [
+   "Operation Checkmate dismantles Chaos ransomware",
+   "https://securityaffairs.com/205293/cyber-crime/operation-checkmate-disrupts-chaos-ransomware-network-linked-to-670-victims.html"
+  ],
+  [
+   "SC Media",
+   "https://www.scworld.com/news/critical-microsoft-iis-flaw-disclosed-and-exploited-within-24-hours"
+  ],
+  [
+   "SC Media",
+   "https://www.scworld.com/news/microsoft-exchange-server-flaw-added-to-cisa-exploited-list"
+  ],
+  [
+   "The Hacker News",
+   "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
   ]
  ],
  "news": [
@@ -1176,14 +1241,6 @@
    "Białoruskie grupy APT przechodzą od wywiadu do sabotażu",
    "ESET reports FrostyNeighbor wiping disks at a Ukrainian transport firm (sponsored article).",
    "https://niebezpiecznik.pl/post/bialoruskie-grupy-apt-przechodza-od-wywiadu-do-sabotazu-raport-eset/"
-  ],
-  [
-   "2026-12-05",
-   "pl",
-   "Zaufana Trzecia Strona",
-   "Weekendowa lektura #705",
-   "Weekly roundup: Oh My Hack 2026, Palantir and the Polish army, and the BreachForums database leak.",
-   "https://zaufanatrzeciastrona.pl/post/weekendowa-lektura-odcinek-705-2026-12-05-bierzcie-i-czytajcie/"
   ],
   [
    "2026-12-11",
@@ -2024,6 +2081,150 @@
    "Threat actors use AI-assisted framework to target Linux systems",
    "Microsoft tracks the CyberStrikeAI framework in attacks on Linux hosts.",
    "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+  ],
+  [
+   "2026-12-13",
+   "news",
+   "The Hacker News",
+   "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
+   "StormBamboo sent disaster-themed phishing to deliver the open-source Sliver implant to more than 200 targets.",
+   "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html"
+  ],
+  [
+   "2026-12-13",
+   "news",
+   "Security Affairs",
+   "U.S. CISA adds Vite flaw to its Known Exploited Vulnerabilities catalog",
+   "CISA listed the exploited Vite dev-server flaw CVE-2026-140097 with a 14 December federal deadline.",
+   "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
+  ],
+  [
+   "2026-12-12",
+   "news",
+   "BleepingComputer",
+   "EVE Online data breach exposes players' real-world identities",
+   "The game's developer says an intruder could link in-game characters to the real people behind them.",
+   "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/"
+  ],
+  [
+   "2026-12-12",
+   "news",
+   "BleepingComputer",
+   "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+   "An experiment lured AI attack agents testing an AWS environment into burning time and tokens on video games.",
+   "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/"
+  ],
+  [
+   "2026-12-11",
+   "news",
+   "SecurityWeek",
+   "GitHub Confirms Customer Data Stolen in May Cyberattack",
+   "A third-party review found customer names, business contacts and account details in some of the 4,300 copied internal repos.",
+   "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/"
+  ],
+  [
+   "2026-12-11",
+   "news",
+   "SecurityWeek",
+   "Intel's Etherscape Attack Turns Network Cards Into a VM Escape Route",
+   "Intel researchers showed a malicious cloud tenant escaping into the host kernel through network card drivers.",
+   "https://www.securityweek.com/intels-etherscape-attack-turns-network-cards-into-a-vm-escape-route/"
+  ],
+  [
+   "2026-12-11",
+   "news",
+   "SecurityWeek",
+   "In Other News: Cyber Command Hack, Celebrity Passports Exposed, Chinese Car Ban",
+   "Weekly roundup including a dating-site breach, a Changi Airport intrusion and new Mac malware.",
+   "https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/"
+  ],
+  [
+   "2026-12-11",
+   "news",
+   "Help Net Security",
+   "Microsoft Entra gives admins a way to block unwanted identity changes",
+   "A new Entra policy option lets administrators lock identity resources against unwanted modification.",
+   "https://www.helpnetsecurity.com/2026/12/11/microsoft-entra-resource-policy/"
+  ],
+  [
+   "2026-12-11",
+   "news",
+   "The Hacker News",
+   "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
+   "Citizen Lab found Paragon spyware repeatedly on the phone, with persistence that outlasts reboots and updates.",
+   "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html"
+  ],
+  [
+   "2026-12-11",
+   "news",
+   "The Hacker News",
+   "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories",
+   "The May supply-chain intrusion exposed operational and admin data tied to enterprise customers.",
+   "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+  ],
+  [
+   "2026-12-11",
+   "news",
+   "CSO Online",
+   "Palo Alto Networks fixes actively exploited flaw in PAN-OS firewalls",
+   "Malformed SAML responses sent repeatedly can crash vulnerable firewalls; a fix is out.",
+   "https://www.csoonline.com/article/4259711/palo-alto-networks-fixes-actively-exploited-flaw-in-pan-os-firewalls.html"
+  ],
+  [
+   "2026-12-11",
+   "news",
+   "CSO Online",
+   "Unpatched orjson flaws expose Python apps to code execution and forged tokens",
+   "Researchers went public after the maintainer ignored reports, leaving the Python JSON library unpatched.",
+   "https://www.csoonline.com/article/4259694/unpatched-orjson-flaws-expose-python-apps-to-code-execution-and-forged-tokens.html"
+  ],
+  [
+   "2026-12-11",
+   "news",
+   "The Record",
+   "Key cyber nominees clear Senate panel but face hurdles to confirmation",
+   "Nominees for national cyber director and CISA leadership advanced in committee.",
+   "https://therecord.media/key-cyber-nominees-clear-senate-panel"
+  ],
+  [
+   "",
+   "news",
+   "CyberScoop",
+   "CISA approved cyber tools for agencies without proper testing, watchdog finds",
+   "An inspector general says CISA cleared security tools for federal use without adequate testing.",
+   "https://fedscoop.com/cisa-cyber-testing-fail-inspector-general-report/"
+  ],
+  [
+   "",
+   "news",
+   "CyberScoop",
+   "Cyber experts, Democrats accuse feds of being asleep at the wheel on AI hacks",
+   "A House hearing criticised federal readiness for AI-enabled attacks on critical infrastructure.",
+   "https://cyberscoop.com/house-homeland-security-hearing-ai-enabled-hacking-cisa-critical-infrastructure/"
+  ],
+  [
+   "2026-12-07",
+   "news",
+   "Risky Bulletin",
+   "Risky Bulletin: AI labs broke P256 cryptography—because tech firms are rushing to drop it",
+   "Newsletter on claims that AI labs broke P-256, plus breaches at Woolworths and DoorDash.",
+   "https://news.risky.biz/risky-bulletin-ai-labs-broke-p256-cryptography-because-tech-firms-are-rushing-to-drop-it/"
+  ],
+  [
+   "",
+   "news",
+   "Infosecurity Magazine",
+   "Microsoft 365 Outage Set to Ramp up Security Risks to Organizations",
+   "Experts warn that a Microsoft 365 outage creates openings for phishing and outage-themed scams.",
+   "https://www.infosecurity-magazine.com/news/microsoft-365-outage-security/"
+  ],
+  [
+   "2026-12-01",
+   "pl",
+   "Zaufana Trzecia Strona",
+   "Killnet od środka - pieniądze, ambicje i konflikty pod szyldem haktywizmu",
+   "A look inside the pro-Russian Killnet group: its commercial botnet roots, money disputes and rivalries.",
+   "https://zaufanatrzeciastrona.pl/post/killnet-od-srodka-pieniadze-ambicje-i-konflikty-pod-szyldem-haktywizmu/"
   ]
  ],
  "feeds": [

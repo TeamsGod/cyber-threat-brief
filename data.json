@@ -1,47 +1,27 @@
 {
- "date": "2026-12-15",
- "generated": "Tuesday 15 December 2026, 06:44 CET",
- "headline": "Confirm every IIS server is patched, rebooted and has fresh machine keys: NemesIIS break-ins now end in ransomware",
- "lede": "Sophos and Huntress report NemesIIS intrusions turning into Weaxor and .sorry ransomware, in one case about 22 hours after the initial exploit, and servers returned to service unpatched were hit again within 5 to 15 minutes. Two exploited products still have no fix: Exchange on-prem (OWA) and Mitel MiCollab / MiVB SVI. We found no new CISA KEV entry since 11 December, but every three-day deadline from last week has now passed, Vite included.",
+ "date": "2026-12-16",
+ "generated": "Wednesday 16 December 2026, 06:44 CET",
+ "headline": "A self-spreading worm is now hunting unpatched IIS servers: close out NemesIIS today, then patch vCenter before Friday",
+ "lede": "ESET has found NemesIIS Autohunt, a worm that scans the internet for vulnerable IIS servers and infects them without an operator. CISA added two exploited flaws on 15 December, VMware vCenter and ONLYOFFICE Workspace, both due on 18 December. A critical NetScaler SVM flaw patched last week is now reported as exploited, while Exchange on-prem (OWA) and Mitel MiCollab still have no fix.",
  "figs": [
   [
-   "10",
+   "14",
    "patch-today items"
   ],
   [
-   "19",
+   "26",
    "exploited issues tracked"
   ],
   [
-   "3,395",
-   "servers hit by NemesIIS (Huntress, 12 Dec)"
+   "18 Dec",
+   "federal deadline for vCenter and ONLYOFFICE"
   ],
   [
    "2",
-   "exploited flaws with no patch"
+   "patch-today products with no patch (Exchange, Mitel)"
   ]
  ],
  "timeline": [
-  [
-   "Dec 8",
-   "p",
-   "Patch Tuesday: 1,329 Microsoft CVEs including NemesIIS, Exchange and SharePoint RCEs. Ivanti fixes CVSS 10 ITSM RCE. SAP fixes 24 flaws.",
-   "A record-sized release means patch testing takes longer, while attackers reverse-engineer the fixes within hours. Critical Exchange, SharePoint and IIS bugs are the most likely to be weaponised first.",
-   [
-    [
-     "SecurityOnline",
-     "https://securityonline.info/december-2026-patch-tuesday/"
-    ],
-    [
-     "Cisco Talos",
-     "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
-    ],
-    [
-     "BleepingComputer",
-     "https://bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw"
-    ]
-   ]
-  ],
   [
    "Dec 9",
    "x",
@@ -191,30 +171,118 @@
    ]
   ],
   [
-   "Dec 15",
+   "Dec 14",
    "x",
-   "TODAY: No KEV deadline falls today, but NemesIIS is now a ransomware entry point, and the Exchange OWA and Mitel MiCollab flaws are exploited with no patch available.",
-   "A web server with only a cryptominer on it may be hours from encryption. Treat any NemesIIS hit as a possible ransomware precursor, and keep the Exchange and Mitel mitigations in place.",
+   "Microsoft details a supply-chain attack through the updater of DEUTZ SerDia engine-diagnostic software, probably run by an AI attack framework.",
+   "Over a thousand devices in hundreds of companies received a credential stealer from a trusted updater. It matters to us only if workshop, fleet or generator service laptops run SerDia, but then every credential on them is at risk.",
    [
     [
-     "Help Net Security",
-     "https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/"
+     "Microsoft",
+     "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
     ],
     [
      "SecurityWeek",
-     "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+     "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+    ]
+   ]
+  ],
+  [
+   "Dec 15",
+   "x",
+   "ESET details NemesIIS Autohunt, a worm that finds and infects vulnerable IIS servers on its own. Trend Micro confirms partner portal data leaked after a NemesIIS attack.",
+   "Exploitation no longer needs anyone to pick a target, so any reachable unpatched IIS server should be expected to be found. Patched hosts still need a compromise check and new machine keys.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
     ],
     [
      "The Hacker News",
-     "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"
+     "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+    ],
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/205642/cyber-crime/trend-micro-confirms-partner-portal-leak-after-nemesiis-attack.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 15",
+   "x",
+   "CISA adds VMware vCenter CVE-2026-123903 and ONLYOFFICE Workspace CVE-2026-142119 to KEV. Defused Cyber reports a suspected AI agent exploiting NetScaler SVM CVE-2026-141110.",
+   "All three can be exploited without a login and sit on management or collaboration servers. In the reported vCenter case the attacker took the SSO signing key, which stays useful after patching.",
+   [
+    [
+     "SecurityOnline",
+     "https://securityonline.info/cisa-kev-catalog-vmware-vcenter-onlyoffice/"
+    ],
+    [
+     "Cyber Security News",
+     "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 16",
+   "x",
+   "TODAY: No KEV deadline falls today, but the Acronis plugin is due tomorrow and vCenter and ONLYOFFICE on Friday. The NemesIIS worm is active, and Exchange OWA and Mitel MiCollab remain exploited with no patch.",
+   "Two working days is little time for a vCenter update, so plan the window today. Until it is done, limit vCenter and NetScaler management access to admin networks.",
+   [
+    [
+     "SecurityOnline",
+     "https://securityonline.info/cisa-kev-catalog-vmware-vcenter-onlyoffice/"
+    ],
+    [
+     "SC Media",
+     "https://www.scworld.com/news/nemesiis-autohunt-worm-targets-servers-in-more-than-100-plus-countries"
+    ],
+    [
+     "Help Net Security",
+     "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/"
+    ]
+   ]
+  ],
+  [
+   "Dec 17",
+   "d",
+   "CISA KEV deadline for the Acronis Backup plugin for cPanel/WHM and Plesk, CVE-2026-87887.",
+   "Limited, targeted attacks on cPanel/WHM servers are confirmed. It matters to us only if we, or a hosting provider we use, run these plugins.",
+   [
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/204669/hacking/u-s-cisa-adds-acronis-backup-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 18",
+   "d",
+   "CISA KEV deadline for VMware vCenter CVE-2026-123903 and ONLYOFFICE Workspace CVE-2026-142119.",
+   "Both are CVSS 9.8 with no login needed. Broadcom lists no workaround for vCenter, so patching is the only real fix.",
+   [
+    [
+     "SecurityOnline",
+     "https://securityonline.info/cisa-kev-catalog-vmware-vcenter-onlyoffice/"
+    ],
+    [
+     "Cyber Security News",
+     "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/"
+    ],
+    [
+     "Kudelski Security",
+     "https://kudelskisecurity.com/research/vmware-vcenter-authentication-bypass-in-vmware-directory-service---critical"
     ]
    ]
   ],
   [
    "Dec 23",
    "d",
-   "CISA KEV deadline for F5 AI Guardrails CVE-2026-144435.",
-   "Lower urgency: exploitation needs admin rights and private workflow URLs enabled, but it is confirmed in the wild.",
+   "CISA KEV deadline for F5 AI Guardrails CVE-2026-144435 and WhatsApp for Android CVE-2026-23871.",
+   "Lower urgency: the F5 flaw needs admin rights and private workflow URLs enabled, and the WhatsApp flaw leaks IP addresses. Both are confirmed as exploited.",
    [
     [
      "SC Media",
@@ -241,6 +309,22 @@
      "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/"
     ]
    ]
+  ],
+  [
+   "Jan 13",
+   "d",
+   "End of updates for Windows Server 2016 and Windows 10 Enterprise LTSC 2021, unless covered by paid ESU.",
+   "The January 2027 security update is the last one. After that, a flaw like NemesIIS would stay open on these machines, so plan their replacement or ESU now.",
+   [
+    [
+     "Windows message center",
+     "https://learn.microsoft.com/en-us/windows/release-health/windows-message-center"
+    ],
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/"
+    ]
+   ]
   ]
  ],
  "queue": [
@@ -251,25 +335,25 @@
    "Microsoft",
    9.8,
    1,
-   "Mass exploitation since Dec 8-9; used in ransomware; KEV deadline passed Dec 12",
-   "Install December .NET Framework updates and confirm the reboot (vulnerable code stays loaded until restart); rotate ASP.NET machine keys on any host exposed before patching; take Server 2012/2012 R2 off the internet and rebuild if hit",
-   "One unauthenticated HTTP request runs code on IIS servers hosting ASP.NET apps. Huntress counts at least 3,395 servers hit; intrusions now lead to Weaxor and .sorry ransomware and EDR killers, and stolen machine keys keep attackers in after the patch.",
+   "Mass exploitation since Dec 9; self-spreading worm since this week; used in ransomware; KEV deadline passed Dec 12",
+   "Install December .NET Framework updates and confirm the reboot; rotate ASP.NET machine keys on any host exposed before patching; look for a hidden local admin named nmsadm and web shells in application roots; restrict access to anything you cannot patch",
+   "One unauthenticated HTTP request runs code on IIS servers hosting ASP.NET apps. The Autohunt worm now finds targets by itself, and ThreatDown saw one intrusion go from first request to Weaxor ransomware in 57 seconds. Stolen machine keys keep attackers in after the patch.",
    [
     [
-     "Help Net Security",
-     "https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/"
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
     ],
     [
-     "SecurityWeek",
-     "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+    ],
+    [
+     "SC Media",
+     "https://www.scworld.com/news/nemesiis-autohunt-worm-targets-servers-in-more-than-100-plus-countries"
     ],
     [
      "Huntress",
      "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
-    ],
-    [
-     "Unit 42",
-     "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
     ],
     [
      "Microsoft",
@@ -318,9 +402,17 @@
    9.3,
    1,
    "Exploited; no permanent fix found as of this brief; December Exchange SU does not fix it; KEV due date was Dec 10",
-   "Keep the CVE-2026-42897 mitigation in place on every on-prem server; watch the MSRC advisory",
-   "A crafted email runs script in the victim's OWA session when viewed, so the attacker can read and send mail as that user. Exchange Online is not affected.",
+   "Confirm the CVE-2026-42897 mitigation with the Exchange Health Checker on every on-prem server. The automatic route (EM Service) needs the June 2026 update or later; otherwise run the latest EOMT. Do not open OWA in IE mode, which the mitigation does not cover",
+   "A crafted email runs script in the victim's OWA session when viewed, so the attacker can read and send mail as that user. Exchange Online is not affected; Exchange 2016 and 2019 are out of support and should be treated as permanently vulnerable.",
    [
+    [
+     "Help Net Security",
+     "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/"
+    ],
+    [
+     "Microsoft Exchange Team",
+     "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442"
+    ],
     [
      "Kapitan Hack",
      "https://kapitanhack.pl/nowy-zero-day-w-microsoft-exchange-luka-cve-2026-145693-jest-aktywnie-wykorzystywana-a-poprawki-nie-ma/"
@@ -328,14 +420,6 @@
     [
      "SC Media",
      "https://www.scworld.com/news/microsoft-exchange-server-flaw-added-to-cisa-exploited-list"
-    ],
-    [
-     "Microsoft Exchange Team",
-     "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442"
-    ],
-    [
-     "CISA KEV weekly summary",
-     "https://www.squaredtech.co/exploited-vulnerabilities-this-week-12-new-cisa-kev-entries-dec-713"
     ]
    ]
   ],
@@ -357,6 +441,81 @@
     [
      "SC Media",
      "https://www.scworld.com/news/cisa-flags-exploited-microsoft-azure-api-management-flaw"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "CVE-2026-123903",
+   "VMware vCenter Server 7.0 to 9.1 (VMware Directory Service), also in Cloud Foundation",
+   "Broadcom",
+   9.8,
+   1,
+   "Exploited; added to KEV Dec 15; KEV due Dec 18; no workaround",
+   "Update to 9.1.2, 9.0.2.0300 or 8.0 U3m (Cloud Foundation 5.x: 5.2.5); for 7.0 contact Broadcom Support. If vCenter was reachable from untrusted networks, also replace the STS signing certificate, reset credentials and remove unknown SSO administrators",
+   "Anyone with network access to vCenter can act as an SSO administrator without a password and so control every virtual machine. In the case reported by Hive Pro the attacker stole the token signing key and added an admin account, and neither goes away with the patch.",
+   [
+    [
+     "SecurityOnline",
+     "https://securityonline.info/cisa-kev-catalog-vmware-vcenter-onlyoffice/"
+    ],
+    [
+     "Cyber Security News",
+     "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/"
+    ],
+    [
+     "Kudelski Security",
+     "https://kudelskisecurity.com/research/vmware-vcenter-authentication-bypass-in-vmware-directory-service---critical"
+    ],
+    [
+     "explainx (Hive Pro case)",
+     "https://explainx.ai/blog/vmware-vcenter-cve-2026-123903-ai-assisted-attacker-sso-key-69-seconds-cisa-kev-december-2026"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "CVE-2026-141110",
+   "Citrix NetScaler SVM (management of SDX appliances)",
+   "Citrix",
+   9.4,
+   1,
+   "Exploitation reported Dec 15 by Defused Cyber; not listed in KEV in the sources we could read; public PoC",
+   "Upgrade the SVM to 14.1-73.64 or 13.1-64.43, separately from the ADC instances; limit the SVM interface to admin networks; review it for copied configs and bind shells",
+   "An attacker who can reach the SVM management interface gets past login. In the reported case a suspected AI agent spent about six hours stealing configurations and opening shells; stolen configs can expose secrets for the whole remote-access edge.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+    ],
+    [
+     "SecurityOnline",
+     "https://securityonline.info/citrix-netscaler-security-update-cve-2026-141122/"
+    ],
+    [
+     "Precursor Security",
+     "https://www.precursorsecurity.com/blog/citrix-netscaler-14-critical-vulnerabilities-december-2026"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "CVE-2026-142119",
+   "ONLYOFFICE Workspace / Community Server on Linux, before 12.9.0",
+   "ONLYOFFICE",
+   9.8,
+   1,
+   "Exploited since October; added to KEV Dec 15; KEV due Dec 18",
+   "Upgrade to 12.9.0 or later; if that must wait, turn on ViewState MAC with a unique machineKey and put the portal behind a VPN; check for POST requests to /Auth.aspx with an oversized __VIEWSTATE",
+   "The login page accepts unsigned ViewState data, so an unauthenticated attacker can run commands on the document server. One confirmed intrusion left a reverse SSH implant. DocSpace 3.7.2 is listed as not affected.",
+   [
+    [
+     "SecurityOnline",
+     "https://securityonline.info/cisa-kev-catalog-vmware-vcenter-onlyoffice/"
+    ],
+    [
+     "Barricade Cyber",
+     "https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/"
     ]
    ]
   ],
@@ -460,9 +619,13 @@
    9.1,
    1,
    "Exploited since mid-November; KEV deadline passed Dec 14",
-   "Upgrade to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7; shut dev servers exposed with --host or through a proxy; remove unknown SSH keys and rotate every secret on affected machines, including AI tool tokens",
+   "Upgrade to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7 (vite-plus 1.5.1); shut dev servers exposed with --host or through a proxy; check authorized_keys and rotate every secret on affected machines, including AI tool tokens",
    "Unauthenticated requests to an exposed dev server read files or run code. Campaigns plant a Havoc implant or a hidden /_sw_rpc backdoor that steals cloud keys, kubeconfig and AI coding tool credentials.",
    [
+    [
+     "Help Net Security",
+     "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/"
+    ],
     [
      "SecurityWeek",
      "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/"
@@ -493,12 +656,37 @@
    "Attackers can bypass authentication, upload files and run commands on the collaboration server; the latest release is still affected. Sources differ on whether this is the same set as the five Mitel CVEs already on KEV (e.g. CVE-2026-133323, CVSS 10).",
    [
     [
+     "Mitel",
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    ],
+    [
      "The Hacker News",
      "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"
     ],
     [
      "SecurityOnline",
      "https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "CVE-2026-87887",
+   "Acronis Backup plugin for cPanel/WHM and extension for Plesk (Linux)",
+   "Acronis",
+   7.5,
+   1,
+   "Exploited in limited, targeted attacks; KEV due Dec 17",
+   "Check whether we or our hosting providers use the plugin. Security Affairs gives fixed builds as 1.9.3.1031 (cPanel/WHM) and 1.8.12.659 (Plesk), and tells 1.9.4 users to go back to 1.9.3; confirm in Acronis advisory SEC-12645",
+   "An authorization flaw exposes sensitive information on web hosting servers. Unexpected changes to backup plans or unknown pre- or post-backup commands can be signs of abuse.",
+   [
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/204669/hacking/u-s-cisa-adds-acronis-backup-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
+    ],
+    [
+     "Help Net Security",
+     "https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/"
     ]
    ]
   ],
@@ -673,6 +861,27 @@
   ],
   [
    "P1",
+   "DEUTZ SerDia updater",
+   "DEUTZ SerDia engine-diagnostic software for Windows (compromised update path)",
+   "DEUTZ",
+   null,
+   1,
+   "Malicious payloads delivered since Dec 2; no verified clean updater yet",
+   "Search for SerDia and block its updater (DeutzUpdateTool.exe); isolate hits, remove the zz9911 startup files, rotate every credential used on the device and rebuild it",
+   "A trusted updater placed a credential stealer that runs at the next sign-in. It collects browser passwords, VPN, SSH, cloud and Kubernetes secrets, so one service laptop can open the way into the wider network.",
+   [
+    [
+     "Microsoft",
+     "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    ],
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+    ]
+   ]
+  ],
+  [
+   "P1",
    "CVE-2026-0342",
    "Palo Alto Networks PAN-OS SAML",
    "Palo Alto",
@@ -698,18 +907,22 @@
   ],
   [
    "P1",
-   "CVE-2026-141110 +5",
-   "Citrix NetScaler ADC, Gateway, SVM and Console (also CVE-2026-141111, -141112, -141113, -141122, -141123)",
+   "CVE-2026-141111 +4",
+   "Citrix NetScaler ADC, Gateway and Console (also CVE-2026-141112, -141113, -141122, -141123)",
    "Citrix",
    9.4,
    0,
-   "Six critical fixes; no exploitation known",
+   "Critical; no exploitation of these five reported",
    "Upgrade ADC/Gateway to 14.1-73.64 or 13.1-64.43, Console to 14.1-74.36; keep management IPs off the internet",
-   "Memory overflows in Gateway/AAA and load-balancing virtual servers can crash or potentially give code execution on the remote-access edge; SVM and Console flaws allow auth bypass and root escalation from the management network. NetScaler is already a Plume Castle target.",
+   "Memory overflows in Gateway/AAA and load-balancing virtual servers can crash or potentially give code execution on the remote-access edge; Console flaws allow code execution and root escalation. Versions 13.0 and older get no fix.",
    [
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html"
+    ],
+    [
+     "Precursor Security",
+     "https://www.precursorsecurity.com/blog/citrix-netscaler-14-critical-vulnerabilities-december-2026"
     ]
    ]
   ],
@@ -856,7 +1069,7 @@
    0,
    "Critical; no confirmed exploitation",
    "Move to 7.6.9 or 8.0.3, which fall outside the listed affected ranges (up to 7.6.7 and 8.0.1); check Fortinet's advisory for 7.4 and 7.2",
-   "A second unauthenticated code-execution flaw in the same management servers as the exploited CVE-2026-147577. SecurityOnline lists no fixed versions yet, so confirm with Fortinet before closing the ticket.",
+   "A second unauthenticated code-execution flaw in the same management servers as the exploited CVE-2026-147577. SecurityOnline still lists no fixed versions, so confirm with Fortinet before closing the ticket.",
    [
     [
      "SecurityOnline",
@@ -899,6 +1112,44 @@
     [
      "BleepingComputer",
      "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "Apple 27.3 (347 CVEs)",
+   "iOS, iPadOS, macOS, visionOS, Safari and Xcode, incl. CVE-2026-125350 in libxslt",
+   "Apple",
+   null,
+   0,
+   "Fixed Dec 14; the libxslt flaw was exploited in Chrome, not known on Apple devices",
+   "Push 27.3 and the matching macOS updates through MDM; prioritise Macs used by admins and developers",
+   "CVE-2026-125350 was exploited in Chrome before Google fixed it on 9 November, and Apple devices share the component. The macOS updates also fix possible remote code execution in CUPS and OpenSSH and 20 flaws that can give an app root rights.",
+   [
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/"
+    ],
+    [
+     "SANS ISC",
+     "https://isc.sans.edu/diary/Apple+Patches+December+2026/33626/"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "CVE-2026-65320",
+   "fastcore Python library (TAR extraction in fastcore.xtras)",
+   "fastcore",
+   null,
+   0,
+   "Critical; no patch; proof-of-concept public since Sept 26",
+   "Inventory Python services that pull in fastcore; do not use it to unpack untrusted archives; Python 3.14+ has safer TAR defaults and is a stopgap",
+   "A crafted TAR archive can write files outside the target folder, which may lead to code execution. Scanners can miss it because NVD lists versions only up to 2.2.44, while the researcher says later ones are affected too.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/"
     ]
    ]
   ],
@@ -1015,11 +1266,45 @@
      "https://www.squaredtech.co/exploited-vulnerabilities-this-week-12-new-cisa-kev-entries-dec-713"
     ]
    ]
+  ],
+  [
+   "P2",
+   "XTENTO PDF Customizer",
+   "XTENTO PDF Customizer for Magento 2, Adobe Commerce and Mage-OS",
+   "XTENTO",
+   null,
+   1,
+   "Attack campaign seen since Dec 13; no CVE yet; vendor knows of no confirmed compromise",
+   "Update to 2.18.7 or apply the vendor patch for 2.17.0 to 2.18.6; updating mPDF alone is not enough",
+   "An unauthenticated attacker can run code on an online shop through PDF generation. Relevant only if we or our partners run a Magento-based store.",
+   [
+    [
+     "SecurityOnline",
+     "https://securityonline.info/xtento-pdf-customizer-rce-exploited-in-the-wild/"
+    ]
+   ]
+  ],
+  [
+   "P2",
+   "bex-co/bex",
+   "Bex self-hosted deployment platform (malicious commits on GitHub)",
+   "Open source",
+   null,
+   1,
+   "Supply-chain attack disclosed Dec 15",
+   "Teams that run or fork Bex: search CI logs for EXFILB64:: and rotate every secret the affected workflows could reach",
+   "Malicious commits printed production secrets into public build logs, so no outbound connection was needed. The lesson applies to any public repository: its logs are public too.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"
+    ]
+   ]
   ]
  ],
  "ms": {
-  "h": "Microsoft: NemesIIS turns to ransomware while Exchange stays open",
-  "p": "Microsoft fixed 1,329 of its own CVEs on 8 December and shipped an out-of-band IIS fix on 10 December. Several out-of-band updates have since repaired side effects of the December release. The exploited Exchange OWA zero-day still has only a mitigation.",
+  "h": "Microsoft: NemesIIS gets a worm while Exchange stays open",
+  "p": "Microsoft fixed 1,329 of its own CVEs on 8 December and shipped an out-of-band IIS fix on 10 December. NemesIIS is now spread by a worm as well as by ransomware crews. The exploited Exchange OWA zero-day still has only a mitigation, with no release date for the fix.",
   "bars": [
    [
     "Microsoft CVEs",
@@ -1044,31 +1329,63 @@
   ],
   "note": "Tallies differ by source: BleepingComputer counts 1,541 flaws and Security Boulevard 1,323 with 102 critical. Bars are to scale.",
   "list": [
-   "<b>IIS front ends: verify, do not assume.</b> Three layers are needed: the December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519) and the cumulative update (IIS2Bleed). Confirm the reboot and rotate machine keys on anything exposed before patching.",
-   "<b>Exchange on-prem is the weak spot.</b> CVE-2026-145693 is exploited and unpatched (Exchange Online is not affected); keep the mitigation in place, and install KB5133455 for the two zero-click RCEs.",
+   "<b>IIS: verify, do not assume.</b> Three layers are needed: the December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519) and the cumulative update (IIS2Bleed). Remember the less obvious IIS hosts: Exchange, SharePoint, WSUS and Remote Desktop Web. Confirm the reboot and rotate machine keys on anything exposed before patching.",
+   "<b>Exchange on-prem is the weak spot.</b> CVE-2026-145693 is exploited and unpatched (Exchange Online is not affected). The automatic mitigation reaches only servers on the June 2026 update or later. Install KB5133455 for the two zero-click RCEs.",
    "<b>Entra ID: foreign service principal credentials blocked by default.</b> Since 7 December Microsoft has been gradually turning on a policy that stops new secrets or certificates being added to service principals of apps from other tenants. Existing credentials keep working, but the next rotation can fail: check Enterprise apps, Application policies.",
    "<b>M365 mail spoofing (ADV260002).</b> Fixed by Microsoft on the service side. DKIM on all outbound mail and an enforcing DMARC policy are the follow-up for us.",
    "<b>Hybrid identity.</b> Entra Connect Syncjacking lets an attacker with on-prem rights take over a privileged cloud account: treat sync servers as Tier 0.",
    "<b>Azure APIM Classic.</b> No patch to install, but rotate stored secrets if you ran exposed Classic tiers.",
+   "<b>Known issue: December update fails to install.</b> Some Windows 11 24H2 and later PCs stop with error 0x800f081f if they took updates released since 28 October. Microsoft is investigating and has given no workaround, so check compliance reports for PCs that only look patched.",
    "<b>Known issue: hotpatch startup error.</b> Some devices failed to start with 0xC0000428 after the December hotpatch. Fixed on 14 December by KB5144098 (Windows 11) and KB5143994 (Server 2025), installed automatically.",
    "<b>Known issue: Bluetooth calls.</b> Hands-free calling broke after the December update; optional fix KB5143899 (KB5143901 for 26H1) since 11 December.",
    "<b>Known issue: Windows Hello.</b> KB5135566 stops some users signing in with Windows Hello; plan helpdesk capacity before mass rollout.",
-   "<b>Known issue: Exchange SU.</b> Admins report Exchange services left disabled after installing the December SU; check services post-install. Exchange Online's hybrid report wrongly flags build 15.2.2562.58 as outdated, which Microsoft calls a service-side bug.",
+   "<b>Known issue: Exchange SU.</b> Admins report services left disabled after the December SU, and say RedistributeActiveDatabases.ps1 breaks after the December Windows update; check services and DAG scripts after installing. Exchange Online's hybrid report wrongly flags build 15.2.2562.58 as outdated, which Microsoft calls a service-side bug.",
+   "<b>Server 2025 hotpatch gap.</b> Servers with the optional SMI-S storage feature do not get four fixes from the hotpatch. Install KB5134635 by hand and restart.",
    "<b>End of support ahead.</b> Microsoft's 30-day reminder puts the end of updates for Windows Server 2016 and Windows 10 Enterprise LTSC 2021 at 13 January 2027, unless you buy ESU."
   ]
  },
  "stories": [
   [
-   "Ransomware",
-   "NemesIIS break-ins now end in encryption",
-   "Sophos saw Weaxor about 22 hours after exploitation and .sorry launched through MSBuild, while a tool called WinWatchdog removes Defender first.",
-   "https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/"
+   "Worm",
+   "NemesIIS Autohunt spreads between IIS servers by itself",
+   "It picks a country, scans a random address block on ports 80 and 443, and infects vulnerable hosts. ESET believes the author speaks Chinese.",
+   "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
+  ],
+  [
+   "Virtualisation",
+   "vCenter flaw used to steal the SSO signing key",
+   "Hive Pro describes an intruder who copied the directory in 69 seconds, took the key that signs login tokens and planted an admin account.",
+   "https://explainx.ai/blog/vmware-vcenter-cve-2026-123903-ai-assisted-attacker-sso-key-69-seconds-cisa-kev-december-2026"
+  ],
+  [
+   "Edge",
+   "Suspected AI agent works through a NetScaler for six hours",
+   "Defused Cyber saw one automated attacker use the public exploit for CVE-2026-141110, then steal configurations and open shells.",
+   "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+  ],
+  [
+   "Supply chain",
+   "Engine-diagnostics updater delivers a credential stealer",
+   "Microsoft links the DEUTZ SerDia attack to an AI attack framework and counts more than a thousand devices in hundreds of companies.",
+   "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+  ],
+  [
+   "Data breach",
+   "Trend Micro partner portal leaks after NemesIIS attack",
+   "Names, e-mail addresses and partner portal passwords were exposed from one IIS server. Trend Micro reset the passwords and has seen no misuse.",
+   "https://securityaffairs.com/205642/cyber-crime/trend-micro-confirms-partner-portal-leak-after-nemesiis-attack.html"
   ],
   [
    "Poland",
-   "LOT confirms data theft through a complaints supplier",
-   "Attackers used credentials stolen from an outside firm that handles claims. LOT has notified UODO; the data types and number of people are not yet known.",
-   "https://therecord.media/poland-airline-cyberattack-europe"
+   "CERT Polska publishes a ransomware preparation guide",
+   "The free guide covers management decisions, crisis communication, network segmentation, least privilege and tested backups.",
+   "https://cert.pl/posts/2026/12/poradnik-ransomware/"
+  ],
+  [
+   "Payments",
+   "Spanish payment processor Redsys confirms gateway breach",
+   "Spanish media report about 500,000 cards exposed, including CVV codes. Only buyers who typed in card details were affected, according to a spokesperson.",
+   "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
   ],
   [
    "Identity",
@@ -1083,81 +1400,39 @@
    "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
   ],
   [
-   "Supply chain",
-   "Mailbird's official Windows installer carried malware",
-   "Tampered 64-bit builds of 4.38.2 went out through downloads and in-app updates. The vendor advises reinstalling Windows on affected PCs.",
-   "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"
-  ],
-  [
    "Law enforcement",
    "Akira ransomware infrastructure seized",
    "Police from 12 countries, Poland included, took more than 300 servers and domains. Akira is linked to about 12,000 victims, and one hosting operator was arrested in Romania.",
    "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html"
-  ],
-  [
-   "AI tooling",
-   "Worm hides in AI coding agent configuration",
-   "AI Hulud hit more than 400 GitHub repositories, using start-up hooks and rules in Claude, Gemini and Cursor configuration to run a credential stealer.",
-   "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
-  ],
-  [
-   "Ransomware",
-   "Aurora: from VPN login to encrypted shares",
-   "Huntress traces an attack that began with failed VPN logins, then a reverse tunnel, WinRM and RDP. Its first advice is MFA on the VPN.",
-   "https://www.huntress.com/blog/aurora-ransomware"
-  ],
-  [
-   "Espionage",
-   "81 US government servers backdoored via NemesIIS",
-   "Infrawatch says a likely Chinese-speaking actor used the ARTEX AI framework to plant web shells at 65 government bodies in two days.",
-   "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
-  ],
-  [
-   "Europe",
-   "UK fusion agency closes Microsoft services after incident",
-   "UKAEA says the incident is contained. It has not disclosed the cause or whether data was taken.",
-   "https://www.helpnetsecurity.com/2026/12/14/uk-atomic-energy-authority-cyber-incident-microsoft-services/"
   ]
  ],
  "steps": [
   [
-   "Prove IIS is clean, not just patched",
-   "Check the last reboot against the update time, then hunt for web server child processes. Defender XDR: DeviceProcessEvents | where InitiatingProcessFileName =~ \"w3wp.exe\" and FileName in~ (\"powershell.exe\",\"cmd.exe\"). Also look for new .aspx files and requests carrying an X-Cmd or Cmd-X header."
+   "Check IIS for the worm and for intruders",
+   "Compare the last reboot with the update time. Defender XDR: DeviceEvents | where ActionType == \"UserAccountCreated\" and AccountName =~ \"nmsadm\"; DeviceNetworkEvents | where RemoteUrl has \"ipdeny.com\"; DeviceProcessEvents | where InitiatingProcessFileName =~ \"w3wp.exe\" and FileName in~ (\"powershell.exe\",\"cmd.exe\"). Then rotate machine keys on any host exposed before patching."
   ],
   [
    "Hunt for the ransomware stage",
-   "Sophos describes Weaxor injected into notepad.exe and .sorry run by MSBuild from a scheduled task, both as SYSTEM. Defender XDR: DeviceProcessEvents | where FileName in~ (\"msbuild.exe\",\"notepad.exe\") and AccountName =~ \"system\". Treat a lone cryptominer on IIS as an early warning."
+   "ThreatDown saw w3wp.exe start vbc.exe and cvtres.exe as SYSTEM before Weaxor; Sophos saw it injected into notepad.exe. Defender XDR: DeviceProcessEvents | where InitiatingProcessFileName =~ \"w3wp.exe\" and FileName in~ (\"vbc.exe\", \"cvtres.exe\", \"notepad.exe\", \"msbuild.exe\") and AccountName =~ \"system\". ASP.NET also uses the compilers legitimately, so review hits in context."
   ],
   [
-   "Rotate ASP.NET machine keys",
-   "Patching does not evict an attacker who stole machineKey values via NemesIIS or IIS2Bleed. Rotate on any host exposed before patching, then recycle app pools."
+   "Review vCenter before and after the patch",
+   "List SSO administrators and look for an account called svcmon or 'Service Monitor'. In the directory service logs look for a failed bind followed by privileged operations on the same connection. If vCenter was widely reachable, replace the STS signing certificate."
   ],
   [
-   "Look for attacker-enrolled MFA",
-   "Search Entra audit logs for an authenticator named NO_DEVICE, for example in Sentinel: AuditLogs | where OperationName has \"security info\" and tostring(TargetResources) has \"NO_DEVICE\". Then put Conditional Access on 'Register security information' and look for inbox rules named '.', '..' or '...'."
+   "Take management interfaces off open networks",
+   "Restrict NetScaler SVM and Console, vCenter, FortiManager and BIG-IP management to an admin network or jump host. On NetScaler SVM, review logins and configuration exports since 10 December."
   ],
   [
-   "Find Mailbird and exposed Vite servers",
-   "Defender XDR: DeviceTvmSoftwareInventory | where SoftwareName has \"mailbird\"; DeviceNetworkEvents | where RemoteUrl has \"bleakmidnight.com\"; DeviceNetworkEvents | where ActionType == \"ListeningConnectionCreated\" and LocalPort == 5173 and LocalIP !in (\"127.0.0.1\",\"::1\")."
+   "Search for the DEUTZ stealer and Mailbird",
+   "Defender XDR: DeviceFileEvents | where FileName startswith \"zz9911\" or FolderPath has \"zz9911probe\"; DeviceProcessEvents | where FileName =~ \"DeutzUpdateTool.exe\"; DeviceTvmSoftwareInventory | where SoftwareName has \"mailbird\"."
   ],
   [
-   "Check the Exchange mitigation and foreign service principals",
-   "Confirm the CVE-2026-42897 mitigation is active on every on-prem Exchange server. In Entra, list service principals whose appOwnerOrganizationId is not our tenant and that hold local credentials, before a rotation fails."
+   "Verify the Exchange mitigation and attacker-enrolled MFA",
+   "Run the Exchange Health Checker on every on-prem server to confirm the CVE-2026-42897 mitigation. In Sentinel look for the Hostile Harbor authenticator: AuditLogs | where OperationName has \"security info\" and tostring(TargetResources) has \"NO_DEVICE\"."
   ]
  ],
  "sources": [
-  [
-   "SecurityOnline: December 2026 Patch Tuesday",
-   "https://securityonline.info/december-2026-patch-tuesday/"
-  ],
-  [
-   "Cisco Talos: Microsoft Patch Tuesday for December 2026",
-   "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
-  ],
-  [
-   "BleepingComputer: Ivanti max-severity ITSM flaw",
-   "https://bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw"
-  ],
   [
    "SC Media: Critical IIS flaw exploited within 24 hours",
    "https://www.scworld.com/news/critical-microsoft-iis-flaw-disclosed-and-exploited-within-24-hours"
@@ -1231,16 +1506,52 @@
    "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html"
   ],
   [
-   "Help Net Security: NemesIIS attacks escalate to ransomware, AI-driven intrusions at US government servers",
-   "https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/"
+   "Microsoft Threat Intelligence: Agentic offensive framework used in software supply chain attack affecting hundreds",
+   "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
   ],
   [
-   "SecurityWeek: US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks",
-   "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+   "SecurityWeek: Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations",
+   "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
   ],
   [
-   "The Hacker News: Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
-   "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"
+   "BleepingComputer: Hackers automate NemesIIS exploitation with self-spreading malware",
+   "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
+  ],
+  [
+   "The Hacker News: Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+   "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+  ],
+  [
+   "Security Affairs: Trend Micro Confirms Partner Portal Leak After NemesIIS Attack",
+   "https://securityaffairs.com/205642/cyber-crime/trend-micro-confirms-partner-portal-leak-after-nemesiis-attack.html"
+  ],
+  [
+   "SecurityOnline: CISA adds vCenter and ONLYOFFICE to KEV",
+   "https://securityonline.info/cisa-kev-catalog-vmware-vcenter-onlyoffice/"
+  ],
+  [
+   "Cyber Security News: CISA warns of exploited vCenter flaw",
+   "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/"
+  ],
+  [
+   "The Hacker News: Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+   "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+  ],
+  [
+   "SC Media: NemesIIS AutoHunt worm targets servers in more than 100-plus countries",
+   "https://www.scworld.com/news/nemesiis-autohunt-worm-targets-servers-in-more-than-100-plus-countries"
+  ],
+  [
+   "Help Net Security: Exchange Server OWA zero-day exploited, no patch yet",
+   "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/"
+  ],
+  [
+   "Security Affairs: CISA adds Acronis Backup flaw to KEV",
+   "https://securityaffairs.com/204669/hacking/u-s-cisa-adds-acronis-backup-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
+  ],
+  [
+   "Kudelski Security: vCenter authentication bypass (VMSA-2026-0011)",
+   "https://kudelskisecurity.com/research/vmware-vcenter-authentication-bypass-in-vmware-directory-service---critical"
   ],
   [
    "SC World: CISA adds six KEVs",
@@ -1255,8 +1566,24 @@
    "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/"
   ],
   [
-   "Unit 42: NemesIIS: critical unauthenticated IIS / ASP.NET flaws actively exploited",
-   "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+   "BleepingComputer: Microsoft: Windows Server 2016 reaches end of support next month",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/"
+  ],
+  [
+   "explainx: CVE-2026-123903, vCenter SSO key stolen in 69 seconds",
+   "https://explainx.ai/blog/vmware-vcenter-cve-2026-123903-ai-assisted-attacker-sso-key-69-seconds-cisa-kev-december-2026"
+  ],
+  [
+   "CERT Polska: „U nas to się nie wydarzy”. Najdroższe założenie w cyberbezpieczeństwie",
+   "https://cert.pl/posts/2026/12/poradnik-ransomware/"
+  ],
+  [
+   "BleepingComputer: Hackers breach Redsys payment gateway",
+   "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
+  ],
+  [
+   "Huntress: Hostile Harbor Phishing Kit: Scripted Account Takeover",
+   "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
   ],
   [
    "Microsoft Threat Intelligence: Critical ASP.NET and IIS vulnerabilities: exploitation and guidance",
@@ -1275,6 +1602,10 @@
    "https://sekurak.pl/uwaga-kolejna-krytyczna-podatnosc-dotykajaca-iis-windows/"
   ],
   [
+   "Microsoft Exchange Team: December 2026 Exchange SUs",
+   "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442"
+  ],
+  [
    "Kapitan Hack: Nowy zero-day w Microsoft Exchange (CVE-2026-145693)",
    "https://kapitanhack.pl/nowy-zero-day-w-microsoft-exchange-luka-cve-2026-145693-jest-aktywnie-wykorzystywana-a-poprawki-nie-ma/"
   ],
@@ -1283,16 +1614,24 @@
    "https://www.scworld.com/news/microsoft-exchange-server-flaw-added-to-cisa-exploited-list"
   ],
   [
-   "Microsoft Exchange Team: December 2026 Exchange SUs",
-   "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442"
-  ],
-  [
-   "SquaredTech: KEV entries added 7-13 December",
-   "https://www.squaredtech.co/exploited-vulnerabilities-this-week-12-new-cisa-kev-entries-dec-713"
+   "SecurityOnline: December 2026 Patch Tuesday",
+   "https://securityonline.info/december-2026-patch-tuesday/"
   ],
   [
    "SC Media: Exploited Azure API Management flaw",
    "https://www.scworld.com/news/cisa-flags-exploited-microsoft-azure-api-management-flaw"
+  ],
+  [
+   "SecurityOnline: CVE-2026-141110",
+   "https://securityonline.info/citrix-netscaler-security-update-cve-2026-141122/"
+  ],
+  [
+   "Precursor Security: CVE-2026-141110",
+   "https://www.precursorsecurity.com/blog/citrix-netscaler-14-critical-vulnerabilities-december-2026"
+  ],
+  [
+   "Barricade Cyber: CVE-2026-142119",
+   "https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/"
   ],
   [
    "Help Net Security",
@@ -1307,12 +1646,28 @@
    "https://www.csoonline.com/article/4259511/ciscos-medium-severity-email-gateway-flaws-combine-into-a-critical-root-access-threat.html"
   ],
   [
+   "Help Net Security: Exploited: Vite dev server vulnerability used to plant backdoors, grab AI and cloud credentials (CVE-2026-140097)",
+   "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/"
+  ],
+  [
    "The Hacker News: Hackers exploit critical Vite flaw to deploy Havoc",
    "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
   ],
   [
+   "Mitel: MISA-2026-0015",
+   "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+  ],
+  [
+   "The Hacker News: Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
+   "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"
+  ],
+  [
    "SecurityOnline: Mitel MiCollab and MiVB SVI exploited",
    "https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/"
+  ],
+  [
+   "Help Net Security: CVE-2026-87887",
+   "https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/"
   ],
   [
    "The Hacker News: SharePoint 0-day exploited 2 months pre-patch, NetScaler hit with bootkit",
@@ -1347,6 +1702,10 @@
    "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html"
   ],
   [
+   "BleepingComputer: Ivanti max-severity ITSM flaw",
+   "https://bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw"
+  ],
+  [
    "SecurityOnline: Ivanti ITSM CVE-2026-126124",
    "https://securityonline.info/ivanti-itsm-rce-vulnerability-cve-2026-126124/"
   ],
@@ -1361,6 +1720,10 @@
   [
    "SecurityWeek: Linux kernel flaw added to KEV",
    "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/"
+  ],
+  [
+   "SquaredTech: KEV entries added 7-13 December",
+   "https://www.squaredtech.co/exploited-vulnerabilities-this-week-12-new-cisa-kev-entries-dec-713"
   ],
   [
    "Security Affairs: Apache HTTP Server 2.4.72",
@@ -1391,6 +1754,18 @@
    "https://securityonline.info/cve-watchtower/cve-2026-149137/"
   ],
   [
+   "SecurityWeek: Vulnerability Exploited in Chrome Among 347 Fixed by Apple",
+   "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/"
+  ],
+  [
+   "SANS ISC: Apple Patches December 2026",
+   "https://isc.sans.edu/diary/Apple+Patches+December+2026/33626/"
+  ],
+  [
+   "BleepingComputer: Critical Python fastcore flaw unpatched 5 months after disclosure",
+   "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/"
+  ],
+  [
    "The Hacker News: Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
    "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
   ],
@@ -1403,39 +1778,359 @@
    "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html"
   ],
   [
-   "The Record: Poland's national airline confirms data theft as cyberattacks hit European aviation",
-   "https://therecord.media/poland-airline-cyberattack-europe"
+   "SecurityOnline: XTENTO PDF Customizer",
+   "https://securityonline.info/xtento-pdf-customizer-rce-exploited-in-the-wild/"
   ],
   [
-   "Huntress: Hostile Harbor Phishing Kit: Scripted Account Takeover",
-   "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+   "The Hacker News: Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+   "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"
   ],
   [
-   "Dark Reading: Shai-Hulud Returns, This Time Targeting AI Agents",
-   "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
-  ],
-  [
-   "Huntress: Aurora Ransomware: From VPN Access to Encryption",
-   "https://www.huntress.com/blog/aurora-ransomware"
-  ],
-  [
-   "Help Net Security: Cyber incident disrupts Microsoft services at UK's nuclear fusion research agency",
-   "https://www.helpnetsecurity.com/2026/12/14/uk-atomic-energy-authority-cyber-incident-microsoft-services/"
+   "BleepingComputer: Microsoft says December security updates may fail on some PCs",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/"
   ],
   [
    "Kapitan Hack: Microsoft zamyka kolejną furtkę w Entra ID. Blokada poświadczeń obcych Service Principals",
    "https://kapitanhack.pl/microsoft-zamyka-kolejna-furtke-w-entra-id-blokada-poswiadczen-obcych-service-principals/"
   ],
   [
-   "Pasazer.com: Cyberatak na LOT",
-   "https://www.pasazer.com/news/471374/cyberatak,na,lot,hakerzy,przejeli,czesc,danych,przewoznika.html"
+   "Dark Reading: Self-Spreading NemesIIS Worm Targeting Vulnerable Servers",
+   "https://www.darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers"
   ],
   [
-   "Help Net Security: Microsoft Entra gives admins a way to block unwanted identity changes",
-   "https://www.helpnetsecurity.com/2026/12/11/microsoft-entra-resource-policy/"
+   "Help Net Security: NemesIIS attacks escalate to ransomware, AI-driven intrusions at US government servers",
+   "https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/"
   ]
  ],
  "news": [
+  [
+   "2026-12-16",
+   "news",
+   "SANS ISC",
+   "Who Can Pull the Plug on December 24?",
+   "New diary whose title asks who is able to shut systems down over the holidays.",
+   "https://isc.sans.edu/diary/Who+Can+Pull+the+Plug+on+December+24/33628/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "SANS ISC",
+   "Apple Patches December 2026",
+   "Breakdown of the fixes in Apple's 27.3 updates.",
+   "https://isc.sans.edu/diary/Apple+Patches+December+2026/33626/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "SANS ISC",
+   "Stormcast: Hidden div Phishing Lure; Apple 27.3 Updates; Citrix NetScaler Flaws; Bluetooth Fix",
+   "Daily podcast episode on these four topics.",
+   "https://isc.sans.edu/podcastdetail/10218"
+  ],
+  [
+   "2026-12-15",
+   "pl",
+   "Sekurak",
+   "ARTEX – hakerzy na autopilocie. Jak agenty AI piszą exploity, wynoszą sekrety i czy jesteśmy w stanie je zatrzymać? [WYWIAD]",
+   "Interview with Tomasz Turba on AI-driven attack tools and how to defend a company against them.",
+   "https://sekurak.pl/artex-hakerzy-na-autopilocie-jak-agenty-ai-pisza-exploity-wynosza-sekrety-i-czy-jestesmy-w-stanie-je-zatrzymac-wywiad/"
+  ],
+  [
+   "2026-12-15",
+   "pl",
+   "Sekurak",
+   "Anthropic wprowadza ograniczenia w zakresie kryptoanalizy dla modeli Opus, Fable i Mythos",
+   "Anthropic limits how far its Claude models will help with attacks on cryptographic standards.",
+   "https://sekurak.pl/anthropic-wprowadza-ograniczenia-w-zakresie-kryptoanalizy-dla-modeli-opus-fable-i-mythos/"
+  ],
+  [
+   "2026-12-15",
+   "pl",
+   "Kapitan Hack",
+   "ShadowWraith – backdoor rosyjskiej grupy Turla. Malware kompiluje kod C# bezpośrednio w pamięci Windows",
+   "Polish write-up of Microsoft's findings on a Turla-linked .NET backdoor that compiles code in memory.",
+   "https://kapitanhack.pl/shadowwraith-backdoor-rosyjskiej-grupy-turla-malware-kompiluje-kod-c-bezposrednio-w-pamieci-windows/"
+  ],
+  [
+   "2026-12-15",
+   "research",
+   "Kaspersky Securelist",
+   "Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT",
+   "Breakdown of a ValleyRAT attack on a Belarusian organisation, possibly by Silver Fox.",
+   "https://securelist.com/tr/valleyrat-targets-belarus/122281/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "BleepingComputer",
+   "Hackers automate NemesIIS exploitation with self-spreading malware",
+   "How the Autohunt worm chooses and infects IIS servers, plus patching and key rotation advice.",
+   "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "BleepingComputer",
+   "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+   "A Spanish payment processor confirms that part of its e-commerce gateway was breached.",
+   "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "BleepingComputer",
+   "Barnes & Noble discloses data breach exposing customer info",
+   "The bookseller's customer data was exposed through a hacked service provider.",
+   "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "The Hacker News",
+   "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+   "The most complete collection of NemesIIS victim counts and post-exploitation details so far.",
+   "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "The Hacker News",
+   "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+   "First reported exploitation of CVE-2026-141110 in NetScaler SVM.",
+   "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "The Hacker News",
+   "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+   "Malicious commits turned public build logs into a channel for stealing secrets.",
+   "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "The Hacker News",
+   "19 Malicious Firefox Extensions Target Corporate Banking Passwords, Cookies, and One-Time Codes",
+   "Fake diagnostic add-ons go after corporate customers of Banco do Brasil.",
+   "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "The Hacker News",
+   "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
+   "The update reintroduces a bug that reveals the user's real IP address.",
+   "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "The Hacker News",
+   "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC",
+   "Weak signing software made hundreds of private keys recoverable.",
+   "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "SecurityWeek",
+   "Vulnerability Exploited in Chrome Among 347 Fixed by Apple",
+   "Apple's 27.3 updates include a fix for a libxslt flaw exploited earlier in Chrome.",
+   "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "SecurityWeek",
+   "Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations",
+   "Timeline and scope of the DEUTZ SerDia updater attack.",
+   "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "SecurityWeek",
+   "Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores",
+   "Stores and online orders were disrupted in Australia and New Zealand.",
+   "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "SecurityWeek",
+   "EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks",
+   "Three people and an IRGC cyber unit are sanctioned over attacks in the EU.",
+   "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "SecurityWeek",
+   "Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested",
+   "More on the Akira takedown and the arrest in Romania.",
+   "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Security Affairs",
+   "Trend Micro Confirms Partner Portal Leak After NemesIIS Attack",
+   "Partner portal account data, passwords included, leaked from one IIS server.",
+   "https://securityaffairs.com/205642/cyber-crime/trend-micro-confirms-partner-portal-leak-after-nemesiis-attack.html"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Security Affairs",
+   "AI-Assisted Supply Chain Attack Hits Hundreds of Organizations Through DEUTZ Software",
+   "Summary of Microsoft's report on the compromised diagnostic software.",
+   "https://securityaffairs.com/205569/ai/ai-assisted-supply-chain-attack-hits-hundreds-of-organizations-through-deutz-software.html"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Dark Reading",
+   "Self-Spreading NemesIIS Worm Targeting Vulnerable Servers",
+   "ESET's worm findings combined with ThreatDown's Weaxor indicators.",
+   "https://www.darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Dark Reading",
+   "'SoftSeal' Flaw Let Hackers Spoof 100+ Brands via Microsoft 365",
+   "Dark Reading's coverage of the Microsoft 365 spoofing flaw.",
+   "https://www.darkreading.com/perimeter/softseal-flaw-hackers-spoof-100-brands-microsoft-365"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Dark Reading",
+   "Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain",
+   "Coverage of the DEUTZ supply-chain attack.",
+   "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Dark Reading",
+   "Kryptos Logic's Ties to Intellexa Reveals Scope of Spyware Ecosystem",
+   "Research links the security firm to several spyware exploits.",
+   "https://www.darkreading.com/threat-intelligence/kryptos-logics-ties-intellexa-reveals-scope-spyware-ecosystem"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "SC Media",
+   "NemesIIS AutoHunt worm targets servers in more than 100-plus countries",
+   "Adds an intrusion that reached ransomware 57 seconds after the first request.",
+   "https://www.scworld.com/news/nemesiis-autohunt-worm-targets-servers-in-more-than-100-plus-countries"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Help Net Security",
+   "Exploited: Vite dev server vulnerability used to plant backdoors, grab AI and cloud credentials (CVE-2026-140097)",
+   "Describes two backdoors, affected versions and traces to look for.",
+   "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Help Net Security",
+   "Attackers got Microsoft's own servers to vouch for phishing emails spoofing over 100 brands",
+   "How the SoftSeal campaign made forged mail look legitimate.",
+   "https://www.helpnetsecurity.com/2026/12/15/microsoft-365-softseal-spoofing-phishing/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Help Net Security",
+   "Microsoft's MSRC VP admits he didn't see this year's vulnerability surge coming",
+   "Microsoft's response chief on the jump in reported flaws.",
+   "https://www.helpnetsecurity.com/2026/12/15/tom-gallagher-microsoft-scaling-vulnerability-response/"
+  ],
+  [
+   "2026-12-15",
+   "news",
+   "Help Net Security",
+   "Vigilo: CERT-EU's open-source AI agents pentest your apps and prove what they find",
+   "CERT-EU releases free AI agents that test applications and document findings.",
+   "https://www.helpnetsecurity.com/2026/12/15/vigilo-open-source-ai-penetration-testing/"
+  ],
+  [
+   "2026-12-14",
+   "pl",
+   "CERT Polska",
+   "„U nas to się nie wydarzy”. Najdroższe założenie w cyberbezpieczeństwie",
+   "A guide to preparing the whole organisation for ransomware, not only the IT team.",
+   "https://cert.pl/posts/2026/12/poradnik-ransomware/"
+  ],
+  [
+   "2026-12-14",
+   "research",
+   "Microsoft Threat Intelligence",
+   "Agentic offensive framework used in software supply chain attack affecting hundreds",
+   "Microsoft's analysis of the DEUTZ SerDia updater attack, with indicators and hunting queries.",
+   "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+  ],
+  [
+   "2026-12-14",
+   "news",
+   "BleepingComputer",
+   "Critical Python fastcore flaw unpatched 5 months after disclosure",
+   "A path traversal bug in archive extraction has public exploit code but no fix.",
+   "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/"
+  ],
+  [
+   "2026-12-14",
+   "news",
+   "BleepingComputer",
+   "Microsoft: Windows Server 2016 reaches end of support next month",
+   "Security updates end in January unless the server is covered by ESU.",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/"
+  ],
+  [
+   "2026-12-14",
+   "news",
+   "BleepingComputer",
+   "Microsoft releases emergency fix for Windows Bluetooth issues",
+   "Out-of-band updates repair hands-free calling broken by KB5135566.",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-emergency-fix-for-windows-bluetooth-issues/"
+  ],
+  [
+   "2026-12-14",
+   "news",
+   "Security Affairs",
+   "UK Accuses Russian FSB Unit of Targeting Energy Infrastructure",
+   "London publicly attributes attacks on energy infrastructure to Russia's FSB.",
+   "https://securityaffairs.com/205512/security/uk-accuses-russian-fsb-unit-of-targeting-energy-infrastructure.html"
+  ],
+  [
+   "2026-12-14",
+   "news",
+   "Security Affairs",
+   "NemesIIS Exploitation Hits 96 Organizations, Including US Government",
+   "Stolen machine keys and web shells remain after patching.",
+   "https://securityaffairs.com/205454/hacking/nemesiis-exploitation-hits-96-organizations-including-us-government.html"
+  ],
+  [
+   "2026-12-14",
+   "news",
+   "CSO Online",
+   "New China-linked spyware can outlast reboots, resets, and firmware updates",
+   "Coverage of the NetScaler bootkit and memory-only Windows framework.",
+   "https://www.csoonline.com/article/4260369/new-china-linked-spyware-can-outlast-reboots-resets-and-firmware-updates.html"
+  ],
+  [
+   "2026-12-14",
+   "news",
+   "CSO Online",
+   "GitLab backs off from hidden messages to AI agents after online pushback",
+   "GitLab reverses course after users compared the messages to prompt injection.",
+   "https://www.csoonline.com/article/4260722/gitlab-backs-off-from-hidden-messages-to-ai-agents-after-online-pushback-2.html"
+  ],
   [
    "2026-12-14",
    "pl",
@@ -1575,38 +2270,6 @@
   [
    "2026-12-14",
    "news",
-   "SecurityWeek",
-   "Suspected Kazu Ransomware Operator Arrested in Morocco",
-   "The Kazu gang is tied to at least 42 victim organisations.",
-   "https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/"
-  ],
-  [
-   "2026-12-14",
-   "news",
-   "SecurityWeek",
-   "Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents",
-   "RadNet reports more AI-assisted intrusion attempts but has not tied its incidents to AI.",
-   "https://www.securityweek.com/medical-imaging-giant-radnet-discloses-multiple-cybersecurity-incidents/"
-  ],
-  [
-   "2026-12-14",
-   "news",
-   "SecurityWeek",
-   "Deloitte Notifies US Employees of Payroll Data Breach",
-   "An intruder reached payroll records holding personal and financial data.",
-   "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/"
-  ],
-  [
-   "2026-12-14",
-   "news",
-   "SecurityWeek",
-   "Trump Orders Federal Cybersecurity Review as AI-Fueled Attacks Hit States",
-   "A memo tells US agencies to use advanced AI tools in their defences.",
-   "https://www.securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/"
-  ],
-  [
-   "2026-12-14",
-   "news",
    "The Record",
    "Poland's national airline confirms data theft as cyberattacks hit European aviation",
    "LOT says attackers used credentials stolen from a supplier that handles passenger claims.",
@@ -1632,25 +2295,9 @@
    "2026-12-14",
    "news",
    "Dark Reading",
-   "US Government Agencies Hit by AI-Driven NemesIIS Attacks",
-   "Another look at the ARTEX-based campaign against US government servers.",
-   "https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks"
-  ],
-  [
-   "2026-12-14",
-   "news",
-   "Dark Reading",
    "Shai-Hulud Returns, This Time Targeting AI Agents",
    "The AI Hulud variant spreads through AI coding agent configuration in GitHub repositories.",
    "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
-  ],
-  [
-   "2026-12-14",
-   "news",
-   "Dark Reading",
-   "StormBamboo Uses Nepali Disaster to Phish Tibetans",
-   "Flood-themed spear-phishing delivers the Sliver implant.",
-   "https://www.darkreading.com/cyberattacks-data-breaches/stormbamboo-nepali-disaster-phish-tibetans"
   ],
   [
    "2026-12-14",
@@ -1659,14 +2306,6 @@
    "Multiple Stages Phishing with Lure Stored in an HTML div",
    "Diary on a phishing chain that keeps its lure inside an HTML element.",
    "https://isc.sans.edu/diary/Multiple+Stages+Phishing+with+Lure+Stored+in+an+HTML+div/33622/"
-  ],
-  [
-   "2026-12-14",
-   "news",
-   "SANS ISC",
-   "Stormcast: ArtexPot Deception; NemesIIS X-Cmd Header; Unpatched orjson Bugs; F5 BIG-IP RCE",
-   "Daily podcast episode on these four topics.",
-   "https://isc.sans.edu/podcastdetail/10216"
   ],
   [
    "2026-12-14",
@@ -1687,34 +2326,26 @@
   [
    "2026-12-14",
    "news",
-   "Help Net Security",
-   "Digital identity bribery is possible with EU wallet credentials, researchers show",
-   "Researchers show how EU digital wallet credentials could be misused for paid identity abuse.",
-   "https://www.helpnetsecurity.com/2026/12/14/digital-identity-bribery-eu-wallet-credentials/"
-  ],
-  [
-   "2026-12-14",
-   "news",
-   "Help Net Security",
-   "Healthcare's median ransom payment hits $1.5 million",
-   "Sophos survey figures on ransom payments in healthcare.",
-   "https://www.helpnetsecurity.com/2026/12/14/sophos-healthcare-ransomware-attacks-report/"
-  ],
-  [
-   "2026-12-14",
-   "news",
-   "SC Media",
-   "Enact AI regulations that give more tools to defenders, security pros say",
-   "Experts discuss AI rules after the rapid exploitation of the Microsoft flaw.",
-   "https://www.scworld.com/news/enact-ai-regulations-that-give-more-tools-to-defenders-security-pros-say"
-  ],
-  [
-   "2026-12-14",
-   "news",
    "Risky Bulletin",
    "Risky Bulletin: Dutch ISP replaces 11,000 modems after hacker attack",
    "Leads with a Dutch provider swapping out 11,000 modems after an attack.",
    "https://news.risky.biz/risky-bulletin-dutch-isp-replaces-11-000-modems-after-hacker-attack/"
+  ],
+  [
+   "2026-12-14",
+   "news",
+   "BleepingComputer",
+   "Official Windows Mailbird installer compromised to push malware",
+   "Mailbird's own Windows installer was altered to deliver malware.",
+   "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
+  ],
+  [
+   "2026-12-14",
+   "news",
+   "BleepingComputer",
+   "Microsoft says December security updates may fail on some PCs",
+   "Microsoft acknowledges that the December updates may not install on some PCs.",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/"
   ],
   [
    "2026-12-13",
@@ -1723,14 +2354,6 @@
    "Gry komputerowe uratują świat ;-) Badacze przetestowali sprytny sposób na zamulanie cyberataków prowadzonych z wykorzystaniem AI",
    "Tracebit used games such as Tetris and NetHack as decoys that slow down AI-driven attackers.",
    "https://sekurak.pl/gry-komputerowe-uratuja-swiat-badacze-przetestowali-sprytny-sposob-na-zamulanie-cyberatakow-prowadzonych-z-wykorzystaniem-ai/"
-  ],
-  [
-   "2026-12-13",
-   "news",
-   "BleepingComputer",
-   "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
-   "Cloudflare will withdraw its resolver from Belgium after a court ordered site blocking.",
-   "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/"
   ],
   [
    "2026-12-13",
@@ -1775,14 +2398,6 @@
   [
    "2026-12-12",
    "news",
-   "SecurityWeek",
-   "AI-assisted hunting pushes GitHub bug bounty payouts near $1 million",
-   "GitHub has paid over $967,000 in bounties this year.",
-   "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/"
-  ],
-  [
-   "2026-12-12",
-   "news",
    "The Hacker News",
    "HashiCorp confirms HCP Terraform breach impacted customers",
    "A small subset of customers was affected and the service has been offline since Wednesday.",
@@ -1800,33 +2415,9 @@
    "2026-12-12",
    "news",
    "The Hacker News",
-   "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
-   "A randomness bug in Ledger's SDK lets attackers derive keys for some Taproot and other app accounts; suspected thefts are already reported.",
-   "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
-  ],
-  [
-   "2026-12-12",
-   "news",
-   "The Hacker News",
    "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
    "Turla-linked backdoor executes operator-supplied C# entirely in memory.",
    "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
-  ],
-  [
-   "2026-12-12",
-   "news",
-   "Security Affairs",
-   "Ryanair Wasn't Alone: Wizz Air and Jet2 Confirm Data Breaches",
-   "Two more airlines confirm breaches following Ryanair's payment-provider incident.",
-   "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html"
-  ],
-  [
-   "2026-12-12",
-   "news",
-   "BleepingComputer",
-   "EVE Online data breach exposes players' real-world identities",
-   "The game's developer says an intruder could link in-game characters to the real people behind them.",
-   "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/"
   ],
   [
    "2026-12-12",
@@ -1835,14 +2426,6 @@
    "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
    "An experiment lured AI attack agents testing an AWS environment into burning time and tokens on video games.",
    "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "BleepingComputer",
-   "FL Studio tells users 'please update' to fix code execution flaw",
-   "A crafted project file can run code in FL Studio versions up to 2026.1.",
-   "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/"
   ],
   [
    "2026-12-11",
@@ -1952,14 +2535,6 @@
    "2026-12-11",
    "news",
    "The Hacker News",
-   "Weekly recap: Exchange 0-day, iPhone exploit kits, AI attack frameworks",
-   "Weekly roundup with trending CVEs across Chrome, Android, Zimbra and HPE.",
-   "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "The Hacker News",
    "SharePoint 0-day exploited 2 months pre-patch, NetScaler hit with bootkit",
    "Plume Castle used CVE-2026-56164 and planted FLASHHILL on NetScaler gateways.",
    "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
@@ -1992,33 +2567,9 @@
    "2026-12-11",
    "news",
    "BleepingComputer",
-   "Ryanair data breach at payment provider impacts 500,000 passengers",
-   "A breach at payment provider APEXX exposed passenger data.",
-   "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "BleepingComputer",
-   "Czech government shuts down IT systems to contain cyberattack",
-   "The Interior Ministry took systems offline as a precaution.",
-   "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "BleepingComputer",
    "Unpatched critical orjson Python library flaws allow code execution",
    "Critical flaws in a popular JSON library remain without a fix.",
    "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "BleepingComputer",
-   "Police seize Chaos ransomware sites, confirm link to BlackSuit",
-   "German authorities tie Chaos to the BlackSuit operation taken down in 2025.",
-   "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/"
   ],
   [
    "2026-12-11",
@@ -2056,25 +2607,9 @@
    "2026-12-11",
    "news",
    "The Record",
-   "Cyberattack on investment giant Principal locks millions out of retirement accounts",
-   "Customers cannot reach their accounts after the attack.",
-   "https://therecord.media/principal-investments-cyberattack-disruption-for-customers"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "The Record",
    "Cyberattack on Czech Interior Ministry disrupts public services nationwide",
    "Public services across Czechia were disrupted.",
    "https://therecord.media/cyberattack-hits-czech-interior-ministry"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "The Record",
-   "CISA failed to test cyber tools deployed to nearly 100 federal agencies",
-   "DHS watchdog criticises CISA's tool rollout.",
-   "https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies"
   ],
   [
    "2026-12-11",
@@ -2103,26 +2638,10 @@
   [
    "2026-12-11",
    "news",
-   "SANS ISC",
-   "Stormcast: NemesIIS update, IIS emergency patch, Fortinet 0-day",
-   "Daily podcast covering this week's three biggest patches.",
-   "https://isc.sans.edu/podcastdetail/10214"
-  ],
-  [
-   "2026-12-11",
-   "news",
    "Help Net Security",
    "Microsoft rushes out emergency patch for exploited IIS vulnerability",
    "Coverage of the out-of-band fix for CVE-2026-105519.",
    "https://www.helpnetsecurity.com/2026/12/11/microsoft-iis-cve-2026-105519-exploitation/"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "Help Net Security",
-   "$10M+ losses more common at firms hit by AI agent and identity incidents",
-   "RSA report links combined incidents to larger losses.",
-   "https://www.helpnetsecurity.com/2026/12/11/rsa-ai-agent-security-risk-report/"
   ],
   [
    "2026-12-11",
@@ -2139,14 +2658,6 @@
    "Cisco's 'medium severity' email gateway flaws combine into critical root access",
    "Chained header-parsing bugs expose cluster-wide SSH keys.",
    "https://www.csoonline.com/article/4259511/ciscos-medium-severity-email-gateway-flaws-combine-into-a-critical-root-access-threat.html"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "CSO Online",
-   "The cyber disclosure dilemma: enterprises want researchers, but laws may deter them",
-   "Legal risk may chill vulnerability reporting.",
-   "https://www.csoonline.com/article/4259764/the-cyber-disclosure-dilemma-enterprises-want-researchers-but-laws-may-deter-them.html"
   ],
   [
    "2026-12-11",
@@ -2183,54 +2694,6 @@
   [
    "2026-12-11",
    "news",
-   "Security Affairs",
-   "Operation Checkmate Disrupts Chaos Ransomware Network Linked to 670 Victims",
-   "Law enforcement takedown of Chaos, tied to about 670 victims.",
-   "https://securityaffairs.com/205293/cyber-crime/operation-checkmate-disrupts-chaos-ransomware-network-linked-to-670-victims.html"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "SecurityWeek",
-   "Avant Data Breach Impacts Close to 11 Million People",
-   "Lender Avant disclosed a breach affecting nearly 11 million people.",
-   "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "SecurityWeek",
-   "Hack of FBI Jobs Portal Compromised Personal Information on at Least 100,000 People",
-   "A lawmaker says the FBI jobs portal breach exposed data on 100,000+ people.",
-   "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "The Record",
-   "US Labor Department coordinating with states after cyberattacks on unemployment systems",
-   "Federal coordination as states recover from AI-assisted attacks on benefits portals.",
-   "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "SC Media",
-   "CGI cybersecurity incident disrupts multiple state payroll systems",
-   "An incident at IT contractor CGI disrupted payroll systems in several US states.",
-   "https://www.scworld.com/news/cgi-cybersecurity-incident-disrupts-multiple-state-payroll-systems"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "SecurityWeek",
-   "GitHub Confirms Customer Data Stolen in May Cyberattack",
-   "A third-party review found customer names, business contacts and account details in some of the 4,300 copied internal repos.",
-   "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/"
-  ],
-  [
-   "2026-12-11",
-   "news",
    "SecurityWeek",
    "Intel's Etherscape Attack Turns Network Cards Into a VM Escape Route",
    "Intel researchers showed a malicious cloud tenant escaping into the host kernel through network card drivers.",
@@ -2239,26 +2702,10 @@
   [
    "2026-12-11",
    "news",
-   "SecurityWeek",
-   "In Other News: Cyber Command Hack, Celebrity Passports Exposed, Chinese Car Ban",
-   "Weekly roundup including a dating-site breach, a Changi Airport intrusion and new Mac malware.",
-   "https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/"
-  ],
-  [
-   "2026-12-11",
-   "news",
    "Help Net Security",
    "Microsoft Entra gives admins a way to block unwanted identity changes",
    "A new Entra policy option lets administrators lock identity resources against unwanted modification.",
    "https://www.helpnetsecurity.com/2026/12/11/microsoft-entra-resource-policy/"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "The Hacker News",
-   "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
-   "Citizen Lab found Paragon spyware repeatedly on the phone, with persistence that outlasts reboots and updates.",
-   "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html"
   ],
   [
    "2026-12-11",
@@ -2283,14 +2730,6 @@
    "Unpatched orjson flaws expose Python apps to code execution and forged tokens",
    "Researchers went public after the maintainer ignored reports, leaving the Python JSON library unpatched.",
    "https://www.csoonline.com/article/4259694/unpatched-orjson-flaws-expose-python-apps-to-code-execution-and-forged-tokens.html"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "The Record",
-   "Key cyber nominees clear Senate panel but face hurdles to confirmation",
-   "Nominees for national cyber director and CISA leadership advanced in committee.",
-   "https://therecord.media/key-cyber-nominees-clear-senate-panel"
   ],
   [
    "2026-12-10",
@@ -2413,52 +2852,12 @@
    "https://sekurak.pl/czy-krzywe-eliptyczne-i-rsa-zostaly-zlamane-i-czy-przejscie-na-pqc-jest-juz-niezbedne-analiza-najnowszych-ostrzezen-najwiekszych-firm-technologicznych/"
   ],
   [
-   "2026-12-10",
-   "research",
-   "Huntress",
-   "GTA VI Release Sparks a New Wave of Malware",
-   "Fake GTA VI downloads are being used to spread malware.",
-   "https://www.huntress.com/blog/gta-vi-malware"
-  ],
-  [
    "2026-12-09",
    "research",
    "Check Point Research",
    "Zero Trust Is Not Enough for AI Security: How Agents Fail Together",
    "Research on how groups of AI agents can fail in combination.",
    "https://research.checkpoint.com/2026/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together/"
-  ],
-  [
-   "2026-12-09",
-   "news",
-   "SecurityWeek",
-   "Cyberattacks Hit Several Munich Re Group Companies",
-   "The reinsurer took internet-facing systems offline worldwide while it investigates.",
-   "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/"
-  ],
-  [
-   "2026-12-09",
-   "news",
-   "CSO Online",
-   "Over 3,500 malicious GitHub repos expose blind spots in supply chain defenses",
-   "Stolen developer credentials could keep attackers inside after clean-up.",
-   "https://www.csoonline.com/article/4258449/over-3500-malicious-github-repos-expose-blind-spots-in-supply-chain-defenses.html"
-  ],
-  [
-   "2026-12-09",
-   "pl",
-   "Sekurak",
-   "Krytyczna podatność w GPGME (CVE-2026-129975)",
-   "An overly long user ID in an OpenPGP key can trigger RCE in GPGME; GnuPG issued an urgent advisory.",
-   "https://sekurak.pl/krytyczna-podatnosc-w-gpgme-cve-2026-129975-zbyt-dlugi-user-id-w-kluczu-openpgp-moze-prowadzic-do-rce/"
-  ],
-  [
-   "2026-12-09",
-   "pl",
-   "Kapitan Hack",
-   "Hakerzy wykorzystują ARTEX AI",
-   "Huntress links the ARTEX framework to at least four intrusions, including a payment-page skimmer.",
-   "https://kapitanhack.pl/sztuczna-inteligencja-przyspiesza-cyberataki-hakerzy-wykorzystuja-artex-ai-do-kradziezy-danych-i-przejmowania-serwerow-platnosci/"
   ],
   [
    "2026-12-09",
@@ -2479,42 +2878,10 @@
   [
    "2026-12-09",
    "research",
-   "Huntress",
-   "Drupal webshell attack builds a Microsoft 365 phishing page",
-   "Attackers used a Drupal admin login to plant a fake module, webshell and M365 credential-phishing page.",
-   "https://www.huntress.com/blog/drupal-webshell-attack"
-  ],
-  [
-   "2026-12-09",
-   "research",
    "Unit 42",
    "How Agentic AI Is Changing the Healthcare Cyberthreat Landscape",
    "How autonomous AI tooling is reshaping attacks against healthcare providers.",
    "https://unit42.paloaltonetworks.com/agentic-ai-healthcare-landscape/"
-  ],
-  [
-   "2026-12-08",
-   "pl",
-   "Kapitan Hack",
-   "Nowy zero-day w Microsoft Exchange (CVE-2026-145693)",
-   "Exploited OWA flaw with no permanent fix; on-prem Exchange SE needs the mitigation, Exchange Online is unaffected.",
-   "https://kapitanhack.pl/nowy-zero-day-w-microsoft-exchange-luka-cve-2026-145693-jest-aktywnie-wykorzystywana-a-poprawki-nie-ma/"
-  ],
-  [
-   "2026-12-08",
-   "research",
-   "Microsoft Threat Intelligence",
-   "ClickFix campaign targets crypto users with AI coding agent",
-   "A ClickFix chain installs a malicious extension and abuses a legitimate AI coding agent to steal data.",
-   "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
-  ],
-  [
-   "2026-12-08",
-   "research",
-   "Cisco Talos",
-   "Microsoft Patch Tuesday for December 2026",
-   "Talos counts 1,330 fixes, 108 critical, with Snort rules for prominent bugs.",
-   "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
   ],
   [
    "2026-12-08",
@@ -2557,28 +2924,12 @@
    "https://cert.pl/posts/2026/11/bezpieczne-zakupy-online/"
   ],
   [
-   "2026-11-23",
-   "research",
-   "Google Project Zero",
-   "VirtualBox Process Hardening on Windows 2026 Edition",
-   "James Forshaw examines weaknesses in VirtualBox's Windows process hardening.",
-   "https://projectzero.google/2026/11/virtualbox-process-hardening.html"
-  ],
-  [
    "2026-11-05",
    "research",
    "watchTowr Labs",
    "Barracuda Email Security Gateway pre-auth remote root RCE",
    "CVE-2026-116606 and CVE-2026-111560 in Barracuda ESG.",
    "https://labs.watchtowr.com/barracuda-networks-is-your-new-best-friend-barracuda-email-security-gateway-pre-auth-remote-root-rce-cve-2026-116606-cve-2026-111560/"
-  ],
-  [
-   "2026-11-03",
-   "pl",
-   "CERT Polska",
-   "Bug bounty dla administracji publicznej",
-   "CERT Polska launched a public-administration bug bounty with a 1 million PLN prize pool.",
-   "https://cert.pl/posts/2026/11/bug-bounty/"
   ],
   [
    "2026-10-30",
@@ -2590,43 +2941,27 @@
   ],
   [
    "",
-   "research",
-   "Kaspersky Securelist",
-   "The cloud's External layer: how pentesters cross the first trust boundary",
-   "Covers OpenStack flaws, SSRF through AI connectors, insecure cloud APIs and container escapes.",
-   "https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/"
-  ],
-  [
-   "",
    "news",
-   "BleepingComputer",
-   "Official Windows Mailbird installer compromised to push malware",
-   "Mailbird's own Windows installer was altered to deliver malware.",
-   "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
-  ],
-  [
-   "",
-   "news",
-   "BleepingComputer",
-   "Microsoft says December security updates may fail on some PCs",
-   "Microsoft acknowledges that the December updates may not install on some PCs.",
-   "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/"
-  ],
-  [
-   "",
-   "news",
-   "BleepingComputer",
-   "Deloitte discloses data breach affecting employee payroll info",
-   "Deloitte reports a breach involving employee payroll information.",
-   "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/"
+   "CyberScoop",
+   "Akira ransomware gang's infrastructure seized in 12-country crackdown",
+   "Europol and Eurojust led the operation, with one arrest.",
+   "https://cyberscoop.com/akira-ransomware-gangs-infrastructure-seized-in-12-country-crackdown/"
   ],
   [
    "",
    "news",
    "CyberScoop",
-   "Trump memo directs agencies to improve security with AI 'wherever possible'",
-   "Federal agencies are told to use AI to strengthen their security.",
-   "https://fedscoop.com/trump-memo-agency-ai-security-threats-si/"
+   "Researchers baited AI agents with retro video games. It worked.",
+   "Tracebit's decoy games distracted AI attack agents.",
+   "https://cyberscoop.com/tracebit-research-retro-video-games-distract-ai-hacking-agents/"
+  ],
+  [
+   "",
+   "research",
+   "Kaspersky Securelist",
+   "The cloud's External layer: how pentesters cross the first trust boundary",
+   "Covers OpenStack flaws, SSRF through AI connectors, insecure cloud APIs and container escapes.",
+   "https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/"
   ],
   [
    "",
@@ -2656,14 +2991,6 @@
    "",
    "news",
    "CyberScoop",
-   "At least 7 state unemployment systems remain offline after AI-leveraged attacks",
-   "State systems still down after AI-assisted attacks.",
-   "https://statescoop.com/at-least-7-state-unemployment-systems-remain-offline-after-cyberattacks-leveraged-by-ai/"
-  ],
-  [
-   "",
-   "news",
-   "CyberScoop",
    "Microsoft issues an emergency IIS patch two days after Patch Tuesday",
    "Context on the out-of-band release.",
    "https://cyberscoop.com/microsoft-emergency-out-of-band-iis-patch-cve-2026-105519/"
@@ -2675,30 +3002,6 @@
    "Emerging ransomware gang uses custom tool to take out security software",
    "Emperador's SystemKiller BYOVD tool disables EDR products before encryption.",
    "https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/"
-  ],
-  [
-   "",
-   "news",
-   "CyberScoop",
-   "CISA approved cyber tools for agencies without proper testing, watchdog finds",
-   "An inspector general says CISA cleared security tools for federal use without adequate testing.",
-   "https://fedscoop.com/cisa-cyber-testing-fail-inspector-general-report/"
-  ],
-  [
-   "",
-   "news",
-   "CyberScoop",
-   "Cyber experts, Democrats accuse feds of being asleep at the wheel on AI hacks",
-   "A House hearing criticised federal readiness for AI-enabled attacks on critical infrastructure.",
-   "https://cyberscoop.com/house-homeland-security-hearing-ai-enabled-hacking-cisa-critical-infrastructure/"
-  ],
-  [
-   "",
-   "news",
-   "Infosecurity Magazine",
-   "Microsoft 365 Outage Set to Ramp up Security Risks to Organizations",
-   "Experts warn that a Microsoft 365 outage creates openings for phishing and outage-themed scams.",
-   "https://www.infosecurity-magazine.com/news/microsoft-365-outage-security/"
   ]
  ],
  "feeds": [
@@ -2736,7 +3039,7 @@
    "Research",
    "Google Threat Intelligence (Mandiant)",
    "https://cloud.google.com/blog/topics/threat-intelligence",
-   "Listing returned no post list; posts found via search"
+   "Listing returned no dated post list; earlier posts kept"
   ],
   [
    "Research",
@@ -2892,19 +3195,19 @@
    "News",
    "Cyber Security Hub",
    "https://www.cshub.com/",
-   "Listing has no links or dates; articles found via search"
+   "Listing has no links or dates; search found no article from the last 7 days"
   ],
   [
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "Page could not be opened today; entries checked through news coverage"
+   "Page could not be opened today; entries checked through news coverage and KEV trackers"
   ],
   [
    "Official",
    "MSRC Security Update Guide",
    "https://msrc.microsoft.com/update-guide",
-   "MSRC guidance post could not be opened today; Windows message center used instead"
+   "Not read directly today; Windows message center and Exchange Team blog used instead"
   ]
  ]
 }

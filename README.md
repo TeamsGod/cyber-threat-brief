@@ -14,6 +14,6 @@ A daily threat intelligence brief for a Microsoft 365 / Entra / Defender securit
 
 ## How it's updated
 
-Claude generates the report every morning at 06:38 CET from public sources (CISA KEV, MSRC, vendor advisories, security news and research blogs) and commits a new `index.html` here, so the commit history works as an archive of past briefs.
+Claude refreshes the report every hour and commits the new `data.json` here, so the commit history works as an archive of past briefs. Once a day, at 06:00 CET, it runs a full scan of all sources (CISA KEV, MSRC, vendor advisories, security news, research blogs and team-added sources). The other hourly runs are quick incremental updates: new KEV entries, Microsoft advisories and the latest news. The page checks for new data every 5 minutes and reloads itself.
 
 All summaries are paraphrased, and CVSS scores and counts are as reported by the cited sources. Confirm details against vendor advisories before approving changes.

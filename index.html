@@ -207,7 +207,7 @@ footer{font-size:13px;color:var(--mute);padding-top:18px}
   <h3 style="font-size:20px;margin:26px 0 10px">Cited in this brief</h3>
   <ul id="srcs"></ul>
   <footer id="foot"></footer>
-  <p style="font-size:13px;color:var(--mute);margin-top:10px">Updated automatically every morning at 06:38 CET. Source and history: <a href="https://github.com/TeamsGod/cyber-threat-brief">github.com/TeamsGod/cyber-threat-brief</a></p>
+  <p style="font-size:13px;color:var(--mute);margin-top:10px">Updated automatically every hour (full scan of all sources daily at 06:00 CET). This page reloads itself when new data arrives. Source and history: <a href="https://github.com/TeamsGod/cyber-threat-brief">github.com/TeamsGod/cyber-threat-brief</a></p>
 </div></section>
 
 <style id="cyberpunk">
@@ -2600,6 +2600,14 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!srcDb)return;
 })();
 $('foot').textContent=`Generated ${D.generated} from public security news and CISA KEV. CVSS and counts are as reported by the cited sources; confirm against vendor advisories before change approval.`;
 })();
+</script>
+<script>
+{
+let seen=null;
+const check=async()=>{try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();const g=d.generated||'';if(seen===null){seen=g;return}if(g&&g!==seen&&!document.hidden)location.reload()}catch(e){}};
+check();setInterval(check,5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+}
 </script>
 </body>
 </html>

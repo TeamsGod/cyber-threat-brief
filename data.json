@@ -1,8 +1,8 @@
 {
- "date": "2026-12-19",
- "generated": "Saturday 19 December 2026, 19:07 CET",
- "headline": "Today is the CISA deadline for 18 exploited flaws: confirm the IIS2Bleed, Cisco ASA/FTD, SAP NetWeaver, FortiWeb, Veeam and F5 BIG-IP fixes are in and look for intruders",
- "lede": "CISA's deadline for 18 exploited flaws falls today, a Saturday, three more (PingAM, Barracuda mail gateways and Drupal with JSON:API) are due tomorrow, and the eight exploited Mitel MiCollab and MiVoice flaws CISA added on 18 December are reported to be due on 21 December. Exchange on-prem (OWA) and the Regular Labs Library for Joomla 3 are still exploited with no fix, so keep their mitigations in place over the weekend. NemesIIS keeps producing victims, and Orlen is still restoring systems after Thursday's attack; how attackers got into Orlen and Tauron is not public.",
+ "date": "2026-12-20",
+ "generated": "Sunday 20 December 2026, 20:06 CET",
+ "headline": "CISA deadlines fall today for PingAM, Barracuda mail gateways and Drupal JSON:API, and tomorrow for eight Mitel flaws: close them and confirm the 18 flaws due yesterday are fixed",
+ "lede": "Three exploited flaws (Ping Identity PingAM, Barracuda Email Security Gateway and Drupal core with JSON:API) are due under CISA's deadline today, a Sunday, and the eight exploited Mitel MiCollab and MiVoice Business flaws are reported due tomorrow. The 18 flaws due yesterday, including IIS2Bleed, Cisco ASA/FTD, SAP NetWeaver, FortiWeb, Veeam and F5 BIG-IP, are now overdue for anyone who missed them, while Exchange on-prem (OWA) and the Regular Labs Library for Joomla 3 are still exploited with no fix. Orlen says its stations are back to normal; how attackers got into Orlen and Tauron is still not public.",
  "figs": [
   [
    "31",
@@ -13,8 +13,8 @@
    "queue entries marked exploited"
   ],
   [
-   "19-21 Dec",
-   "CISA deadlines: 18 flaws today, 3 tomorrow, 8 Mitel flaws on Monday (reported)"
+   "20-21 Dec",
+   "CISA deadlines: 3 flaws today, 8 Mitel flaws tomorrow (reported)"
   ],
   [
    "2",
@@ -22,22 +22,6 @@
   ]
  ],
  "timeline": [
-  [
-   "Dec 12",
-   "d",
-   "CISA KEV deadline passes for NemesIIS, F5 BIG-IP APM and Cisco Secure Email Gateway. Huntress and The Hacker News report NemesIIS operators using the ARTEX AI framework to hunt for ASP.NET keys.",
-   "Hosts still unpatched after the federal deadline are behind attacker tempo, and patched hosts whose keys were taken remain open until the machine keys are rotated.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
-    ],
-    [
-     "Huntress",
-     "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
-    ]
-   ]
-  ],
   [
    "Dec 13",
    "d",
@@ -225,12 +209,16 @@
   [
    "Dec 16",
    "x",
-   "Acronis says two more flaws in its cPanel/WHM backup plugin are being exploited and ships a fixed build (1.9.3.1036 per Help Net Security, 1.9.3.1039 per The Hacker News).",
+   "Acronis says two more flaws in its cPanel/WHM backup plugin are being exploited and ships a fixed build. SecurityWeek (19 Dec) gives 1.9.3.1039 (HF5) as the fix, with 1.9.3.1040 (HF6) closing three more bugs; Help Net Security had cited 1.9.3.1036.",
    "Servers patched for the first Acronis flaw earlier this month still need the newer build. It matters to us only if we, or a hosting provider we use, run the plugin.",
    [
     [
      "Help Net Security (Acronis)",
      "https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/"
+    ],
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/"
     ]
    ]
   ],
@@ -402,7 +390,7 @@
    "Dec 17",
    "d",
    "CISA KEV deadline passed for the Acronis Backup plugin for cPanel/WHM and Plesk, CVE-2026-87887.",
-   "Attacks on cPanel/WHM servers are limited and targeted. The build that fixed this flaw has been replaced by a newer HF5 build (reports give 1.9.3.1036 or 1.9.3.1039), which closes two more exploited ones. Check that the newer build is the one installed.",
+   "Attacks on cPanel/WHM servers are limited and targeted. The build that fixed this flaw has been replaced by HF5 (1.9.3.1039, per SecurityWeek) and HF6 (1.9.3.1040), which close two more exploited flaws and three others. Check that one of these is installed.",
    [
     [
      "Security Affairs",
@@ -562,7 +550,7 @@
    "Dec 17",
    "p",
    "Broadcom ships VMSA-2026-0012: 13 VMware flaws, four rated 9.3, including a VM escape through the SVGA 3D adapter in ESX and a command injection in vCenter's SMB backup workflow. No attacks are reported.",
-   "It does not replace the exploited vCenter flaw due today, but the same maintenance window can cover both. Guest-to-host escape matters most on clusters that host VMs for less trusted users or vendors.",
+   "It does not replace the exploited vCenter flaw that was due on 18 December, but the same maintenance window can cover both. Guest-to-host escape matters most on clusters that host VMs for less trusted users or vendors.",
    [
     [
      "The Hacker News",
@@ -709,8 +697,8 @@
   [
    "Dec 19",
    "d",
-   "TODAY: CISA KEV deadline for 18 flaws, including Windows HTTP.sys CVE-2026-145705 (IIS2Bleed), Cisco ASA/FTD CVE-2026-131524, SAP NetWeaver CVE-2026-120017, FortiWeb CVE-2026-142383, Veeam Service Provider Console and F5 BIG-IP CVE-2026-41225.",
-   "The deadline is today. CISA also asks for a forensic check on Cisco, SAP, FortiWeb, Veeam and F5, which means looking for intruders as well as patching; it does not ask for one on IIS2Bleed.",
+   "CISA KEV deadline passed for 18 flaws, including Windows HTTP.sys CVE-2026-145705 (IIS2Bleed), Cisco ASA/FTD CVE-2026-131524, SAP NetWeaver CVE-2026-120017, FortiWeb CVE-2026-142383, Veeam Service Provider Console and F5 BIG-IP CVE-2026-41225.",
+   "The deadline has passed. CISA also asked for a forensic check on Cisco, SAP, FortiWeb, Veeam and F5, so any of these still unpatched should be treated as possibly entered; it did not ask for one on IIS2Bleed.",
    [
     [
      "CISA KEV data",
@@ -723,10 +711,22 @@
    ]
   ],
   [
+   "Dec 19",
+   "x",
+   "Orlen says all disrupted stations are working again and card payments are normal. Deputy PM Gawkowski says state institutions are at heightened readiness; Rzeczpospolita reports a ransom demand to Tauron, which Tauron has not confirmed. The energy minister says Orlen's findings point to Russia.",
+   "How the attackers got in is still not public, so there is no specific flaw to patch. Expect phishing that uses the Orlen and Tauron incidents as a lure, and for Tauron customers among staff, possible misuse of leaked personal data.",
+   [
+    [
+     "BankInfoSecurity",
+     "https://www.bankinfosecurity.com/poland-raises-cyber-alert-after-energy-sector-attacks-a-33756"
+    ]
+   ]
+  ],
+  [
    "Dec 20",
    "d",
-   "CISA KEV deadline for Ping Identity PingAM CVE-2026-133146, Barracuda Email Security Gateway CVE-2026-151754 and Drupal core CVE-2026-154269.",
-   "Due tomorrow, a Sunday, so close these today where possible. CISA asks for a forensic check on Barracuda and PingAM, which means looking for intruders as well as patching; it does not ask for one on Drupal.",
+   "TODAY: CISA KEV deadline for Ping Identity PingAM CVE-2026-133146, Barracuda Email Security Gateway CVE-2026-151754 and Drupal core CVE-2026-154269.",
+   "Due today, a Sunday. CISA asks for a forensic check on Barracuda and PingAM, which means looking for intruders as well as patching; it does not ask for one on Drupal.",
    [
     [
      "CISA KEV data",
@@ -746,7 +746,7 @@
    "Dec 21",
    "d",
    "CISA KEV deadline (as reported) for the eight Mitel MiCollab and MiVoice Business flaws, CVE-2026-146888 and seven others.",
-   "MiCollab servers are often reachable from the internet for conferencing; patch to 10.3 HF1 and check for web shells and stolen domain credentials before Monday.",
+   "Due tomorrow. MiCollab servers are often reachable from the internet for conferencing; patch to 10.3 HF1 and check for web shells and stolen domain credentials before Monday morning.",
    [
     [
      "MarketIntelLabs",
@@ -893,7 +893,7 @@
    "Microsoft",
    7.5,
    1,
-   "Exploited: Microsoft updated its advisory on Dec 16 to say it has reliable evidence of attacks; added to KEV the same day; KEV due today, Dec 19; ConnectWise saw probing from Dec 11; fixed Dec 8",
+   "Exploited: Microsoft updated its advisory on Dec 16 to say it has reliable evidence of attacks; added to KEV the same day; KEV deadline passed Dec 19; ConnectWise saw probing from Dec 11; fixed Dec 8",
    "Install the December Windows cumulative update and restart: KB5134635 (Server 2025), KB5133464 (2022), KB5134640 (2019); these numbers come from secondary sources, so confirm them with Microsoft. If that must wait, disable HTTP/2 and HTTP/3 in HTTP.sys and reboot (this breaks gRPC). Rotate machineKey and passwords stored in web.config on servers exposed before patching. For Exchange, Microsoft has released a key rotation script, Reset-ExchangeAspNetKeys.ps1; it was tested only on Subscription Edition RTM and CU1 and shows a warning on Exchange 2016 and 2019",
    "With no login, crafted web requests make Windows leak server memory, which can include the web.config machineKey. Microsoft scores it 7.5 as an information leak, but researchers turned it into code execution on IIS in their lab and rate that chain 9.8; their exploit is not public. Keys already copied still work after the patch. The .NET update for NemesIIS does not fix this flaw.",
    [
@@ -980,7 +980,7 @@
    "Cisco",
    10,
    1,
-   "Exploited since at least November, per Cisco; no workaround; added to KEV Dec 16; KEV due today, Dec 19 (CISA data; The Hacker News dates the listing Dec 15)",
+   "Exploited since at least November, per Cisco; no workaround; added to KEV Dec 16; KEV deadline passed Dec 19 (CISA data; The Hacker News dates the listing Dec 15)",
    "Check the running configuration for webvpn enabled on an interface, or crypto ikev2 enable with client-services. If either is present, update to ASA 9.20.4.54, 9.22.3.50 or 9.24.10.3, or FTD hot fix 7.4.12-HZ-3, 7.6.10-ES-1 or 10.1.1-E-1 (10.1.1-F-2 on the 200 Series). Older branches: Cisco's September releases already close this flaw, but not the four SSL VPN flaws below: ASA 9.16.4.103, 9.18.4.94 or 9.23.1.47; FTD 7.0.10, 7.2.12, 7.7.13 or 10.0.2. Confirm the build in Cisco Software Checker",
    "Anyone who can reach the VPN service can crash the firewall or run code as root with crafted HTTP requests and no login. Cisco says its September hardening release already closes this flaw, so check first whether each device has it. Cisco published no indicators of compromise, so an update alone does not show whether a device was already breached; CISA marks the flaw for a forensic check. FMC is not affected.",
    [
@@ -1046,7 +1046,7 @@
    "SAP",
    10,
    1,
-   "Exploited since the second week of December, per Onapsis; fixed in November; no public exploit known; added to KEV Dec 16; KEV due today, Dec 19",
+   "Exploited since the second week of December, per Onapsis; fixed in November; no public exploit known; added to KEV Dec 16; KEV deadline passed Dec 19",
    "Install SAP Note 3849308 (November patch day); SAP gives no workaround. Until it is in, block unused /sap/saml2/ paths at the Web Dispatcher or proxy and lock DDIC and SAP* logins. In ICM, Web Dispatcher or proxy logs look for a metadata request followed by SAML POSTs, or SAML POSTs with no trip to the identity provider, then review privileged logons, new accounts and role changes",
    "Where SAML 2.0 logon is enabled, an attacker with no password can send a forged, unsigned SAML response and log in as any existing user they can name, including administrators. Patching does not remove accounts or role changes made in such a session.",
    [
@@ -1154,7 +1154,7 @@
    "Fortinet",
    9.8,
    1,
-   "Exploited since Dec 15, per Lava Security honeypots; patched Dec 9; public exploit code; added to KEV Dec 16; KEV due today, Dec 19. The copy of Fortinet's advisory we read (Dec 15) still listed it as not exploited",
+   "Exploited since Dec 15, per Lava Security honeypots; patched Dec 9; public exploit code; added to KEV Dec 16; KEV deadline passed Dec 19. The copy of Fortinet's advisory we read (Dec 15) still listed it as not exploited",
    "Upgrade to 8.0.6, 7.6.10, 7.4.14 or 7.2.13 (affected: 8.0.2 to 8.0.5, 7.6.5 to 7.6.9, 7.4.10 to 7.4.13, 7.2.12). Take the management interface off the internet and set trusted hosts for every admin. Then look for unknown admin accounts (seen in attacks: test_admin, wafadmin, sys_admin, atlas_poc_c7e7f496 and short random names such as e74392a7); if you find one, remove it, rotate every stored credential and reissue the TLS certificates",
    "One web request to the management interface gives admin rights without a login. In the attacks seen, intruders added their own admin account, downloaded the configuration with password hashes, directory passwords and private TLS keys, and moved on to internal applications. Upgrading does not remove accounts they already created.",
    [
@@ -1187,7 +1187,7 @@
    "Ping Identity",
    9.5,
    1,
-   "Added to KEV as exploited Dec 17; KEV due tomorrow, Dec 20; no details of the attacks are public. The CVE data we read lists no fixed version, and we could not open Ping's advisory SECADV202609",
+   "Added to KEV as exploited Dec 17; KEV due today, Dec 20; no details of the attacks are public. The CVE data we read lists no fixed version, and we could not open Ping's advisory SECADV202609",
    "Find out whether we or a supplier host PingAM. If so, switch off self-service registration in the top-level realm or take it off the internet, then follow advisory SECADV202609 for the fix. Review recent sign-ups for usernames that match built-in or reserved accounts, and check what those accounts did",
    "With no login, an attacker can register a username that matches a reserved identity and briefly gain elevated access to the sign-on server, which guards every application behind it. Only default, unhardened self-hosted setups with self-registration open in the top-level realm are described as affected. Entra ID is not involved. CISA marks the flaw for a forensic check, so look for intruders as well.",
    [
@@ -1220,7 +1220,7 @@
    "Barracuda",
    9.2,
    1,
-   "Exploited as a zero-day on a limited number of appliances, per Barracuda; patched Dec 16; added to KEV Dec 17; KEV due tomorrow, Dec 20; no public exploit known, per SecurityOnline",
+   "Exploited as a zero-day on a limited number of appliances, per Barracuda; patched Dec 16; added to KEV Dec 17; KEV due today, Dec 20; no public exploit known, per SecurityOnline",
    "On firmware 9.2, 9.3 or 9.4 confirm that patch BNSF-40690 is installed; it arrives by itself only where automatic patching is on. Firmware 9.1 and older must move to 9.4.0.033. Allow the web interface only from trusted networks. Look for unexpected files, unknown scheduled tasks and gaps in the logs, and call Barracuda Support if you find any. After a move to 9.4, retrain the Bayesian filter and expect DKIM checks to fail on mail signed with rsa-sha1",
    "Anyone who can reach the web interface can run commands on the mail gateway without a login. In the cases Barracuda investigated, attackers became root, left files that persist and deleted log entries, and the patch does not remove them. The fixes from 2 November for two earlier gateway flaws do not cover this one. Relevant only if we or a supplier run this appliance. CISA marks it for a forensic check, so look for intruders as well as patching.",
    [
@@ -1253,7 +1253,7 @@
    "Drupal",
    null,
    1,
-   "Exploited in the wild, per Drupal's advisory of Dec 16; fixed the same day; added to KEV Dec 17; KEV due tomorrow, Dec 20; Drupal rates it Critical (17 of 25), no CVSS found",
+   "Exploited in the wild, per Drupal's advisory of Dec 16; fixed the same day; added to KEV Dec 17; KEV due today, Dec 20; Drupal rates it Critical (17 of 25), no CVSS found",
    "Update to 10.6.24, 11.4.15, 11.5.1 or 12.0.1. Drupal 8, 9 and 11.3 or older get no fix and must move to a supported branch; 10.6.24 is a one-off for a branch that is already out of support. If that must wait, uninstall JSON:API (this breaks front ends that read through it). Update contributed web-service modules such as GraphQL as well. Then review web logs for unusual /jsonapi requests and rotate any keys or tokens the site may have exposed",
    "Anyone on the internet can read data the site should keep private, with no login. Only sites with JSON:API installed are affected. Ask who runs our public websites, agencies and suppliers included. The update does not undo a leak that has already happened.",
    [
@@ -1458,7 +1458,7 @@
    7.5,
    1,
    "Exploited in limited, targeted attacks; KEV deadline passed Dec 17; first fix since superseded on cPanel/WHM",
-   "Check whether we or our hosting providers use the plugin. On cPanel/WHM go straight to the newest HF5 build of 1.9.3 (1.9.3.1036 per Help Net Security, 1.9.3.1039 per The Hacker News; check the Acronis advisory), which replaces 1.9.3.1031; users of 1.9.4 are told to go back to 1.9.3. Security Affairs gives 1.8.12.659 as the fixed Plesk build; confirm in Acronis advisory SEC-12645",
+   "Check whether we or our hosting providers use the plugin. On cPanel/WHM go straight to 1.9.3.1040 (HF6) or at least 1.9.3.1039 (HF5), per SecurityWeek, which replace 1.9.3.1031; users of 1.9.4 are told to go back to 1.9.3. Security Affairs gives 1.8.12.659 as the fixed Plesk build; confirm in Acronis advisory SEC-12645",
    "An authorization flaw exposes sensitive information on web hosting servers. Unexpected changes to backup plans or unknown pre- or post-backup commands can be signs of abuse.",
    [
     [
@@ -1482,10 +1482,14 @@
    "Acronis",
    8.8,
    1,
-   "Exploited in limited, targeted attacks, per Acronis; CVSS 8.8 each (rated by Acronis); hotfix out for 1.9.3, none yet for 1.9.4; reports differ on the fixed build (1.9.3.1036 per Help Net Security, 1.9.3.1039 per The Hacker News); added to CISA KEV on Dec 18, due Jan 1 per one report",
-   "Update 1.9.3 to the latest HF5 build and confirm the exact build number in the Acronis advisory, since reports give 1.9.3.1036 or 1.9.3.1039; move 1.9.4 back to 1.9.3 first. Then check protection plans for unexpected changes and Backup Options for unknown pre- or post-commands. If you suspect compromise, delete the local API client and register a new one",
+   "Exploited in limited, targeted attacks, per Acronis; CVSS 8.8 each (rated by Acronis); SecurityWeek (Dec 19) says build 1.9.3.1039 (HF5) fixes both and 1.9.3.1040 (HF6) fixes three further non-exploited bugs (Help Net Security earlier cited 1.9.3.1036); no fix yet reported for 1.9.4; added to CISA KEV on Dec 18, due Jan 1, 2027",
+   "Update 1.9.3 to HF6 (1.9.3.1040) or at least HF5 (1.9.3.1039); move 1.9.4 back to 1.9.3 first. Then check protection plans for unexpected changes and Backup Options for unknown pre- or post-commands. If you suspect compromise, delete the local API client and register a new one",
    "One flaw is an authorization gap in log collection and the other an OS command injection; together they are used to escalate privileges on the hosting server. A server patched for CVE-2026-87887 earlier this month still needs this newer build. It matters to us only if we, or a hosting provider we use, run the plugin.",
    [
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/"
+    ],
     [
      "Help Net Security",
      "https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/"
@@ -1511,7 +1515,7 @@
    "Veeam",
    9.5,
    1,
-   "Exploited, per Canada's Cyber Centre (Dec 2); patched in August; added to KEV Dec 16; KEV due today, Dec 19. Canadian and Italian agencies link the attacks to campaigns that use AI attack frameworks, per Security Affairs",
+   "Exploited, per Canada's Cyber Centre (Dec 2); patched in August; added to KEV Dec 16; KEV deadline passed Dec 19. Canadian and Italian agencies link the attacks to campaigns that use AI attack frameworks, per Security Affairs",
    "Upgrade to 9.3.0.35057 or later (9.3 Patch 1 is the current build). Limit TCP 9999, 1280 and 6180 to known networks. If you find signs of compromise, re-enrol the agents, rotate stored credentials and check restore points",
    "With no login, an attacker can pose as a managed backup agent, take its credentials, then write files on the console and possibly run code. Certificates issued before the patch stay valid afterwards. It matters to us if we, or a provider that runs our backups, use this console; it is a separate product from Veeam Backup & Replication.",
    [
@@ -1540,7 +1544,7 @@
    "F5",
    8.6,
    1,
-   "Added to KEV as exploited Dec 16; KEV due today, Dec 19; fixed in May; F5 scores it 8.6 (CVSS 4.0) or 9.1 (3.1)",
+   "Added to KEV as exploited Dec 16; KEV deadline passed Dec 19; fixed in May; F5 scores it 8.6 (CVSS 4.0) or 9.1 (3.1)",
    "Update to 17.1.3.2, 17.5.1.6 or 21.0.0.2. The CVE record lists all of 16.1 as affected with no fixed release, so plan a move. Keep the management interface on admin networks and review accounts with the Manager role or higher",
    "The attacker needs a login with at least the Manager role, then can run any command on the device. That makes it a second step after stolen admin credentials, so a leaked BIG-IP password becomes full control of the traffic gateway.",
    [
@@ -1569,7 +1573,7 @@
    "Claris",
    9.1,
    1,
-   "Added to KEV as exploited Dec 16; KEV due today, Dec 19; CVE published in September",
+   "Added to KEV as exploited Dec 16; KEV deadline passed Dec 19; CVE published in September",
    "Update to 26.0.3. Until then block outside access to the XML Web Publishing endpoints, and check web logs for requests that reached them",
    "A request with a special header reaches the XML interface even when an administrator has switched it off, with no login. Data in the hosted databases could be read or changed. Relevant only if a department runs its own FileMaker server.",
    [
@@ -1594,7 +1598,7 @@
    "Vercel",
    9.1,
    1,
-   "Added to KEV as exploited Dec 16; KEV due today, Dec 19; fixed in 2025",
+   "Added to KEV as exploited Dec 16; KEV deadline passed Dec 19; fixed in 2025",
    "Update self-hosted apps to 12.3.5, 13.5.9, 14.2.25 or 15.2.3 and later. If that must wait, drop outside requests that carry the x-middleware-subrequest header at the proxy or WAF",
    "One extra header skips the login and access checks that an app does in middleware, so protected pages open without an account. Apps hosted on Vercel are protected; our own and supplier-built Next.js sites are the ones to check.",
    [
@@ -1615,7 +1619,7 @@
    "Zyxel",
    9.8,
    1,
-   "Added to KEV as exploited Dec 16; KEV due today, Dec 19; flaw dates from 2022",
+   "Added to KEV as exploited Dec 16; KEV deadline passed Dec 19; flaw dates from 2022",
    "Find any Zyxel firewall in branch offices. USG/ZyWALL up to 4.70 and USG FLEX, ATP and VPN up to 5.20 are affected: install newer firmware, confirm the version with Zyxel, and take the web interface off the internet",
    "An attacker with no login can get administrator access through the web interface. Old branch firewalls that nobody maintains are the likely victims, and a taken-over one leads straight into the office network.",
    [
@@ -1636,7 +1640,7 @@
    "Apache",
    8.1,
    1,
-   "Added to KEV as exploited Dec 16; KEV due today, Dec 19; fixed in 2.4.60 (July 2024)",
+   "Added to KEV as exploited Dec 16; KEV deadline passed Dec 19; fixed in 2.4.60 (July 2024)",
    "Servers on 2.4.60 or later are fixed; if you are updating anyway, go to 2.4.72, which also closes the critical HTTP/2 flaw below. Test rewrite rules first, because some unsafe ones stop working. Check web servers bundled inside appliances too",
    "With certain rewrite rules, an attacker can run scripts that should not be reachable by URL, or read their source code. Exposure depends on each server's configuration.",
    [
@@ -1657,7 +1661,7 @@
    "Several",
    null,
    1,
-   "All added to KEV as exploited Dec 16; KEV due today, Dec 19; fixes have long been available",
+   "All added to KEV as exploited Dec 16; KEV deadline passed Dec 19; fixes have long been available",
    "Check the inventory for old versions: Tomcat 10.1.13, 9.0.81 or 8.5.93 and earlier; Argo CD before 2.9.17, 2.10.12 or 2.11.3; ADOdb before 5.22.9; Liferay Portal 7.4 up to 7.4.3.132; Apple devices that stopped at 2022 system versions. Update or retire them",
    "Most need a specific setup: ADOdb (CVSS 10) allows database commands only through one PostgreSQL function, Tomcat only behind a proxy, and the Apple flaws need a malicious app. Machines patched since 2025 should already be safe, so this is a hunt for forgotten systems.",
    [
@@ -3051,7 +3055,7 @@
   ],
   "note": "Tallies differ by source: BleepingComputer counts 1,541 flaws and Security Boulevard 1,323 with 102 critical. Bars are to scale.",
   "list": [
-   "<b>IIS: verify, do not assume.</b> Three layers are needed: the December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519) and the cumulative update (IIS2Bleed, on the CISA exploited list and due today, 19 December). Remember the less obvious IIS hosts: Exchange, SharePoint, WSUS and Remote Desktop Web. Confirm the reboot and rotate machine keys on anything exposed before patching.",
+   "<b>IIS: verify, do not assume.</b> Three layers are needed: the December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519) and the cumulative update (IIS2Bleed, on the CISA exploited list, deadline passed on 19 December). Remember the less obvious IIS hosts: Exchange, SharePoint, WSUS and Remote Desktop Web. Confirm the reboot and rotate machine keys on anything exposed before patching.",
    "<b>Exchange: new script for key rotation.</b> Microsoft's Exchange team has released Reset-ExchangeAspNetKeys.ps1, because keys stolen through IIS2Bleed keep working after the patch. It was tested only on Subscription Edition RTM and CU1. Exchange 2016 and 2019 are out of support, and the script shows a warning there. Patch first, then rotate.",
    "<b>Exchange on-prem is the weak spot.</b> CVE-2026-145693 is exploited and unpatched (Exchange Online is not affected). The automatic mitigation reaches only servers on the June 2026 update or later. Install KB5133455 for the two zero-click RCEs.",
    "<b>French Treasury breached through a Microsoft product.</b> The intrusion happened on the night of 9 to 10 December. The ministry has not named the product or the flaw, and no link to the IIS flaws is confirmed. It is one more reason to finish the IIS and Exchange checks.",
@@ -4117,9 +4121,41 @@
   [
    "Google finds new way to trigger critical Linux kernel flaw (The Hacker News)",
    "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+  ],
+  [
+   "SecurityWeek: Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+   "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/"
+  ],
+  [
+   "BankInfoSecurity: Poland raises cyber alert after energy sector attacks",
+   "https://www.bankinfosecurity.com/poland-raises-cyber-alert-after-energy-sector-attacks-a-33756"
   ]
  ],
  "news": [
+  [
+   "2026-12-19",
+   "news",
+   "BleepingComputer",
+   "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+   "Intruders reached systems behind Konami's Konami Style web store that held customer account records going back to 2003, affecting up to 2.24 million accounts.",
+   "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
+  ],
+  [
+   "2026-12-19",
+   "news",
+   "SecurityWeek",
+   "Russian Jailed in US for Role in ICS Hacking Spree",
+   "A Russian national tied to the state-backed group Sector16 received a US prison sentence for breaking into industrial control and SCADA systems.",
+   "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/"
+  ],
+  [
+   "2026-12-19",
+   "news",
+   "SecurityWeek",
+   "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+   "SecurityWeek says the two exploited Acronis cPanel/WHM plugin flaws (CVE-2026-152070, CVE-2026-152079) are fixed in build 1.9.3.1039, with a later HF6 build closing three more high-severity bugs; CISA's federal deadline is 1 January.",
+   "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/"
+  ],
   [
    "2026-12-19",
    "news",
@@ -6481,94 +6517,6 @@
    "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
   ],
   [
-   "2026-12-12",
-   "pl",
-   "Sekurak",
-   "Wyciek haseł oraz e-maili z Wizz Air. Co robić?",
-   "Wizz Air leaked hashed passwords and e-mails; weak passwords can be cracked, so users should switch to long unique ones.",
-   "https://sekurak.pl/wyciek-hasel-oraz-e-maili-z-wizz-air-co-robic/"
-  ],
-  [
-   "2026-12-12",
-   "news",
-   "The Hacker News",
-   "HashiCorp confirms HCP Terraform breach impacted customers",
-   "A small subset of customers was affected and the service has been offline since Wednesday.",
-   "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
-  ],
-  [
-   "2026-12-12",
-   "news",
-   "The Hacker News",
-   "NemesIIS hackers use ARTEX AI to hunt for ASP.NET keys",
-   "Post-exploitation searches for machine keys and database credentials to survive patching.",
-   "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
-  ],
-  [
-   "2026-12-12",
-   "news",
-   "The Hacker News",
-   "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
-   "Turla-linked backdoor executes operator-supplied C# entirely in memory.",
-   "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
-  ],
-  [
-   "2026-12-12",
-   "news",
-   "BleepingComputer",
-   "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
-   "An experiment lured AI attack agents testing an AWS environment into burning time and tokens on video games.",
-   "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/"
-  ],
-  [
-   "2026-12-11",
-   "news",
-   "The Register",
-   "Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS",
-   "The Register on the second exploited IIS flaw in a week.",
-   "https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222"
-  ],
-  [
-   "2026-12-11",
-   "pl",
-   "Niebezpiecznik",
-   "30 mln zł kary dla ALAB za wyciek z 2023 r.",
-   "ALAB says it will appeal the data-protection fine.",
-   "https://niebezpiecznik.pl/post/niemal-30-mln-zl-kary-dla-alab-za-wyciek-sprzed-trzech-lat/"
-  ],
-  [
-   "2026-12-11",
-   "pl",
-   "Zaufana Trzecia Strona",
-   "Weekendowa Lektura: odcinek 706 [2026-12-11]. Bierzcie i czytajcie",
-   "Weekly link roundup featuring interviews on AI-driven attacks and the actively exploited IIS flaws.",
-   "https://zaufanatrzeciastrona.pl/post/weekendowa-lektura-odcinek-706-2026-12-11-bierzcie-i-czytajcie/"
-  ],
-  [
-   "2026-12-10",
-   "research",
-   "Google Project Zero",
-   "Testing ubiquitous binary formats, Part 1: zlib(s)",
-   "Agent-built tools that generate and mutate bitstreams to test compression parsers.",
-   "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"
-  ],
-  [
-   "2026-12-10",
-   "research",
-   "Google Security Blog",
-   "Post-quantum security on Android",
-   "Google has pulled its post-quantum migration target forward to 2029.",
-   "https://blog.google/security/post-quantum-security-on-android/"
-  ],
-  [
-   "2026-11-05",
-   "research",
-   "watchTowr Labs",
-   "Barracuda Email Security Gateway pre-auth remote root RCE",
-   "CVE-2026-116606 and CVE-2026-111560 in Barracuda ESG.",
-   "https://labs.watchtowr.com/barracuda-networks-is-your-new-best-friend-barracuda-email-security-gateway-pre-auth-remote-root-rce-cve-2026-116606-cve-2026-111560/"
-  ],
-  [
    "",
    "news",
    "CyberScoop",
@@ -6716,7 +6664,7 @@
    "Poland",
    "Zaufana Trzecia Strona",
    "https://zaufanatrzeciastrona.pl/",
-   ""
+   "Latest post is the 11 Dec weekly roundup; nothing newer"
   ],
   [
    "Poland",
@@ -6806,13 +6754,13 @@
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   ""
+   "Feed copy showed nothing newer than 18 Dec"
   ],
   [
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "RSS feed served a stale October copy; homepage used instead"
+   "RSS feed served a stale copy; homepage used (newest 19 Dec)"
   ],
   [
    "News",
@@ -6854,7 +6802,7 @@
    "News",
    "SANS ISC",
    "https://isc.sans.edu/",
-   "Homepage showed only the latest Stormcast; diaries not listed"
+   "Homepage showed only the 18 Dec Stormcast; diaries not listed"
   ],
   [
    "News",
@@ -6896,13 +6844,13 @@
    "News",
    "Cyber Security Hub",
    "https://www.cshub.com/",
-   "Listing has no links or dates; site search found no article from the last 7 days"
+   "Listing has no links or dates; no article from the last 7 days confirmed"
   ],
   [
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "Alert page for 18 Dec could not be fetched; additions confirmed via secondary reports"
+   "No additions found since 18 Dec; checked via web search and secondary reports"
   ],
   [
    "Official",

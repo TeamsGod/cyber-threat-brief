@@ -67,7 +67,7 @@ nav a:hover{color:var(--green)}
 </style>
 <section class="band" id="timeline"><div class="wrap">
   <h2>Exploitation is outrunning patch cycles this week</h2>
-  <p style="margin:0 0 6px;color:var(--mute)">Exploitation events, vendor fixes and CISA KEV federal remediation deadlines, newest last.</p>
+  <p style="margin:0 0 6px;color:var(--mute)">Exploitation events, vendor fixes and CISA KEV federal remediation deadlines, newest first (upcoming deadlines at the top).</p>
   <div class="rail" id="rail"></div>
 </div></section>
 
@@ -2537,7 +2537,8 @@ $('headline').textContent=D.headline;
 $('lede').textContent=D.lede;
 $('figs').innerHTML=D.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
 const tl={x:'Exploited',d:'Deadline',p:'Patch'};
-$('rail').innerHTML=D.timeline.map(e=>`<div class="ev${/TODAY/.test(e[2])?' today':''}"><time>${esc(e[0])}</time><div><span class="tag ${e[1]}">${tl[e[1]]}</span>${esc(e[2])}${e[3]?`<small class="trisk">${esc(e[3])}</small>`:''}${(e[4]||[]).length?`<small class="tsrc">Sources: ${e[4].map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</small>`:''}</div></div>`).join('');
+const tlSorted=D=>{const M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};const ry=+String(D.date||'').slice(0,4)||new Date().getFullYear(),rm=+String(D.date||'').slice(5,7)-1;const key=e=>{const m=/^([A-Za-z]{3})\s+(\d{1,2})/.exec(e[0]||'');if(!m||!(m[1] in M))return -1;let y=ry;const mo=M[m[1]];if(rm>=10&&mo<=1)y++;else if(rm<=1&&mo>=10)y--;return y*10000+mo*100+(+m[2])};return (D.timeline||[]).map((e,i)=>[key(e),i,e]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]).map(x=>x[2])};
+$('rail').innerHTML=tlSorted(D).map(e=>`<div class="ev${/TODAY/.test(e[2])?' today':''}"><time>${esc(e[0])}</time><div><span class="tag ${e[1]}">${tl[e[1]]}</span>${esc(e[2])}${e[3]?`<small class="trisk">${esc(e[3])}</small>`:''}${(e[4]||[]).length?`<small class="tsrc">Sources: ${e[4].map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</small>`:''}</div></div>`).join('');
 let mode='all';
 const draw=()=>{
   const q=$('q').value.trim().toLowerCase();

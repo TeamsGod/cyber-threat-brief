@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated": "Tuesday 22 December 2026, 11:05 CET",
+ "generated": "Tuesday 22 December 2026, 12:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December, and Huntress saw ClickDimensions secrets abused in 18 tenants. Apple also fixed CVE-2026-145459 in iOS backups, which it says may have been used against specific targeted individuals. The eight Mitel flaws are now past CISA's reported deadline, Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and the next KEV deadline is tomorrow (F5 AI Guardrails, WhatsApp for Android).",
  "figs": [
@@ -807,6 +807,18 @@
     [
      "Windows Forum",
      "https://windowsforum.com/news/office-online-server-support-ends-december-31-2026-microsoft-issues-security-guidance.457100/"
+    ]
+   ]
+  ],
+  [
+   "Dec 22",
+   "p",
+   "TODAY: OpenWrt 25.12.7 fixes a 9.8-rated, login-free root command flaw in the uhttpd web interface (GHSA-788h-w5m4-j5xv; CVE requested). Older 24.10 builds get no fix.",
+   "Matters for any OpenWrt-based router or access point we run in branches or labs. The default firewall keeps it off the internet, so the exposure is from inside the network.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
     ]
    ]
   ]
@@ -2686,6 +2698,23 @@
    ]
   ],
   [
+   "P1",
+   "GHSA-788h-w5m4-j5xv (CVE pending)",
+   "OpenWrt routers with uhttpd-mod-ubus (code from 2013; 25.12.6 and earlier; 24.10 and older have no fixed build)",
+   "OpenWrt",
+   9.8,
+   0,
+   "Fixed in OpenWrt 25.12.7 and in uhttpd 2026.11.05~93b05e0b; no attacks or KEV listing reported",
+   "Inventory OpenWrt-based routers and access points (branch offices, labs, OT); update to 25.12.7 and block LAN access to the web interface on 24.10 and older",
+   "Anyone who can reach the router's web interface can run commands as root with no login, and changing the admin password does not help. The default firewall blocks the internet side, so the risk is an attacker already on the LAN or a guest network that can reach the interface.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
+    ]
+   ]
+  ],
+  [
    "P2",
    "CVE-2026-135312",
    "Windows Narrator lock-screen bypass",
@@ -4256,9 +4285,21 @@
   [
    "CVE-2026-156441 Quantum CatDV (SecurityOnline)",
    "https://securityonline.info/cve-watchtower/cve-2026-156441/"
+  ],
+  [
+   "OpenWrt patches 13-year-old router web interface flaw (The Hacker News)",
+   "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-22",
+   "news",
+   "The Hacker News",
+   "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+   "OpenWrt 25.12.7 closes a 9.8-rated flaw in the uhttpd ubus module that lets anyone who can reach the router's web interface run commands as root without logging in.",
+   "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
+  ],
   [
    "2026-12-22",
    "news",
@@ -6990,6 +7031,18 @@
    "Newest post 5 Nov; latest kept"
   ],
   [
+   "Research",
+   "Rapid7",
+   "https://www.rapid7.com/blog/",
+   "Listing has no dates; open posts to date them"
+  ],
+  [
+   "Research",
+   "Dragos (OT/ICS)",
+   "https://www.dragos.com/blog/",
+   ""
+  ],
+  [
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
@@ -7086,6 +7139,12 @@
    "Listing has no links or dates; no article from the last 7 days confirmed"
   ],
   [
+   "News",
+   "CyberBrief (daily)",
+   "https://daily.cyberbrief.news/",
+   "Page loads by script; found via search"
+  ],
+  [
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -7096,6 +7155,48 @@
    "MSRC Security Update Guide",
    "https://msrc.microsoft.com/update-guide",
    "Not read directly; web search and vendor news used instead"
+  ],
+  [
+   "Official",
+   "CERT-EU threat intelligence",
+   "https://cert.europa.eu/publications/threat-intelligence",
+   ""
+  ],
+  [
+   "Official",
+   "CERT-EU security advisories",
+   "https://cert.europa.eu/publications/security-advisories",
+   ""
+  ],
+  [
+   "Official",
+   "CISA cybersecurity advisories",
+   "https://www.cisa.gov/news-events/cybersecurity-advisories",
+   "Listing not readable; found via search"
+  ],
+  [
+   "Official",
+   "NSA cybersecurity advisories",
+   "https://www.nsa.gov/Cybersecurity/Cybersecurity-Advisories-Guidance/",
+   ""
+  ],
+  [
+   "Official",
+   "FBI IC3 public service announcements",
+   "https://www.ic3.gov/PSA",
+   ""
+  ],
+  [
+   "Official",
+   "UK NCSC",
+   "https://www.ncsc.gov.uk/",
+   ""
+  ],
+  [
+   "Official",
+   "Canadian Centre for Cyber Security",
+   "https://www.cyber.gc.ca/en/alerts-advisories",
+   ""
   ]
  ]
 }

@@ -158,6 +158,7 @@ td small.srcl{margin-top:6px}td small.srcl a{color:var(--blue);font-weight:600}
     <button id="g-pl" aria-pressed="false">Poland</button>
     <button id="g-research" aria-pressed="false">Research</button>
     <button id="g-news" aria-pressed="false">News</button>
+    <button id="g-gov" aria-pressed="false">Government</button>
     <select id="fsrc" aria-label="Filter by source"><option value="">Every source</option></select>
     <input id="fq" type="search" placeholder="Search the feed" aria-label="Search the news feed">
   </div>
@@ -261,7 +262,7 @@ td small.srcl a,.story a,.mon a,#sources a{color:var(--cy)}
 .story .k{color:var(--mag);font-family:"JetBrains Mono",monospace}
 #feed{border-top:1px solid var(--line)}
 .fitem time{font-family:"JetBrains Mono",monospace;color:var(--cy)}
-.fitem .src.pl{color:var(--mag)}.fitem .src.research{color:var(--yel)}.fitem .src.news{color:var(--cy)}
+.fitem .src.pl{color:var(--mag)}.fitem .src.research{color:var(--yel)}.fitem .src.news{color:var(--cy)}.fitem .src.gov{color:#7cff6b}
 .fitem a.t{color:var(--ink)}
 .steps li::before{background:transparent;color:var(--cy);border:1px solid var(--cy);box-shadow:0 0 10px rgba(0,240,255,.45);font-family:"JetBrains Mono",monospace;border-radius:0}
 .mon h3{color:var(--yel)}
@@ -2556,7 +2557,7 @@ $('ms-list').innerHTML=D.ms.list.map(l=>`<li>${l}</li>`).join('');
 $('stories').innerHTML=D.stories.map(s=>`<article class="story"><div class="k">${esc(s[0])}</div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><a href="${esc(s[3])}" target="_blank" rel="noopener">Read source</a></article>`).join('');
 $('steps').innerHTML=D.steps.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('');
 $('srcs').innerHTML=D.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('');
-const N=D.news||[],GL={pl:'Poland',research:'Research',news:'News'};
+const N=D.news||[],GL={pl:'Poland',research:'Research',news:'News',gov:'Government'};
 let grp='all';
 [...new Set(N.map(n=>n[2]))].sort().forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;$('fsrc').appendChild(o)});
 const fdraw=()=>{
@@ -2565,7 +2566,7 @@ const fdraw=()=>{
   $('flist').innerHTML=r.map(n=>`<article class="fitem"><time>${n[0]?esc(new Date(n[0]+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Recent'}</time><div><span class="src ${esc(n[1])}">${esc(n[2])} · ${esc(GL[n[1]]||'')}</span><a class="t" href="${esc(n[5])}" target="_blank" rel="noopener">${esc(n[3])}</a><p>${esc(n[4])}</p></div></article>`).join('');
   $('fcount').textContent=`${r.length} of ${N.length} items`;
 };
-['all','pl','research','news'].forEach(g=>$('g-'+g).addEventListener('click',()=>{grp=g;document.querySelectorAll('[id^=g-]').forEach(b=>b.setAttribute('aria-pressed',b.id==='g-'+g));fdraw()}));
+['all','pl','research','news','gov'].forEach(g=>$('g-'+g).addEventListener('click',()=>{grp=g;document.querySelectorAll('[id^=g-]').forEach(b=>b.setAttribute('aria-pressed',b.id==='g-'+g));fdraw()}));
 $('fsrc').addEventListener('change',fdraw);$('fq').addEventListener('input',fdraw);
 fdraw();
 const F=D.feeds||[];

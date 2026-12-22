@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated": "Tuesday 22 December 2026, 12:05 CET",
+ "generated": "Tuesday 22 December 2026, 13:07 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December, and Huntress saw ClickDimensions secrets abused in 18 tenants. Apple also fixed CVE-2026-145459 in iOS backups, which it says may have been used against specific targeted individuals. The eight Mitel flaws are now past CISA's reported deadline, Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and the next KEV deadline is tomorrow (F5 AI Guardrails, WhatsApp for Android).",
  "figs": [
@@ -984,8 +984,8 @@
    "Ivanti / Microsoft",
    null,
    1,
-   "Exploited since 19 Dec per Microsoft; Ivanti cloud ITSM, VPN, BIDS and Anonymous User services offline; no zero-day found per Ivanti",
-   "If Ivanti cloud ITSM is connected to M365: rotate its app secrets (email/collaboration and identity integrations first), look for credentials added to apps, and review service principal sign-ins and Graph mail access since 17 Dec",
+   "Exploited since 19 Dec per Microsoft; Ivanti suspended all cloud ITSM environments on 21 Dec with no restore date; attackers used the ARTEX pentest framework against legitimate ITSM features; no zero-day found per Ivanti",
+   "If Ivanti cloud ITSM is connected to M365: rotate its app secrets (email/collaboration and identity integrations first), look for credentials added to apps, review service principal sign-ins and Graph mail access since 17 Dec; follow Ivanti's advice to suspend Anonymous User functionality and check its published IOCs",
    "Attackers holding the integration secrets customers stored in Ivanti can sign in as the app, without any user sign-in or MFA, and use Microsoft Graph to search mailboxes and add their own credentials for persistence. Rotating only the original secret is not enough if they already added one.",
    [
     [
@@ -999,6 +999,10 @@
     [
      "The Hacker News (Ivanti)",
      "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+    ],
+    [
+     "BleepingComputer (Ivanti)",
+     "https://bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack"
     ]
    ]
   ],
@@ -2286,6 +2290,10 @@
     [
      "Apple security releases",
      "https://support.apple.com/en-us/100100"
+    ],
+    [
+     "BleepingComputer",
+     "https://bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks"
     ]
    ]
   ],
@@ -4289,9 +4297,29 @@
   [
    "OpenWrt patches 13-year-old router web interface flaw (The Hacker News)",
    "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
+  ],
+  [
+   "BleepingComputer: Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+   "https://bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack"
   ]
  ],
  "news": [
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+   "Ivanti says an AI-driven attack using the ARTEX pentest framework spread from its Washington region to other ITSM cloud environments, so it suspended them all and told customers to turn off Anonymous User access.",
+   "https://bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "Apple patches MobileBackup zero-day flaw exploited in attacks",
+   "iOS and iPadOS 27.3.1 fix CVE-2026-145459, a SQL injection flaw in the backup framework that was used in highly targeted attacks to run code through a crafted SQLite database.",
+   "https://bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks"
+  ],
   [
    "2026-12-22",
    "news",
@@ -7148,7 +7176,7 @@
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "No additions found since 18 Dec; checked via web search at 11:05 CET on 22 Dec"
+   "No additions found since 18 Dec; checked via web search at 13:07 CET on 22 Dec"
   ],
   [
    "Official",

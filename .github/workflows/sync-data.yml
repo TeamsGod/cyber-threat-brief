@@ -1,0 +1,41 @@
+name: Sync report data from Google Drive
+
+# The hourly Claude task writes data-YYYYMMDD-HHMM.json into a public Google Drive folder.
+# This workflow picks the newest file, validates it and commits it as data.json,
+# which GitHub Pages serves to index.html.
+
+on:
+  schedule:
+    - cron: "25 * * * *"   # every hour at :25 UTC (the Claude task runs at :05 Warsaw time)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DRIVE_FOLDER_ID: 1ylKXZRrLRSqn0vay89dQt4Y8_npmZbjw
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download newest data file from Drive
+        run: python3 .github/scripts/sync_from_drive.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "data.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "Brief $(python3 -c 'import json;print(json.load(open("data.json"))["generated"])') (sync from Drive)"
+          git push

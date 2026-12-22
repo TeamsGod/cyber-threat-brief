@@ -6,7 +6,7 @@ name: Sync report data from Google Drive
 
 on:
   schedule:
-    - cron: "25 * * * *"   # every hour at :25 UTC (the Claude task runs at :05 Warsaw time)
+    - cron: "25,55 * * * *"   # twice an hour (the Claude task runs at :05 Warsaw time)
   workflow_dispatch: {}
 
 permissions:

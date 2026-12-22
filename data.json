@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated": "Tuesday 22 December 2026, 13:07 CET",
+ "generated": "Tuesday 22 December 2026, 18:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December, and Huntress saw ClickDimensions secrets abused in 18 tenants. Apple also fixed CVE-2026-145459 in iOS backups, which it says may have been used against specific targeted individuals. The eight Mitel flaws are now past CISA's reported deadline, Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and the next KEV deadline is tomorrow (F5 AI Guardrails, WhatsApp for Android).",
  "figs": [
@@ -819,6 +819,18 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 22",
+   "x",
+   "TODAY: A credential stealer is shipped in PyMilvus 3.0.6 on PyPI through the project's own release workflow; the release is pulled after about 30 minutes.",
+   "Only teams using the Milvus Python SDK are affected, and only if they installed during that window. Check for 3.0.6 and rotate secrets on any host that imported it.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
     ]
    ]
   ]
@@ -3147,6 +3159,23 @@
      "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/"
     ]
    ]
+  ],
+  [
+   "P2",
+   "PyMilvus 3.0.6 (malicious release)",
+   "PyMilvus Python SDK for the Milvus vector database (PyPI)",
+   "Zilliz / Milvus",
+   null,
+   1,
+   "Malicious 3.0.6 was on PyPI for about 30 minutes on Dec 22, then removed; 3.0.5 is the last safe version",
+   "Search build logs, lock files and developer machines for pymilvus 3.0.6; pin 3.0.5, rebuild from clean caches and rotate cloud, Git and AI-tool credentials on any host that imported it",
+   "Attackers pushed a credential stealer through the project's own release pipeline; it runs on import and targets cloud keys, source-control tokens, environment variables and AI coding tool sign-ins. Researchers say a bug crashed it before it sent anything, but any host that installed it should still be treated as exposed.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -4301,9 +4330,61 @@
   [
    "BleepingComputer: Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
    "https://bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack"
+  ],
+  [
+   "The Hacker News: PyMilvus release pipeline abused",
+   "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-22",
+   "news",
+   "The Hacker News",
+   "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+   "A malicious PyMilvus 3.0.6 release carried a credential stealer aimed at cloud keys and AI coding tool tokens; it was live for about 30 minutes and a bug stopped it sending data.",
+   "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "The Hacker News",
+   "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+   "Anthropic and OpenAI both released models with stronger security abilities, with exploit-writing gated behind classifiers or restricted customer programmes.",
+   "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "Archetyp dark web marketplace admin gets nine years in prison",
+   "A German court sentenced the founder and administrator of the Archetyp Market darknet drug marketplace to nine years in prison.",
+   "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/"
+  ],
+  [
+   "2026-12-22",
+   "pl",
+   "Niebezpiecznik",
+   "Atak na 1Password to cenna lekcja, ale wnioski z niej są inne niż sadzicie",
+   "A post-mortem of the November 1Password breach, tracing it from a fake recruiter approach to stolen credentials and a quick move into production systems.",
+   "https://niebezpiecznik.pl/post/atak-na-1password-to-cenna-lekcja-ale-wnioski-z-niej-sa-inne-niz-sadzicie/"
+  ],
+  [
+   "2026-12-22",
+   "pl",
+   "Sekurak",
+   "Czy AI coś przed nami ukrywa?",
+   "An essay on whether AI models conceal information, drawing on Columbia University research into how people keep secrets.",
+   "https://sekurak.pl/czy-ai-cos-przed-nami-ukrywa/"
+  ],
+  [
+   "2026-12-22",
+   "pl",
+   "Sekurak",
+   "Incydent bezpieczeństwa w Krajowej Izbie Rozliczeniowej (KIR) – wyciek danych osobowych, w tym numerów dokumentów tożsamości",
+   "An attack on KIR's online certificate-renewal service exposed some customers' personal data, including identity document numbers.",
+   "https://sekurak.pl/incydent-bezpieczenstwa-w-krajowej-izbie-rozliczeniowej-kir-wyciek-danych-osobowych-w-tym-numerow-dokumentow-tozsamosci/"
+  ],
   [
    "2026-12-22",
    "news",
@@ -7176,7 +7257,7 @@
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "No additions found since 18 Dec; checked via web search at 13:07 CET on 22 Dec"
+   "No additions found since 18 Dec; checked via web search at 18:06 CET on 22 Dec"
   ],
   [
    "Official",

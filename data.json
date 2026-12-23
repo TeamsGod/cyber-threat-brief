@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "generated": "Wednesday 23 December 2026, 16:06 CET",
+ "generated": "Wednesday 23 December 2026, 21:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December, and Huntress saw ClickDimensions secrets abused in 18 tenants. Apple also fixed CVE-2026-145459 in iOS backups, which it says may have been used against specific targeted individuals. The eight Mitel flaws are now past CISA's reported deadline, Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and KEV deadlines fall today (F5 AI Guardrails, WhatsApp for Android), tomorrow (PAN-OS SAML) and on 25 December (ServiceNow AI Platform and the iOS flaw).",
  "figs": [
@@ -859,6 +859,42 @@
     [
      "The Hacker News (Redis)",
      "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 23",
+   "p",
+   "TODAY: Grafana fixes CVE-2026-142621 (CVSS 9.2) in SQL Expressions, reachable by Viewer-role and anonymous-Viewer users; the feature is on by default in 13.1.0.",
+   "Not exploited, but any internal Grafana with anonymous access is exposed to crashes and possibly code execution; patch or turn off the toggle.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 22",
+   "x",
+   "Dicker Data discloses that attackers used stolen credentials and Temporary Access Passes to get into its Microsoft CSP admin environments on 19-20 December and targeted 62 partner-managed tenancies.",
+   "A second December case of attackers entering M365 tenants through a trusted third party (after Ivanti and Click): partner delegated admin access deserves the same review as third-party app secrets.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/"
+    ]
+   ]
+  ],
+  [
+   "Dec 23",
+   "p",
+   "TODAY: MongoDB discloses CVE-2026-155101 (CVSS 9.8), an unauthenticated admin password reset in Ops Manager 8.0.29 and 9.0.3; no fixed build named yet.",
+   "Self-hosted Ops Manager instances with open self-registration can be taken over without credentials; limit exposure until MongoDB publishes a fix.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
     ]
    ]
   ]
@@ -3312,6 +3348,57 @@
      "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
     ]
    ]
+  ],
+  [
+   "P1",
+   "Dicker Data CSP breach (TAP abuse via partner admin access)",
+   "Microsoft 365 / Entra ID tenants managed through Dicker Data's Microsoft Cloud Solution Provider environment",
+   "Dicker Data / Microsoft",
+   null,
+   1,
+   "Exploited 19-20 Dec: 62 tenancies of 53 partners targeted, several accessed; no data theft found so far; investigation ongoing; no CVE",
+   "Check whether any CSP/GDAP partner relationship in our tenants involves Dicker Data or its resellers; in all tenants hunt for new accounts named zz*, zed* or gdapops plus 4-5 digits, Temporary Access Pass creation, admin role grants and password resets since 18 Dec, sign-ins from 38.179.74.0/24, 149.126.93.0/24, 154.64.155.0/24 and the Azure CLI app ID 04b07795-8ddb-461a-bbee-02f9e1bf7b46; review and trim partner delegated admin roles",
+   "Attackers with stolen partner credentials used delegated admin access and Temporary Access Passes to skip MFA, then created admin accounts and reset passwords inside customer tenants, so the victim tenant's own MFA did not stop them. Rogue admins or app registrations can keep access after the partner fixes its side; exposure for us is low unless a partner in that supply chain manages our tenants.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "CVE-2026-142621",
+   "Grafana 13.1.0 (SQL Expressions on by default); earlier lines only with the sqlExpressions toggle enabled",
+   "Grafana Labs",
+   9.2,
+   0,
+   "Fixed in new releases on six lines; 12.1-12.3 get no fix (out of support); no known exploitation per CISA; no public exploit mentioned",
+   "Upgrade self-hosted Grafana to a fixed release; until then set sqlExpressions = false under [feature_toggles] (check panels and alerts that rely on it) and remove anonymous Viewer access",
+   "Any user with the Viewer role, or an anonymous visitor where anonymous access maps to Viewer, can send a crafted SQL expression that crashes the server and may run code on it. Monitoring dashboards often hold data source credentials, so a compromised Grafana exposes the systems behind it.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "CVE-2026-155101",
+   "MongoDB Ops Manager 8.0.29 and 9.0.3 (self-hosted, self-registration enabled, which is the default)",
+   "MongoDB",
+   9.8,
+   0,
+   "Critical; disclosed about Dec 22; no fixed build named in public sources yet; no known exploitation and not in KEV",
+   "If you run Ops Manager: set mms.user.invitationOnly to true where open sign-up is not needed, restrict the UI to admin networks, review PASSWORD_RESET_EMAIL_SENT_AUDIT, PASSWORD_RESET_AUDIT and PASSWORD_UPDATED_AUDIT events, and confirm the patched build with MongoDB.",
+   "An attacker on the network with no account can reset administrator passwords and take over Ops Manager, which controls the managed MongoDB deployments and their backups. MongoDB has not said the invitation-only setting fully blocks the attack, so treat it as risk reduction until a fix ships.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -3342,6 +3429,7 @@
   "note": "Tallies differ by source: BleepingComputer counts 1,541 flaws and Security Boulevard 1,323 with 102 critical. Bars are to scale.",
   "list": [
    "<b>IIS: verify, do not assume.</b> Three layers are needed: the December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519) and the cumulative update (IIS2Bleed, on the CISA exploited list, deadline passed on 19 December). Remember the less obvious IIS hosts: Exchange, SharePoint, WSUS and Remote Desktop Web. Confirm the reboot and rotate machine keys on anything exposed before patching.",
+   "<b>Partner admin access is another way in.</b> Dicker Data's Microsoft CSP environment was used on 19-20 December to create admins in customer tenants via Temporary Access Passes. Review GDAP partner roles and hunt for zz*/zed*/gdapops* accounts and TAP creation since 18 December.",
    "<b>Exchange: new script for key rotation.</b> Microsoft's Exchange team has released Reset-ExchangeAspNetKeys.ps1, because keys stolen through IIS2Bleed keep working after the patch. It was tested only on Subscription Edition RTM and CU1. Exchange 2016 and 2019 are out of support, and the script shows a warning there. Patch first, then rotate.",
    "<b>Exchange on-prem is the weak spot.</b> CVE-2026-145693 is exploited and unpatched (Exchange Online is not affected). The automatic mitigation reaches only servers on the June 2026 update or later. Install KB5133455 for the two zero-click RCEs.",
    "<b>French Treasury breached through a Microsoft product.</b> The intrusion happened on the night of 9 to 10 December. The ministry has not named the product or the flaw, and no link to the IIS flaws is confirmed. It is one more reason to finish the IIS and Exchange checks.",
@@ -4514,9 +4602,101 @@
   [
    "The Hacker News: Redis confirms stolen credentials used",
    "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
+  ],
+  [
+   "BleepingComputer: Dicker Data CSP breach",
+   "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/"
+  ],
+  [
+   "The Hacker News: Grafana CVE-2026-142621",
+   "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
+  ],
+  [
+   "The Hacker News: Critical MongoDB Ops Manager flaw (CVE-2026-155101)",
+   "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "Insurance giant Sompo warns of breach exposing 27.6 million records",
+   "Sompo Japan Insurance says a cyber incident may have exposed close to 27.6 million customer records.",
+   "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+   "MongoDB disclosed CVE-2026-155101 (CVSS 9.8 v3.1 / 9.3 v4.0) in Ops Manager 8.0.29 and 9.0.3, which lets an unauthenticated attacker reset administrator passwords where self-registration is on (the default); no fixed build is named yet and no attacks are known.",
+   "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+   "Acronis researchers describe a campaign against Asia-Pacific small businesses that uses fake documents sent over WhatsApp to install a rogue ManageEngine Endpoint Central agent, then steals WhatsApp Web sessions, cookies and saved passwords to send fake invoices to contacts.",
+   "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
+   "Grafana fixed CVE-2026-142621 (CVSS 9.2), a race condition in SQL Expressions that Viewer-role or anonymous-Viewer users could use to crash the server or possibly run code; the feature is on by default in 13.1.0 and no attacks are known.",
+   "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+   "A Russian-speaking operator used an AI penetration-testing tool to break into five download sites and replace installers with remote-access malware.",
+   "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "BleepingComputer",
+   "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+   "Eclypsium's monthly infrastructure report counts 141 vendor advisories (49 critical) from 20 Nov to 15 Dec and highlights exploited Fortinet, F5, Cisco, Citrix and Palo Alto flaws, many found with AI agents.",
+   "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "BleepingComputer",
+   "Game marketplace itch.io discloses data breach affecting early users",
+   "itch.io says attackers took early-account data and source code from an old server.",
+   "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "BleepingComputer",
+   "ServiceNow warns of AI Platform zero-day exploited in attacks",
+   "ServiceNow says its AI Platform sandbox escape CVE-2026-138442 was exploited in limited attacks before the fix; hosted instances are patched and self-hosted customers must update, with a CISA deadline this Friday.",
+   "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+   "Australian distributor Dicker Data says intruders with stolen credentials used Temporary Access Passes to get into its Microsoft CSP admin environments on 19-20 December and targeted 62 customer tenancies of 53 partners, creating admin accounts and resetting passwords.",
+   "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+   "Vercel pulled about 9,100 malicious AI agent skills from its rankings that installed Windows infostealers targeting browser data, crypto wallets and game sessions.",
+   "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/"
+  ],
   [
    "2026-12-23",
    "news",

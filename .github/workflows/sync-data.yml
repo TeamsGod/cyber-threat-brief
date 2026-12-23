@@ -6,7 +6,7 @@ name: Sync report data from Google Drive
 
 on:
   schedule:
-    - cron: "25,55 * * * *"   # twice an hour (the Claude task runs at :05 Warsaw time)
+    - cron: "*/10 * * * *"   # every 10 minutes; GitHub often skips scheduled runs, so try often (no commit when nothing changed)
   workflow_dispatch: {}
 
 permissions:

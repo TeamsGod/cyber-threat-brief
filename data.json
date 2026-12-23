@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "generated": "Wednesday 23 December 2026, 00:09 CET",
+ "generated": "Wednesday 23 December 2026, 04:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December, and Huntress saw ClickDimensions secrets abused in 18 tenants. Apple also fixed CVE-2026-145459 in iOS backups, which it says may have been used against specific targeted individuals. The eight Mitel flaws are now past CISA's reported deadline, Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and KEV deadlines fall today (F5 AI Guardrails, WhatsApp for Android), tomorrow (PAN-OS SAML) and on 25 December (ServiceNow AI Platform and the iOS flaw).",
  "figs": [
@@ -4370,6 +4370,46 @@
   ]
  ],
  "news": [
+  [
+   "2026-12-21",
+   "news",
+   "BleepingComputer",
+   "Yazio data breach exposes personal data of 26.5 million users",
+   "The calorie-tracking app Yazio disclosed a breach affecting personal data of roughly 26.5 million users, a fresh source of credentials and details for phishing.",
+   "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+   "Ivanti has suspended its cloud ITSM environments after attackers abused integration credentials in an AI-assisted campaign.",
+   "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "Apple patches MobileBackup zero-day flaw exploited in attacks",
+   "Apple fixed an iOS and iPadOS MobileBackup flaw that it says may have been used against specific targeted people.",
+   "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "US charges ShinyHunters members with operating BreachForums hacker forum",
+   "US prosecutors have charged members of the ShinyHunters group over running the BreachForums cybercrime forum.",
+   "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/"
+  ],
+  [
+   "2026-12-22",
+   "pl",
+   "Niebezpiecznik",
+   "(sponsored) Został Ci budżet szkoleniowy do wydania na 2026? Nie pozwól mu przepaść! Kup vouchery Niebezpiecznika!",
+   "Promotional post offering Niebezpiecznik training vouchers for unspent 2026 training budgets.",
+   "https://niebezpiecznik.pl/post/zostal-ci-budzet-szkoleniowy-do-wydania-na-2026-nie-pozwol-mu-przepasc-kup-vouchery-niebezpiecznika/"
+  ],
   [
    "2026-12-22",
    "pl",

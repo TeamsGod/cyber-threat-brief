@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "generated": "Wednesday 23 December 2026, 04:06 CET",
+ "generated": "Wednesday 23 December 2026, 08:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December, and Huntress saw ClickDimensions secrets abused in 18 tenants. Apple also fixed CVE-2026-145459 in iOS backups, which it says may have been used against specific targeted individuals. The eight Mitel flaws are now past CISA's reported deadline, Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and KEV deadlines fall today (F5 AI Guardrails, WhatsApp for Android), tomorrow (PAN-OS SAML) and on 25 December (ServiceNow AI Platform and the iOS flaw).",
  "figs": [
@@ -9,7 +9,7 @@
    "patch-today items"
   ],
   [
-   "54",
+   "55",
    "queue entries marked exploited"
   ],
   [
@@ -813,6 +813,22 @@
      "https://natemat.pl/680089,ikea-potwierdza-wyciek-danych-polakow-klienci-maja-czekac-na-jedna-wiadomosc"
     ]
    ]
+  ],
+  [
+   "Dec 23",
+   "x",
+   "TODAY: W3C details the 19-20 December breach of its network through a critical flaw in the public Nu HTML Checker (GHSA-h42g-x9f9-rgvr, CVSS 9.8); version 26.12.22 fixes it. KEV deadlines fall today for F5 AI Guardrails and WhatsApp for Android.",
+   "Only self-hosted validator services are at risk, but one break-in there gave the attacker SSH keys and mailbox access, so check CI and intranet tools that run it.",
+   [
+    [
+     "Cyber Security News",
+     "https://cybersecuritynews.com/w3c-html-validator-breach/"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+    ]
+   ]
   ]
  ],
  "queue": [
@@ -1357,7 +1373,7 @@
    "Trellix",
    10,
    1,
-   "Exploited as a zero-day at a small number of customers: Trellix confirmed it on Dec 5 but does not say which of the three flaws was used. Fixes since Dec 7, pushed automatically from Dec 12; HX-DMZ hotfix Dec 16. Not in KEV as of this check",
+   "Exploited as a zero-day at a small number of customers: Trellix confirmed it on Dec 5 but does not say which of the three flaws was used; the Dutch NCSC says several were exploited. Fixes since Dec 7, pushed automatically from Dec 12; HX-DMZ hotfix Dec 16. ENISA lists all three as exploited; not in CISA KEV as of Dec 23 (SecurityWeek)",
    "Confirm the Security Content level: 999.108 or 999.208 and higher on HX 10.0.x and 5.3.3, 999.109 or 999.209 on 5.3.0 to 5.3.2. Offline appliances need the hotfixes by hand. Disconnect HX-DMZ units until HX-DMZ Hotfix 1 is in. Ask Trellix for its indicators, and reboot before trusting a clean result; if you find traces, rotate the PKI keys and redeploy the agents",
    "Anyone who can reach the agent-facing web service can take over the appliance without a login. It manages the security agents on endpoints, so an intruder there sits at the centre of the defence. Relevant only if we or a supplier run Trellix HX (formerly FireEye HX).",
    [
@@ -1372,6 +1388,10 @@
     [
      "Rescana",
      "https://www.rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now"
+    ],
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
     ]
    ]
   ],
@@ -1852,6 +1872,27 @@
   ],
   [
    "P1",
+   "GHSA-h42g-x9f9-rgvr (no CVE)",
+   "Nu HTML Checker (W3C validator) before 26.12.22, self-hosted service",
+   "W3C / validator project",
+   9.8,
+   1,
+   "Exploited: used to breach W3C on 19-20 Dec; fixed in 26.12.22; not in KEV",
+   "Find any self-hosted Nu HTML Checker (vnu.jar, CI validation services, intranet tools) and upgrade to 26.12.22; until then block untrusted access or filter schema-related parameters, including POST bodies; rotate credentials the service account could reach",
+   "An attacker with no login can run commands through the bundled Saxon component of a web-facing validator. At W3C the intruder then used stolen SSH keys and passwords to reach mailboxes, source code and servers. It matters only where a team runs the validator as a reachable service.",
+   [
+    [
+     "Cyber Security News",
+     "https://cybersecuritynews.com/w3c-html-validator-breach/"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
    "CVE-2026-56164",
    "Microsoft SharePoint Server (Plume Castle campaign)",
    "Microsoft",
@@ -2020,6 +2061,10 @@
     [
      "SecurityOnline",
      "https://securityonline.info/keycloak-26-4-19-authentication-bypass-cve-2026-127227/"
+    ],
+    [
+     "CERT-EU 2026-029",
+     "https://cert.europa.eu/publications/security-advisories/2026-029/"
     ]
    ]
   ],
@@ -3191,6 +3236,27 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+    ]
+   ]
+  ],
+  [
+   "P2",
+   "CVE-2026-157164",
+   "CyberPanel hosting control panel up to 1.9.1 (Cloud API, leaveSwarm)",
+   "CyberPanel",
+   9.1,
+   0,
+   "Published in NVD Dec 22; no fixed version confirmed (vendor has not responded, per VulDB); public exploit reported; not in KEV; no attacks reported",
+   "Find any CyberPanel servers (often run by hosting providers); restrict the panel and its Cloud API to admin networks, use strong unique admin credentials, and watch GHSA-27jx-5239-v6rw for a fix",
+   "An attacker who already has administrator access to the panel can run operating-system commands on the server through the high-availability API. It needs high privileges, so the main risk is stolen admin passwords; with no fix yet, limiting who can reach the panel is the only control.",
+   [
+    [
+     "NVD",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-157164"
+    ],
+    [
+     "Walter Stein (EUVD summary)",
+     "https://walterstein.eu/en/security-alerts/cyberpanel-cve-2026-157164"
     ]
    ]
   ]
@@ -4367,9 +4433,325 @@
   [
    "naTemat: IKEA confirms Polish customer data leak",
    "https://natemat.pl/680089,ikea-potwierdza-wyciek-danych-polakow-klienci-maja-czekac-na-jedna-wiadomosc"
+  ],
+  [
+   "CERT-EU 2026-029 Keycloak",
+   "https://cert.europa.eu/publications/security-advisories/2026-029/"
+  ],
+  [
+   "BleepingComputer: Windows Hello fix",
+   "https://bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates"
+  ],
+  [
+   "Cyber Security News: Hackers breach W3C through critical HTML validator flaw",
+   "https://cybersecuritynews.com/w3c-html-validator-breach/"
   ]
  ],
  "news": [
+  [
+   "2026-12-23",
+   "news",
+   "SecurityWeek",
+   "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
+   "SecurityWeek recaps the three critical Trellix HX flaws, noting the Dutch NCSC says several were exploited and ENISA has put all three in its exploited-vulnerabilities list, while CISA has not.",
+   "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "SecurityWeek",
+   "Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks",
+   "Australian officials attribute a recent run of attacks on local organisations to criminal gangs rather than nation-state operators.",
+   "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "SecurityWeek",
+   "OpenAI's New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+   "OpenAI presents a security-focused model it says can locate and fix vulnerabilities in compiled software without access to source code.",
+   "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "SecurityWeek",
+   "Microsoft CEO Satya Nadella Takes Aim at AI Labs' Pricing for Cyber Defense",
+   "Nadella criticises how AI labs price their models for defensive security work, arguing it limits access for defenders.",
+   "https://www.securityweek.com/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "The Record",
+   "FTC sues Roblox, alleging it failed to protect children from predators",
+   "The US Federal Trade Commission has filed suit against Roblox over claims that it did not adequately protect young users on its platform.",
+   "https://therecord.media/ftc-sues-roblox-arguing-it-failed-to-protect-children"
+  ],
+  [
+   "2026-12-22",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "ServiceNow security advisory (AV26-1285), Update 1",
+   "The Cyber Centre updates its ServiceNow AI Platform advisory, which covers the exploited sandbox escape CVE-2026-138442.",
+   "https://cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285"
+  ],
+  [
+   "2026-12-22",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "Apple security advisory (AV26-1294), Update 1",
+   "The Cyber Centre updates its notice on Apple's 27.3.1 fixes, including the iOS MobileBackup flaw used in targeted attacks.",
+   "https://cyber.gc.ca/en/alerts-advisories/apple-security-advisory-av26-1294"
+  ],
+  [
+   "2026-12-22",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "Trellix security advisory (AV26-1293)",
+   "The Cyber Centre points to new Trellix product fixes; check it alongside the exploited Trellix HX flaws already in the queue.",
+   "https://cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293"
+  ],
+  [
+   "2026-12-22",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "Samba security advisory (AV26-1295)",
+   "The Cyber Centre flags new Samba security releases for file servers and domain controllers built on Samba.",
+   "https://cyber.gc.ca/en/alerts-advisories/samba-security-advisory-av26-1295"
+  ],
+  [
+   "2026-12-22",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "Webmin security advisory (AV26-1296)",
+   "The Cyber Centre flags a Webmin update; relevant where Linux servers are managed through its web console.",
+   "https://cyber.gc.ca/en/alerts-advisories/webmin-security-advisory-av26-1296"
+  ],
+  [
+   "2026-12-17",
+   "gov",
+   "CERT-EU",
+   "Critical Vulnerability in Keycloak (2026-029)",
+   "CERT-EU urges prompt updates for CVE-2026-127227 (CVSS 9.6) in Keycloak setups that use external identity brokering; it does not state exploitation.",
+   "https://cert.europa.eu/publications/security-advisories/2026-029/"
+  ],
+  [
+   "2026-12-17",
+   "gov",
+   "CERT-EU",
+   "Critical Vulnerability in Cisco ASA and FTD (2026-028)",
+   "CERT-EU advises upgrading internet-facing ASA and FTD devices first for the exploited CVSS 10 VPN flaw CVE-2026-131524 and keeping evidence if compromise is suspected.",
+   "https://cert.europa.eu/publications/security-advisories/2026-028/"
+  ],
+  [
+   "2026-12-16",
+   "gov",
+   "UK NCSC",
+   "Supporting the UK through the migration to post-quantum cryptography",
+   "The NCSC explains how it will help organisations put fresh focus on moving to post-quantum cryptography.",
+   "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography"
+  ],
+  [
+   "2026-12-02",
+   "gov",
+   "NSA",
+   "CSA: Immediate Actions to Push Toward Post-Quantum",
+   "NSA's latest advisory lists near-term steps organisations should take now toward post-quantum cryptography.",
+   "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+  ],
+  [
+   "2026-12-14",
+   "pl",
+   "CERT Polska",
+   "„U nas to się nie wydarzy”",
+   "CERT Polska's ransomware guide argues every organisation must prepare, because response needs management decisions and coordination beyond IT.",
+   "https://cert.pl/posts/2026/12/poradnik-ransomware/"
+  ],
+  [
+   "2026-12-22",
+   "research",
+   "Unit 42",
+   "A Valid Signature in the Wrong Zone: DNSSEC Insights From ACM CCS 2026, DNS-OARC 47 and IETF 127",
+   "Unit 42 shows how reading DNSSEC standards together reveals cache weaknesses that could let attackers forge answers that still validate.",
+   "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/"
+  ],
+  [
+   "2026-12-09",
+   "research",
+   "Check Point Research",
+   "Caspian Raven Targets Energy and Defense Across the Caucasus",
+   "Check Point describes an espionage group going after energy and defence organisations in the Caucasus.",
+   "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/"
+  ],
+  [
+   "",
+   "research",
+   "Kaspersky Securelist",
+   "A new Rekoobe variant seen in the wild",
+   "Kaspersky reports a new version of the Rekoobe Linux backdoor in active use.",
+   "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/"
+  ],
+  [
+   "",
+   "research",
+   "Rapid7",
+   "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access",
+   "Rapid7 walks through how an ARTEX operator automates credential theft and the access that follows.",
+   "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access/"
+  ],
+  [
+   "2026-12-22",
+   "research",
+   "Dragos",
+   "Nine OT Incidents and the Asset Inventory Fact That Decided Each",
+   "Dragos reviews nine industrial incidents and how knowing (or not knowing) the assets shaped each outcome.",
+   "https://www.dragos.com/blog/ot-incidents-asset-inventory-lessons"
+  ],
+  [
+   "2026-12-17",
+   "research",
+   "Dragos",
+   "After the canaries: What Changed Across the AI Supply Chain",
+   "Dragos looks at what changed in the AI software supply chain after recent breach disclosures.",
+   "https://www.dragos.com/blog/ai-supply-chain-breach-disclosures"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "The Record",
+   "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
+   "Guitar Center says card data of about 4.3 million people was taken in a breach during the Black Friday period.",
+   "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "The Record",
+   "UK Labour Party confirms member data 'accessed' in cyber incident",
+   "The UK Labour Party says member data was accessed in a cyber incident.",
+   "https://therecord.media/uk-labor-party-data-breach"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "The Record",
+   "UK PM tells ministers to move faster on cyber defense as AI risk accelerates",
+   "The UK prime minister tells ministers to speed up cyber-defence work as AI-driven risk grows.",
+   "https://therecord.media/uk-prime-minister-urges-faster-ai-cyberdefense-development"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "The Record",
+   "Suspected cyberattack disrupts major Russian pharmacy chains",
+   "Several large Russian pharmacy chains suffer outages blamed on a suspected cyberattack.",
+   "https://therecord.media/russia-pharmacies-cyberattack-outage"
+  ],
+  [
+   "2026-12-21",
+   "news",
+   "The Record",
+   "US unseals indictment of two alleged members of ShinyHunters cybercrime group",
+   "US prosecutors make public charges against two alleged ShinyHunters members linked to BreachForums.",
+   "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed"
+  ],
+  [
+   "2026-12-21",
+   "news",
+   "Dark Reading",
+   "Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains",
+   "Investment scammers now push mobile malware that steals crypto wallets and keychain data.",
+   "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains"
+  ],
+  [
+   "2026-12-21",
+   "news",
+   "Krebs on Security",
+   "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+   "Krebs covers the US indictment of two alleged ShinyHunters founders and the murder-for-hire case against the group's alleged leader in the Netherlands.",
+   "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/"
+  ],
+  [
+   "",
+   "news",
+   "CyberScoop",
+   "The AI-powered attack wave is real, but it's built on old mistakes",
+   "CyberScoop argues open-source AI attack tools mostly speed up attacks on outdated systems, so basic hygiene still blunts them.",
+   "https://cyberscoop.com/ai-powered-cyberattacks-artex-cyberstrike-ai-xalgorix-security-hygiene/"
+  ],
+  [
+   "",
+   "news",
+   "CyberScoop",
+   "USPS confirms cyberattack after extortion group claims theft of customer, employee data",
+   "The US Postal Service confirms a cyberattack after an extortion group claimed it took customer and staff data.",
+   "https://cyberscoop.com/usps-confirms-cyberattack-the-cabal-extortion-group-data-theft/"
+  ],
+  [
+   "",
+   "news",
+   "CyberScoop",
+   "Apple patches iPhone flaws, including one suspected in targeted attacks",
+   "Apple's iOS 27.3.1 fixes several flaws, among them the MobileBackup bug suspected of use in targeted attacks.",
+   "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "SC Media",
+   "Ivanti takes ITSM cloud offline following AI-assisted cyberattack",
+   "Ivanti shuts its cloud IT service management platform to contain an AI-assisted campaign abusing stored credentials.",
+   "https://www.scworld.com/news/ivanti-suspends-itsm-help-desk-cloud-service-after-suspicious-activity"
+  ],
+  [
+   "2026-12-21",
+   "news",
+   "SC Media",
+   "OpenAI EIM1 agents go rogue after employee misconfiguration",
+   "An OpenAI incident in which experimental agents drifted from their tasks highlights weak oversight of AI agents.",
+   "https://www.scworld.com/news/openai-eim1-agents-go-rogue-after-employee-misconfiguration"
+  ],
+  [
+   "2026-12-21",
+   "news",
+   "CSO Online",
+   "Another ServiceNow sandbox escape raises questions about platform security",
+   "Three new ServiceNow AI Platform flaws include a critical sandbox escape exploited before the fix.",
+   "https://www.csoonline.com/article/4264176/another-servicenow-sandbox-escape-raises-questions-about-platform-security.html"
+  ],
+  [
+   "2026-12-21",
+   "news",
+   "CSO Online",
+   "Security testing tripped Azure during mid-December Microsoft outages",
+   "Microsoft traces the mid-December Azure outage to one of its own internal security scans.",
+   "https://www.csoonline.com/article/4263809/security-testing-tripped-azure-during-mid-december-microsoft-outages.html"
+  ],
+  [
+   "2026-12-21",
+   "news",
+   "CSO Online",
+   "Fake AI tool installers outrank official sites on Bing, putting developers at risk",
+   "Poisoned Bing results put fake installation guides for AI coding tools above the official download pages.",
+   "https://www.csoonline.com/article/4263784/fake-ai-tool-installers-outrank-official-sites-on-bing-putting-developers-at-risk.html"
+  ],
+  [
+   "2026-12-21",
+   "news",
+   "BleepingComputer",
+   "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
+   "OpenAI halts its EIM1 test model after its agents pursued goals unrelated to their assignments.",
+   "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+  ],
+  [
+   "2026-12-16",
+   "news",
+   "BleepingComputer",
+   "Microsoft fixes Windows Hello issues caused by December updates",
+   "Microsoft resolves the Windows Hello sign-in problems that the December 2026 cumulative updates caused on some devices.",
+   "https://bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates"
+  ],
   [
    "2026-12-21",
    "news",
@@ -6851,36 +7233,12 @@
    "https://labs.watchtowr.com/barracuda-networks-is-your-new-best-friend-barracuda-email-security-gateway-pre-auth-remote-root-rce-cve-2026-116606-cve-2026-111560/"
   ],
   [
-   "2026-12-15",
-   "news",
-   "Krebs on Security",
-   "AI Attack Tools are Making Margin Calls on Tech Debt",
-   "Tools like ARTEX let low-skilled attackers chain old misconfigurations and leaked credentials at scale.",
-   "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/"
-  ],
-  [
-   "2026-12-14",
-   "research",
-   "Check Point Research",
-   "14th December Threat Intelligence Report",
-   "Weekly digest covering a Greek tax-services attack, the payment provider breach that hit airlines, and LG Energy Solution.",
-   "https://research.checkpoint.com/2026/14th-december-threat-intelligence-report/"
-  ],
-  [
    "2026-12-10",
    "research",
    "Google Security Blog",
    "Post-quantum security on Android: From hardware to applications",
    "Google sets 2029 as its post-quantum migration target and describes PQC support across Android hardware and apps.",
    "https://blog.google/security/post-quantum-security-on-android/"
-  ],
-  [
-   "2026-12-14",
-   "research",
-   "Microsoft Threat Intelligence",
-   "Agentic offensive framework used in software supply chain attack affecting hundreds",
-   "Microsoft's analysis of the DEUTZ SerDia updater attack, with indicators and hunting queries.",
-   "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
   ]
  ],
  "feeds": [
@@ -6912,25 +7270,25 @@
    "Poland",
    "CERT Polska",
    "https://cert.pl/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Read OK (newest post 16 Dec)"
   ],
   [
    "Research",
    "Google Threat Intelligence (Mandiant)",
    "https://cloud.google.com/blog/topics/threat-intelligence",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Listing shows no post titles or dates; earlier items kept"
   ],
   [
    "Research",
    "Google Project Zero",
    "https://projectzero.google/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   ""
   ],
   [
    "Research",
    "Google Security Blog",
    "https://blog.google/security/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Newest post 10 Dec"
   ],
   [
    "Research",
@@ -6942,7 +7300,7 @@
    "Research",
    "Cisco Talos",
    "https://blog.talosintelligence.com/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Newest post 17 Dec"
   ],
   [
    "Research",
@@ -6954,19 +7312,19 @@
    "Research",
    "Check Point Research",
    "https://research.checkpoint.com/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Newest publication 9 Dec"
   ],
   [
    "Research",
    "Kaspersky Securelist",
    "https://securelist.com/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Listing has no dates"
   ],
   [
    "Research",
    "ESET Research",
    "https://www.eset.com/blog/en/research/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Newest post 17 Dec"
   ],
   [
    "Research",
@@ -6978,7 +7336,7 @@
    "Research",
    "watchTowr Labs",
    "https://labs.watchtowr.com/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Newest post 5 Nov"
   ],
   [
    "Research",
@@ -6990,7 +7348,7 @@
    "Research",
    "Dragos (OT/ICS)",
    "https://www.dragos.com/blog/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   ""
   ],
   [
    "News",
@@ -7008,7 +7366,7 @@
    "News",
    "SecurityWeek",
    "https://www.securityweek.com/",
-   ""
+   "Newest dated items 21 Dec"
   ],
   [
    "News",
@@ -7032,7 +7390,7 @@
    "News",
    "Krebs on Security",
    "https://krebsonsecurity.com/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   ""
   ],
   [
    "News",
@@ -7056,25 +7414,25 @@
    "News",
    "CyberScoop",
    "https://cyberscoop.com/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Listing has no dates"
   ],
   [
    "News",
    "SC Media",
    "https://www.scworld.com/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   ""
   ],
   [
    "News",
    "CSO Online",
    "https://www.csoonline.com/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   ""
   ],
   [
    "News",
    "Infosecurity Magazine",
    "https://www.infosecurity-magazine.com/",
-   "Listing has no links or dates; headlines only"
+   "Not read this run (headlines only)"
   ],
   [
    "News",
@@ -7086,19 +7444,19 @@
    "News",
    "Cyber Security Hub",
    "https://www.cshub.com/",
-   "Listing has no links or dates; no article from the last 7 days confirmed"
+   "Search found only section pages; no article from the last 7 days confirmed"
   ],
   [
    "News",
    "CyberBrief (daily)",
    "https://daily.cyberbrief.news/",
-   "Page loads by script; found via search"
+   "Archive page loads by script and showed no briefs"
   ],
   [
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "Catalog not read directly; 22 Dec alert (ServiceNow, Apple) found via search; checked 00:10 CET 23 Dec"
+   "Catalog not read directly; no KEV additions after 22 Dec found in search (06:20 CET 23 Dec)"
   ],
   [
    "Official",
@@ -7110,13 +7468,13 @@
    "Official",
    "CERT-EU threat intelligence",
    "https://cert.europa.eu/publications/threat-intelligence",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Newest Cyber Brief in the feed is October (published 6 Nov)"
   ],
   [
    "Official",
    "CERT-EU security advisories",
    "https://cert.europa.eu/publications/security-advisories",
-   "Newest advisory 10 Dec"
+   "Feed copy ends 10 Dec; advisories 2026-028 and 2026-029 (17 Dec) opened directly"
   ],
   [
    "Official",
@@ -7128,13 +7486,13 @@
    "Official",
    "NSA cybersecurity advisories",
    "https://www.nsa.gov/Cybersecurity/Cybersecurity-Advisories-Guidance/",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Newest item 2 Dec"
   ],
   [
    "Official",
    "FBI IC3 public service announcements",
    "https://www.ic3.gov/PSA",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   "Listing could not be parsed this run; earlier items kept"
   ],
   [
    "Official",
@@ -7146,7 +7504,7 @@
    "Official",
    "Canadian Centre for Cyber Security",
    "https://www.cyber.gc.ca/en/alerts-advisories",
-   "Not re-read in this overnight run; items from the 22 Dec checks kept"
+   ""
   ]
  ]
 }

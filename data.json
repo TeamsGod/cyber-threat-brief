@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "generated": "Wednesday 23 December 2026, 08:05 CET",
+ "generated": "Wednesday 23 December 2026, 16:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December, and Huntress saw ClickDimensions secrets abused in 18 tenants. Apple also fixed CVE-2026-145459 in iOS backups, which it says may have been used against specific targeted individuals. The eight Mitel flaws are now past CISA's reported deadline, Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and KEV deadlines fall today (F5 AI Guardrails, WhatsApp for Android), tomorrow (PAN-OS SAML) and on 25 December (ServiceNow AI Platform and the iOS flaw).",
  "figs": [
@@ -829,6 +829,38 @@
      "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
     ]
    ]
+  ],
+  [
+   "Dec 23",
+   "x",
+   "TODAY: Microsoft's Storm-3429 analysis shows the Ivanti attackers added their own secrets and certificates to other apps and service principals in victim tenants between 18 and 21 December and later signed in with them; some also pulled Azure storage keys and AKS admin credentials.",
+   "Rotating only the Ivanti integration secret does not remove this access: we must audit every app credential added since 17 December and keep the logs before retention expires.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 23",
+   "p",
+   "TODAY: Researchers publish details of a DNSSEC validation flaw in BIND, Unbound, PowerDNS Recursor and Knot Resolver (fixed since July), and the Linux kernel project issues 548 CVEs at once, led by a TUN driver kernel memory read (CVE-2026-146388). Redis says stolen credentials were used but its software was not altered.",
+   "No new exploited flaw. Check that DNSSEC-validating resolvers run the July fixes; the kernel batch rides on normal kernel updates, and Redis users still need only the new signing key.",
+   [
+    [
+     "The Hacker News (DNSSEC)",
+     "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
+    ],
+    [
+     "The Hacker News (Linux CVEs)",
+     "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
+    ],
+    [
+     "The Hacker News (Redis)",
+     "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
+    ]
+   ]
   ]
  ],
  "queue": [
@@ -992,10 +1024,14 @@
    "Ivanti / Microsoft",
    null,
    1,
-   "Exploited since 19 Dec per Microsoft; Ivanti suspended all cloud ITSM environments on 21 Dec with no restore date; attackers used the ARTEX pentest framework against legitimate ITSM features; no zero-day found per Ivanti",
-   "If Ivanti cloud ITSM is connected to M365: rotate its app secrets (email/collaboration and identity integrations first), look for credentials added to apps, review service principal sign-ins and Graph mail access since 17 Dec; follow Ivanti's advice to suspend Anonymous User functionality and check its published IOCs",
-   "Attackers holding the integration secrets customers stored in Ivanti can sign in as the app, without any user sign-in or MFA, and use Microsoft Graph to search mailboxes and add their own credentials for persistence. Rotating only the original secret is not enough if they already added one.",
+   "Exploited since 19 Dec per Microsoft; attacker-added secrets and certificates found in other apps across multiple tenants (created 18-21 Dec); Ivanti suspended its ITSM and IT Asset Management cloud environments on 21 Dec (FedRAMP stays up) with no restore date; no zero-day per Ivanti",
+   "If Ivanti cloud ITSM is connected to M365: rotate the credentials you gave it (email and identity first); list every secret, certificate, owner and permission added to any app or service principal since 17 Dec and remove ones you did not add (some run to 2028); match ServicePrincipalCredentialKeyId in service principal sign-ins to those new keys; export Entra sign-in, audit, Graph activity and mailbox audit logs from 17 Dec now, before 7/30-day retention expires; rotate any secrets stored in mailboxes the attackers searched; where Azure was reachable, rotate storage account keys and AKS admin credentials",
+   "Attackers holding the integration secrets customers stored in Ivanti signed in as the app without any user or MFA, searched mailboxes through Graph for passwords, VPN and API keys, and planted their own long-lived secrets on other apps, so rotating the Ivanti secret alone does not evict them. Where the app had Azure rights, they also pulled storage account keys and AKS admin credentials.",
    [
+    [
+     "The Hacker News (attacker-added app secrets)",
+     "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+    ],
     [
      "The Hacker News (Microsoft, Storm-3429)",
      "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
@@ -1011,10 +1047,6 @@
     [
      "BleepingComputer (Ivanti)",
      "https://bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack"
-    ],
-    [
-     "SecurityWeek",
-     "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/"
     ]
    ]
   ],
@@ -3128,9 +3160,9 @@
    "Redis",
    null,
    0,
-   "Intrusion began Dec 13; Redis replaced its Linux package-signing key on Dec 16; no confirmed tampering with packages or images, but Terraform provider v2.21.0 is still being checked",
-   "Remove the old APT/RPM signing key and install the new one from Redis. Keep packages, images, Helm charts and the Terraform provider pinned to versions from before Dec 14, avoid provider v2.21.0, and list any Redis item updated since then",
-   "Attackers pushed secret-dumping workflows to nine public Redis repositories, and two of them targeted the key that signs Linux packages. Servers that still trust the old key could accept a malicious package if it was taken. Backup data from 26 entry-level Redis Cloud databases was also read.",
+   "Intrusion began Dec 13; Redis replaced its Linux package-signing key on Dec 16; on Dec 23 Redis said stolen credentials were used for unauthorised access (now restricted), found no tampering with any published software and withdrew its advice to pin to pre-Dec 14 versions",
+   "Remove the old APT/RPM signing key and install the new one from Redis before the next install or update. Pinning or reinstalling is no longer needed, per Redis. Turn on MFA or SSO for Redis Cloud accounts, since Redis blocked password-guessing against its sign-in on 21 Dec",
+   "Attackers pushed secret-dumping workflows to Redis repositories and later used the credentials they exposed, but Redis says its software was not modified. Servers that still trust the old signing key are the remaining risk if that key leaked. Backup data from 26 entry-level Redis Cloud databases was also read.",
    [
     [
      "The Hacker News",
@@ -3139,6 +3171,10 @@
     [
      "SecurityOnline",
      "https://securityonline.info/redis-security-incident-cicd-breach/"
+    ],
+    [
+     "The Hacker News (Dec 23 update)",
+     "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
     ]
    ]
   ],
@@ -3257,6 +3293,23 @@
     [
      "Walter Stein (EUVD summary)",
      "https://walterstein.eu/en/security-alerts/cyberpanel-cve-2026-157164"
+    ]
+   ]
+  ],
+  [
+   "P2",
+   "CVE-2026-11721, CVE-2026-44690, CVE-2026-52688",
+   "DNSSEC-validating resolvers: BIND 9, Unbound, PowerDNS Recursor, Knot Resolver (aggressive NSEC synthesis)",
+   "ISC / NLnet Labs / PowerDNS / CZ.NIC",
+   7.5,
+   0,
+   "Fixed since 22 July; details published 23 Dec by Unit 42 and university researchers; no attacks known; not in KEV. CVSS 7.5 is BIND's and PowerDNS's score; Unbound and Knot give none",
+   "Check the version of every internal or edge validating resolver: BIND 9.20.26 / 9.21.24 (no fix named for 9.18), Unbound 1.25.2, PowerDNS Recursor 5.2.12 / 5.3.9 / 5.4.4, Knot Resolver 5.7.7 / 6.4.1. Where an update must wait, turning off aggressive NSEC synthesis removes the attack path. Windows DNS Server is not named in the research",
+   "Anyone who controls a DNSSEC-signed domain can make an unpatched resolver accept forged 'name does not exist' answers as authenticated, with no traffic interception. That can block lookups of real names behind the resolver; it matters where Linux or appliance resolvers validate DNSSEC for our users.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
     ]
    ]
   ]
@@ -4445,9 +4498,129 @@
   [
    "Cyber Security News: Hackers breach W3C through critical HTML validator flaw",
    "https://cybersecuritynews.com/w3c-html-validator-breach/"
+  ],
+  [
+   "The Hacker News: Hackers behind Ivanti breach signed in using app secrets they created",
+   "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+  ],
+  [
+   "The Hacker News: DNSSEC flaw in major resolvers",
+   "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
+  ],
+  [
+   "The Hacker News: 548 Linux kernel CVEs",
+   "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
+  ],
+  [
+   "The Hacker News: Redis confirms stolen credentials used",
+   "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
+   "Unit 42 and university researchers detail how aggressive NSEC synthesis in BIND, Unbound, PowerDNS Recursor and Knot Resolver could be abused to make forged non-existent-name answers pass DNSSEC validation; fixes have been available since July and no attacks are known.",
+   "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+   "The kernel CNA published 548 CVEs at once; the headline TUN driver bug CVE-2026-146388 lets a local user in a user namespace read arbitrary kernel memory, and some older stable kernels still need a follow-up patch.",
+   "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
+   "Redis says credentials exposed in its CI breach were used for unauthorised access, now restricted; it found no tampering with its published software and no longer advises pinning to pre-14 December versions, but the old package-signing key must still be replaced.",
+   "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
+   "iVerify found nine news sites, including Khaleej Times, injected in early December to serve the DarkSword exploit chain to iPhones on iOS 18.x builds; current iOS releases are not targeted.",
+   "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "Why Helpdesk Verification Has to Work Both Ways",
+   "An opinion piece arguing that staff should be able to verify the IT help desk as well, since attackers pose as support in Teams messages to talk users into Quick Assist sessions.",
+   "https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html"
+  ],
+  [
+   "2026-12-22",
+   "pl",
+   "Sekurak",
+   "13-letnia krytyczna podatność w OpenWrt – można bez uwierzytelnienia wykonywać polecenia w OS jako root. Jest działający exploit.",
+   "Sekurak covers the OpenWrt uhttpd flaw that lets anyone who can reach the router's web login run commands as root; a working exploit exists and 25.12.7 fixes it.",
+   "https://sekurak.pl/13letnia-krytyczna-podatnosc-w-openwrt-mozna-bez-uwierzytelnienia-wykonywac-polecenia-w-os-jako-root-jest-dzialajacy-exploit/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
+   "An intruder regained access to Scylla Cloud with credentials that had been removed from a Jenkins build server but were never revoked at the services that issued them, a reminder that deleting a secret is not the same as rotating it.",
+   "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "BleepingComputer",
+   "Financial services giant Voya discloses data breach affecting advisors",
+   "Voya Financial says attackers broke into two of its online portals in late October and took personal data, including Social Security numbers, of more than 8,400 financial advisors; customer funds were not affected.",
+   "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "BleepingComputer",
+   "Man pleads guilty to laundering crypto stolen in $190 million heist",
+   "A dual Israeli-Russian national admitted laundering close to $3 million taken in the 2022 Nomad Bridge theft and is due to be sentenced in March 2027.",
+   "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/"
+  ],
+  [
+   "2026-12-23",
+   "pl",
+   "Niebezpiecznik",
+   "Co można znaleźć w Twojej infrastrukturze, zanim Ty to zauważysz? (sponsored)",
+   "Sponsored post presenting moje.cert.pl, CERT Polska's free service that scans an organisation's domains for vulnerabilities, exposed services and leaked credentials.",
+   "https://niebezpiecznik.pl/post/co-mozna-znalezc-w-twojej-infrastrukturze-zanim-ty-to-zauwazysz/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
+   "Microsoft, Nomios and Obsidian found the Storm-3429 attackers planted their own long-lived secrets and certificates on other Entra apps, and read mailboxes for stored passwords, so rotating Ivanti credentials alone may not evict them.",
+   "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Hacker News",
+   "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
+   "WhatsApp is adding quantum-resistant key exchange alongside its existing end-to-end encryption for one-to-one chats on mobile and web.",
+   "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "SecurityWeek",
+   "Game Over: Continue?",
+   "An opinion column argues that cheap AI bug discovery shifts the hard work to triage, so teams need continuous, inventory-driven attack-surface management.",
+   "https://www.securityweek.com/game-over-continue/"
+  ],
   [
    "2026-12-23",
    "news",

@@ -1,20 +1,20 @@
 {
  "date": "2026-12-24",
- "generated": "Thursday 24 December 2026, 02:07 CET",
+ "generated": "Thursday 24 December 2026, 08:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now and remove any secrets or certificates you did not add: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
- "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and the KEV deadline for PAN-OS SAML falls today, with ServiceNow AI Platform and the iOS MobileBackup flaw due tomorrow (25 December); the F5 AI Guardrails and WhatsApp for Android deadlines passed yesterday.",
+ "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and the KEV deadline for PAN-OS SAML falls today, with ServiceNow AI Platform and the iOS MobileBackup flaw due tomorrow (25 December) and four newly listed Movable Type and Quantum CatDV flaws due on 26 December; the F5 AI Guardrails and WhatsApp for Android deadlines passed yesterday.",
  "figs": [
   [
-   "38",
+   "40",
    "patch-today items"
   ],
   [
-   "55",
+   "57",
    "queue entries marked exploited"
   ],
   [
    "Today",
-   "CISA deadline for PAN-OS SAML; ServiceNow AI Platform and iOS 25 Dec (reported); F5 AI Guardrails and WhatsApp passed 23 Dec"
+   "CISA deadline for PAN-OS SAML; ServiceNow AI Platform and iOS 25 Dec; Movable Type and CatDV 26 Dec (reported)"
   ],
   [
    "2",
@@ -473,7 +473,7 @@
   [
    "Dec 24",
    "d",
-   "TODAY: CISA KEV deadline for Palo Alto PAN-OS SAML CVE-2026-0342. ServiceNow AI Platform CVE-2026-138442 and Apple iOS/iPadOS CVE-2026-145459 follow tomorrow (reported).",
+   "TODAY: CISA KEV deadline for Palo Alto PAN-OS SAML CVE-2026-0342. ServiceNow AI Platform CVE-2026-138442 and Apple iOS/iPadOS CVE-2026-145459 follow tomorrow, and the four flaws CISA added on 23 December (Movable Type, Quantum CatDV) on 26 December.",
    "Firewalls with SAML authentication can be forced into maintenance-mode reboots, cutting VPN and network access; Security Affairs also notes possible requests to internal services.",
    [
     [
@@ -695,6 +695,38 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 23",
+   "x",
+   "CISA adds four exploited flaws to KEV: Six Apart Movable Type CVE-2026-125615 (CVSS 9.8, login-free command injection) and CVE-2026-144980, and Quantum CatDV Server CVE-2026-156441 and CVE-2026-156442, all due on 26 December (reported; CISA's page could not be read).",
+   "A web-facing Movable Type or CatDV server can be taken over without a login; both are niche for us, but any instance found should be patched and checked for intrusion before the holidays.",
+   [
+    [
+     "ipCrime (CISA KEV 23 Dec)",
+     "https://www.ipcrime.com/2026/12/23/cisa-kev-2026-12-23-4-exploited-vulnerabilities/"
+    ],
+    [
+     "Tech Insider",
+     "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
+    ]
+   ]
+  ],
+  [
+   "Dec 26",
+   "d",
+   "CISA KEV deadline for Movable Type CVE-2026-125615 and CVE-2026-144980 and Quantum CatDV CVE-2026-156441 and CVE-2026-156442 (reported).",
+   "The deadline falls on a holiday; anything internet-facing on these products should be fixed before staff leave.",
+   [
+    [
+     "ipCrime (CISA KEV 23 Dec)",
+     "https://www.ipcrime.com/2026/12/23/cisa-kev-2026-12-23-4-exploited-vulnerabilities/"
+    ],
+    [
+     "Tech Insider",
+     "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
     ]
    ]
   ]
@@ -1668,6 +1700,56 @@
     [
      "ipcrime (from CISA KEV data)",
      "https://www.ipcrime.com/2026/12/22/cisa-kev-2026-12-22-2-exploited-vulnerabilities"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "CVE-2026-125615, CVE-2026-144980",
+   "Six Apart Movable Type, Advanced and Premium: 9.3.1, 9.0.11, 8.8.7 and earlier (Premium 2.19 and earlier); end-of-life releases from 3.3 also affected",
+   "Six Apart",
+   9.8,
+   1,
+   "Both added to CISA KEV as exploited on 23 Dec, federal deadline 26 Dec (reported); first fixes 1 Dec in 9.3.2, 9.0.12 and 8.8.8 (Premium 2.20), newer builds 9.3.3, 9.0.13 and 8.8.9 (Premium 2.21) on 22 Dec per Tech Insider; sources disagree on whether exploit code is public",
+   "Inventory any Movable Type or PowerCMS site (often Japanese-market CMS), update to the 22 Dec builds, block or remove mt-wizard.cgi on live sites, and check web logs for requests to mt-wizard.cgi and unexpected child processes of the web server",
+   "CVE-2026-125615 lets an attacker with no account run operating-system commands through the mt-wizard.cgi setup script with one crafted web request (CVSS 9.8); CVE-2026-144980 leaks data through the Data API without login. Low exposure for us unless a marketing or regional site runs Movable Type, but a hit means full web-server takeover.",
+   [
+    [
+     "ipCrime (CISA KEV 23 Dec)",
+     "https://www.ipcrime.com/2026/12/23/cisa-kev-2026-12-23-4-exploited-vulnerabilities/"
+    ],
+    [
+     "Tech Insider",
+     "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
+    ],
+    [
+     "SecurityOnline",
+     "https://securityonline.info/cve-2026-125615-movable-type-rce-vulnerability/"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "CVE-2026-156441, CVE-2026-156442",
+   "Quantum CatDV Server before 10.8.1 (media asset management)",
+   "Quantum",
+   9.1,
+   1,
+   "Both added to CISA KEV as exploited on 23 Dec, federal deadline 26 Dec (reported by ipCrime; CISA alert page could not be read); fixed in 10.8.1; no ransomware use known to CISA",
+   "Find any CatDV server, update it to 10.8.1, keep it off the internet, and review the user list and logs for administrator accounts nobody created",
+   "CVE-2026-156441 lets anyone who can reach the server create an account, including an administrator, with no login; CVE-2026-156442 is an SQL injection for an already privileged user, so the two chain into full data access. Exposure is low for us unless a media team runs CatDV, but a reachable server should be treated as possibly entered.",
+   [
+    [
+     "ipCrime (CISA KEV 23 Dec)",
+     "https://www.ipcrime.com/2026/12/23/cisa-kev-2026-12-23-4-exploited-vulnerabilities/"
+    ],
+    [
+     "SecurityOnline",
+     "https://securityonline.info/cve-watchtower/cve-2026-156441/"
+    ],
+    [
+     "CISA",
+     "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
     ]
    ]
   ],
@@ -2652,23 +2734,6 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
-    ]
-   ]
-  ],
-  [
-   "P1",
-   "CVE-2026-156441",
-   "Quantum CatDV Server before 10.8.1 (media asset management)",
-   "Quantum",
-   9.1,
-   1,
-   "Exploited in December, per the CVE description reported by SecurityOnline; fixed in 10.8.1; not listed in KEV in the sources we read",
-   "Find any CatDV server, update it to 10.8.1, keep it off the internet, and review the user list and logs for administrator accounts nobody created",
-   "The server lets anyone who can reach it over the network create an account, including an administrator, with no login needed. Exposure is low for us unless a media team runs CatDV, but a reachable server should be treated as possibly entered.",
-   [
-    [
-     "SecurityOnline",
-     "https://securityonline.info/cve-watchtower/cve-2026-156441/"
     ]
    ]
   ],
@@ -4418,9 +4483,113 @@
   [
    "The Hacker News: Critical MongoDB Ops Manager flaw (CVE-2026-155101)",
    "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
+  ],
+  [
+   "CISA KEV additions 23 Dec (via ipCrime)",
+   "https://www.ipcrime.com/2026/12/23/cisa-kev-2026-12-23-4-exploited-vulnerabilities/"
+  ],
+  [
+   "Tech Insider: Movable Type CVE-2026-125615",
+   "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
   ]
  ],
  "news": [
+  [
+   "2026-12-22",
+   "news",
+   "Help Net Security",
+   "Hackers use espionage-grade iPhone exploit kits to steal crypto, hijack social media accounts",
+   "Criminals are reportedly reusing iPhone exploit kits once tied to espionage (Coruna and DarkSword) to steal cryptocurrency and take over social media accounts, so unpatched iPhones are now a mass-crime target.",
+   "https://www.helpnetsecurity.com/2026/12/22/iphone-exploit-kits-coruna-darksword-crypto-theft/"
+  ],
+  [
+   "2026-12-23",
+   "gov",
+   "CISA",
+   "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+   "CISA listed two Six Apart Movable Type flaws and two Quantum CatDV Server flaws as exploited, with a federal deadline of 26 December (details via ipCrime, as the CISA page could not be read).",
+   "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "Tech Insider",
+   "Movable Type CVE-2026-125615: KEV Came 22 Days After Fix",
+   "Tech Insider lists the affected and fixed Movable Type builds for the exploited mt-wizard.cgi command injection and recommends the 22 December releases.",
+   "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
+  ],
+  [
+   "2026-12-23",
+   "research",
+   "Microsoft Threat Intelligence",
+   "Behind the prompts: What agentic attackers' own conversations reveal",
+   "Microsoft studied hundreds of exposed servers running agentic offensive frameworks and found AI agents acting largely on their own, sometimes inventing results, with one campaign against 25 banks costing attackers about $30 in model fees.",
+   "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+  ],
+  [
+   "2026-12-23",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "MongoDB security advisory (AV26-1301)",
+   "The Cyber Centre flags MongoDB's Ops Manager advisory, which covers the critical unauthenticated admin password reset CVE-2026-155101.",
+   "https://cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1301"
+  ],
+  [
+   "2026-12-23",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "TeamViewer security advisory (AV26-1297)",
+   "The Cyber Centre points to a new TeamViewer security bulletin and urges users to apply the vendor update.",
+   "https://cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-1297"
+  ],
+  [
+   "2026-12-23",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "PHP Group security advisory (AV26-1299)",
+   "The Cyber Centre relays the PHP project's December security releases that fix critical flaws in several branches.",
+   "https://cyber.gc.ca/en/alerts-advisories/php-group-security-advisory-av26-1299"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "Help Net Security",
+   "Blame for AI agent misbehavior falls on vendors and staff almost equally",
+   "A Gravitee survey finds organisations split blame for AI agent security incidents roughly evenly between vendors and their own staff.",
+   "https://www.helpnetsecurity.com/2026/12/23/gravitee-report-ai-agent-security-incidents-accountability/"
+  ],
+  [
+   "2026-12-22",
+   "research",
+   "Huntress",
+   "From a Fake Australian Retail Ad to a Russian Spy Ring: Tracking Cybercrime Across APAC",
+   "Huntress follows money and infrastructure across several Asia-Pacific cases, from scam retail ads to an espionage operation.",
+   "https://www.huntress.com/blog/declassified-apac-follow-the-money"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "Dark Reading",
+   "Zero-Click RCE Chain Opens Devices to Takeover via Google Messages",
+   "A researcher chained a path traversal and a memory bug in Google Messages for zero-click code execution; Google has fixed it by removing the TinyScheme component and no attacks are known.",
+   "https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "BleepingComputer",
+   "USPS confirms cyberattack after 'The Cabal' claims data theft",
+   "The US Postal Service confirmed an incident after the extortion group The Cabal claimed it took customer, staff and financial data.",
+   "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "Security Affairs",
+   "Yazio Data Breach Impacts 26.5 Million Users",
+   "The calorie-tracking app Yazio says an internal analytics environment was breached, exposing data of about 26.5 million users.",
+   "https://securityaffairs.com/206212/data-breach/yazio-data-breach-impacts-26-5-million-users.html"
+  ],
   [
    "2026-12-22",
    "news",
@@ -4806,44 +4975,12 @@
    "https://cert.europa.eu/publications/security-advisories/2026-028/"
   ],
   [
-   "2026-12-16",
-   "gov",
-   "UK NCSC",
-   "Supporting the UK through the migration to post-quantum cryptography",
-   "The NCSC explains how it will help organisations put fresh focus on moving to post-quantum cryptography.",
-   "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography"
-  ],
-  [
-   "2026-12-02",
-   "gov",
-   "NSA",
-   "CSA: Immediate Actions to Push Toward Post-Quantum",
-   "NSA's latest advisory lists near-term steps organisations should take now toward post-quantum cryptography.",
-   "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
-  ],
-  [
-   "2026-12-14",
-   "pl",
-   "CERT Polska",
-   "„U nas to się nie wydarzy”",
-   "CERT Polska's ransomware guide argues every organisation must prepare, because response needs management decisions and coordination beyond IT.",
-   "https://cert.pl/posts/2026/12/poradnik-ransomware/"
-  ],
-  [
    "2026-12-22",
    "research",
    "Unit 42",
    "A Valid Signature in the Wrong Zone: DNSSEC Insights From ACM CCS 2026, DNS-OARC 47 and IETF 127",
    "Unit 42 shows how reading DNSSEC standards together reveals cache weaknesses that could let attackers forge answers that still validate.",
    "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/"
-  ],
-  [
-   "2026-12-09",
-   "research",
-   "Check Point Research",
-   "Caspian Raven Targets Energy and Defense Across the Caucasus",
-   "Check Point describes an espionage group going after energy and defence organisations in the Caucasus.",
-   "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/"
   ],
   [
    "",
@@ -6868,38 +7005,6 @@
    "macOS 27.3 Adds Granular Privacy Controls",
    "Explains the finer Full Disk Access and app-control permissions in macOS 27.3 and how to prepare for them.",
    "https://www.huntress.com/blog/macos-tcc-privacy-controls"
-  ],
-  [
-   "2026-12-16",
-   "pl",
-   "CERT Polska",
-   "Podatności w narzędziach zespołów CSIRT – badania z użyciem wtyczki kosa",
-   "CERT Polska tested five tools used by incident response teams and received 44 CVE IDs, with fixes listed for Request Tracker, MISP, nginx and MWDB Core.",
-   "https://cert.pl/posts/2026/12/csirt-bughunting/"
-  ],
-  [
-   "2026-12-16",
-   "research",
-   "Kaspersky Securelist",
-   "Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution",
-   "Small AI models on Hugging Face and PyInstaller files can hide code that runs when a Python pickle is loaded.",
-   "https://securelist.com/python-pickle-exploitation/122317/"
-  ],
-  [
-   "2026-11-05",
-   "research",
-   "watchTowr Labs",
-   "Barracuda Networks is your new best friend (Barracuda Email Security Gateway pre-auth remote root RCE)",
-   "watchTowr's latest post walks through a login-free root code execution chain in Barracuda's email gateway.",
-   "https://labs.watchtowr.com/barracuda-networks-is-your-new-best-friend-barracuda-email-security-gateway-pre-auth-remote-root-rce-cve-2026-116606-cve-2026-111560/"
-  ],
-  [
-   "2026-12-10",
-   "research",
-   "Google Security Blog",
-   "Post-quantum security on Android: From hardware to applications",
-   "Google sets 2029 as its post-quantum migration target and describes PQC support across Android hardware and apps.",
-   "https://blog.google/security/post-quantum-security-on-android/"
   ]
  ],
  "feeds": [
@@ -6955,7 +7060,7 @@
    "Research",
    "Microsoft Threat Intelligence",
    "https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/",
-   "Newest post 21 Dec"
+   "Newest post 23 Dec"
   ],
   [
    "Research",
@@ -6967,7 +7072,7 @@
    "Research",
    "Palo Alto Unit 42",
    "https://unit42.paloaltonetworks.com/",
-   ""
+   "Newest post 22 Dec"
   ],
   [
    "Research",
@@ -6991,7 +7096,7 @@
    "Research",
    "Huntress",
    "https://www.huntress.com/blog",
-   ""
+   "Newest post 23 Dec"
   ],
   [
    "Research",
@@ -7015,7 +7120,7 @@
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   ""
+   "Feed copy ends 23 Dec 10:00 ET"
   ],
   [
    "News",
@@ -7051,7 +7156,7 @@
    "News",
    "Krebs on Security",
    "https://krebsonsecurity.com/",
-   ""
+   "Copy read shows newest post 11 Nov; no links on page"
   ],
   [
    "News",
@@ -7117,7 +7222,7 @@
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "Catalog not read directly; no KEV additions after 22 Dec found in search (00:10 CET 24 Dec)"
+   "Catalog not read directly; 23 Dec additions (4 CVEs) found via search and ipCrime"
   ],
   [
    "Official",
@@ -7135,13 +7240,13 @@
    "Official",
    "CERT-EU security advisories",
    "https://cert.europa.eu/publications/security-advisories",
-   "Feed copy ends 10 Dec; advisories 2026-028 and 2026-029 (17 Dec) opened directly earlier"
+   "Feed copy ends 10 Dec; no new advisories"
   ],
   [
    "Official",
    "CISA cybersecurity advisories",
    "https://www.cisa.gov/news-events/cybersecurity-advisories",
-   "Listing not readable; found via search"
+   "Listing not readable; CISA alert page of 23 Dec failed to load; found via search"
   ],
   [
    "Official",

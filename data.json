@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "generated": "Thursday 24 December 2026, 08:05 CET",
+ "generated": "Thursday 24 December 2026, 15:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now and remove any secrets or certificates you did not add: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and the KEV deadline for PAN-OS SAML falls today, with ServiceNow AI Platform and the iOS MobileBackup flaw due tomorrow (25 December) and four newly listed Movable Type and Quantum CatDV flaws due on 26 December; the F5 AI Guardrails and WhatsApp for Android deadlines passed yesterday.",
  "figs": [
@@ -729,6 +729,18 @@
      "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
     ]
    ]
+  ],
+  [
+   "Dec 23",
+   "p",
+   "Microsoft discloses CVE-2026-126983, an SMB signing flaw in Windows 11 and Windows Server 2022/2025 with AES-GMAC and Multichannel; no update yet, workarounds published (reported 24 Dec).",
+   "Not exploited, but an attacker on our network path could tamper with signed SMB traffic. Apply SMB encryption or the AES-CMAC workaround on sensitive file servers until a fix ships.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+    ]
+   ]
   ]
  ],
  "queue": [
@@ -1292,6 +1304,10 @@
     [
      "SecurityWeek",
      "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
     ]
    ]
   ],
@@ -1671,6 +1687,10 @@
     [
      "The Circuitry",
      "https://thecircuitry.to/brief/bc3a59ab-42fc-4a28-b95a-296de38932e8"
+    ],
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/"
     ]
    ]
   ],
@@ -1750,6 +1770,10 @@
     [
      "CISA",
      "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
     ]
    ]
   ],
@@ -1817,6 +1841,23 @@
     [
      "CISA KEV weekly summary",
      "https://www.squaredtech.co/exploited-vulnerabilities-this-week-12-new-cisa-kev-entries-dec-713"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "CVE-2026-126983",
+   "Windows SMB signing (AES-GMAC with SMB Multichannel): Windows 11 23H2-26H2, Windows Server 2022 and 2025",
+   "Microsoft",
+   7.4,
+   0,
+   "Publicly disclosed, no patch: Microsoft says a security update is in development; not known to be exploited and rated exploitation less likely; disclosed about 23 Dec (Samba scores it 8.1)",
+   "On file servers and clients that handle sensitive shares, require SMB encryption (the only option for SMB over RDMA; restart recommended), or remove AES-GMAC from the signing algorithm order so AES-CMAC is used (not on RDMA systems), or disable SMB Multichannel. Failing that, keep TCP 445 to trusted segments; install the fix when Microsoft releases it",
+   "An attacker who can intercept a signed SMB session on the network can read, change or delete files despite signing, without an account on the server, because a nonce is reused after Multichannel session binding. It needs a position on the network path, so the risk is inside our network rather than from the internet, but SMB signing is a control we rely on against relay attacks.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
     ]
    ]
   ],
@@ -3297,6 +3338,7 @@
   ],
   "note": "Tallies differ by source: BleepingComputer counts 1,541 flaws and Security Boulevard 1,323 with 102 critical. Bars are to scale.",
   "list": [
+   "<b>SMB signing flaw with no patch.</b> CVE-2026-126983 lets someone who intercepts AES-GMAC-signed SMB sessions with Multichannel change files on Windows 11 and Server 2022/2025. Microsoft is still building the fix; meanwhile require SMB encryption, switch signing to AES-CMAC or disable Multichannel on sensitive file servers.",
    "<b>IIS: verify, do not assume.</b> Three layers are needed: the December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519) and the cumulative update (IIS2Bleed, on the CISA exploited list, deadline passed on 19 December). Remember the less obvious IIS hosts: Exchange, SharePoint, WSUS and Remote Desktop Web. Confirm the reboot and rotate machine keys on anything exposed before patching.",
    "<b>Partner admin access is another way in.</b> Dicker Data's Microsoft CSP environment was used on 19-20 December to create admins in customer tenants via Temporary Access Passes. Review GDAP partner roles and hunt for zz*/zed*/gdapops* accounts and TAP creation since 18 December.",
    "<b>Exchange: new script for key rotation.</b> Microsoft's Exchange team has released Reset-ExchangeAspNetKeys.ps1, because keys stolen through IIS2Bleed keep working after the patch. It was tested only on Subscription Edition RTM and CU1. Exchange 2016 and 2019 are out of support, and the script shows a warning there. Patch first, then rotate.",
@@ -4491,9 +4533,157 @@
   [
    "Tech Insider: Movable Type CVE-2026-125615",
    "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
+  ],
+  [
+   "The Hacker News: Microsoft warns of unpatched SMB flaw",
+   "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-24",
+   "pl",
+   "Sekurak",
+   "Wyciek danych ❌ kart płatniczych ze sklepu Flexispot (numer / data ważności / CVV).",
+   "Malicious code planted in the Flexispot online shop's checkout may have captured shoppers' card numbers, expiry dates and CVV codes.",
+   "https://sekurak.pl/wyciek-danych-%e2%9d%8c-kart-platniczych-ze-sklepu-flexispot-numer-data-waznosci-cvv/"
+  ],
+  [
+   "2026-12-23",
+   "pl",
+   "Sekurak",
+   "Pyszne.PL informuje o incydencie bezpieczeństwa / wycieku.",
+   "Courier partner Stuart Polska says an outsider got into systems processing Pyszne.PL food orders on 7 December.",
+   "https://sekurak.pl/pyszne-pl-informuje-o-incydencie-bezpieczenstwa-wycieku/"
+  ],
+  [
+   "2026-12-22",
+   "pl",
+   "XYZ.pl",
+   "Prezes Orlenu przyznaje: firma nie doszła jeszcze do siebie w pełni po cyberataku",
+   "Orlen's CEO says the company has not yet regained full operating capacity after the attack, and that the protective measures it has started will take at least several weeks.",
+   "https://xyz.pl/dzieje-sie/prezes-orlenu-przyznaje-firma-nie-doszla-jeszcze-do-siebie-w-pelni-po-cyberataku-3007"
+  ],
+  [
+   "2026-12-18",
+   "news",
+   "Dark Reading",
+   "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
+   "Dark Reading recaps the Orlen ransomware attack that disrupted fuel payments and supply abroad, and the separate Tauron breach that exposed customer data.",
+   "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "SecurityWeek",
+   "Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal",
+   "Palo Alto Networks is reported to be acquiring Terra Security in a deal valued at about $500 million.",
+   "https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "The Hacker News",
+   "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+   "JFrog found more than 40 Hugging Face repositories carrying malicious pickle payloads and probes aimed at AI model-serving infrastructure, a reminder to scan models before loading them.",
+   "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "The Hacker News",
+   "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+   "European cybersecurity agencies say three critical flaws in Trellix HX appliances are being exploited, one of them allowing command execution rated CVSS 10.0.",
+   "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Record",
+   "Omaha confirms ransomware attack",
+   "The City of Omaha confirmed a ransomware attack as several US states declared cyber emergencies.",
+   "https://therecord.media/omaha-cyberattack-ransomware-nebraska"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Record",
+   "Fidelity International reports UK data breach",
+   "Fidelity International is the latest UK investment platform to disclose a data breach.",
+   "https://therecord.media/fidelity-uk-investment-platform-data-breach"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "The Record",
+   "MoneyGram agrees to $5 million New York settlement over 2024 cyberattack",
+   "MoneyGram will pay New York State $5 million to settle claims tied to its 2024 breach.",
+   "https://therecord.media/moneygram-new-york-state-5-million-settlement"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "The Hacker News",
+   "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
+   "Microsoft has disclosed CVE-2026-126983, an SMB signing weakness in AES-GMAC sessions with no patch yet, and lists encryption and configuration workarounds.",
+   "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "The Hacker News",
+   "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+   "Details the two exploited CatDV Server flaws that CISA added to KEV alongside two Movable Type bugs.",
+   "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "SecurityWeek",
+   "Open Source Projects Fix 21,000 Issues Reported by Anthropic's AI Scanner",
+   "Reports that open-source maintainers have fixed about 21,000 issues found by Anthropic's AI code scanner.",
+   "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "SecurityWeek",
+   "AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe",
+   "Covers an AI-assisted intrusion campaign aimed at aerospace and defence companies in the US and Europe.",
+   "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "SecurityWeek",
+   "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk",
+   "Sompo Japan says a breach at a vendor may have exposed up to 27.57 million customer records.",
+   "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "SecurityWeek",
+   "Voya Financial Discloses Data Breach Impacting Thousands",
+   "Voya says attackers got into its online portals and took personal data of thousands of financial advisors.",
+   "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "SecurityWeek",
+   "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+   "CISA gave federal agencies until 25 December, plus forensic triage, to fix the ServiceNow AI Platform sandbox escape CVE-2026-138442 (CVSS 9.3), which lets an unauthenticated attacker run code; hosted instances are already fixed, self-hosted ones need the update.",
+   "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/"
+  ],
+  [
+   "2026-12-22",
+   "news",
+   "SC Media",
+   "Microsoft and Ivanti address AI-assisted cyberattack campaign",
+   "Brief on Storm-3429: exposed credentials were used to reach Ivanti service principals and Graph app credentials; the advice is to rotate secrets, review service principal sign-ins and look for credentials added without approval.",
+   "https://www.scworld.com/brief/microsoft-and-ivanti-address-ai-assisted-cyberattack-campaign"
+  ],
   [
    "2026-12-22",
    "news",

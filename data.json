@@ -1,15 +1,15 @@
 {
  "date": "2026-12-24",
- "generated": "Thursday 24 December 2026, 15:05 CET",
+ "generated": "Thursday 24 December 2026, 21:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now and remove any secrets or certificates you did not add: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
- "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and the KEV deadline for PAN-OS SAML falls today, with ServiceNow AI Platform and the iOS MobileBackup flaw due tomorrow (25 December) and four newly listed Movable Type and Quantum CatDV flaws due on 26 December; the F5 AI Guardrails and WhatsApp for Android deadlines passed yesterday.",
+ "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and PaperCut NG/MF servers are now under AI-assisted zero-day attack with fixes due only on 28 December, and the KEV deadline for PAN-OS SAML falls today, with ServiceNow AI Platform and the iOS MobileBackup flaw due tomorrow (25 December) and four newly listed Movable Type and Quantum CatDV flaws due on 26 December; the F5 AI Guardrails and WhatsApp for Android deadlines passed yesterday.",
  "figs": [
   [
-   "40",
+   "41",
    "patch-today items"
   ],
   [
-   "57",
+   "58",
    "queue entries marked exploited"
   ],
   [
@@ -17,8 +17,8 @@
    "CISA deadline for PAN-OS SAML; ServiceNow AI Platform and iOS 25 Dec; Movable Type and CatDV 26 Dec (reported)"
   ],
   [
-   "2",
-   "patch-today products with no patch (Exchange OWA, Regular Labs for Joomla 3)"
+   "3",
+   "patch-today products with no patch (Exchange OWA, Regular Labs for Joomla 3, PaperCut NG/MF)"
   ]
  ],
  "timeline": [
@@ -741,9 +741,38 @@
      "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
     ]
    ]
+  ],
+  [
+   "Dec 24",
+   "x",
+   "TODAY: PaperCut warns of targeted, AI-assisted zero-day attacks on internet-facing NG/MF servers; no patch until 28 December.",
+   "Any PaperCut server reachable from the internet should be cut off now, because there is no fix for four more days and older 24.x builds will never get one.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+    ]
+   ]
   ]
  ],
  "queue": [
+  [
+   "P0",
+   "PaperCut NG/MF December 24 advisory (no CVE published yet)",
+   "PaperCut NG and MF print management servers, including 26.0.7 and 25.0.14 (exact range not yet disclosed); 24.x and older will not be fixed",
+   "PaperCut",
+   null,
+   1,
+   "Exploited zero-day, no patch: PaperCut reports targeted exploitation of internet-facing servers; fixes 26.0.8 and 25.0.15 are scheduled for 28 Dec 23:00 UTC",
+   "Find every PaperCut NG/MF server and block all internet access to it now; hunt for rogue admin accounts, unfamiliar plugin files, config changes, tampered logs and odd outbound connections; rebuild from clean backups if compromised; upgrade 24.x and older; apply 26.0.8/25.0.15 as soon as they ship",
+   "Attackers chain several flaws, using AI-built multi-step attacks, against PaperCut servers reachable from the internet; print servers often run with high privileges on Windows and sit next to Active Directory. No CVEs or CVSS have been published, and PaperCut warns that bots may weaponise the fix within 24-48 hours of release.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+    ]
+   ]
+  ],
   [
    "P0",
    "CVE-2026-142748",
@@ -4537,9 +4566,109 @@
   [
    "The Hacker News: Microsoft warns of unpatched SMB flaw",
    "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+  ],
+  [
+   "BleepingComputer: PaperCut NG/MF zero-day attacks",
+   "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
   ]
  ],
  "news": [
+  [
+   "2026-12-23",
+   "news",
+   "BleepingComputer",
+   "Australian agencies pause online services over holidays to thwart hackers",
+   "Several Australian federal agencies are taking some public online services offline over the holiday break as a precaution against attacks.",
+   "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "BleepingComputer",
+   "W3C resets all account passwords after hackers breach its systems",
+   "W3C says attackers reached credentials, internal databases, email, documents and source code, so it has reset every account password.",
+   "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "BleepingComputer",
+   "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+   "Card-skimming code was injected through third-party scripts on several retail and vendor sites, including DigiCert's and Barnes & Noble's.",
+   "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "The Hacker News",
+   "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers",
+   "PaperCut says attackers are using AI to build multi-step exploit chains against exposed NG/MF print servers, with fixes still pending.",
+   "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "The Hacker News",
+   "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+   "A skimming operation first seen on a US newspaper site has been traced to more than 300 payment pages across eight countries.",
+   "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "The Hacker News",
+   "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
+   "Weekly roundup covering a hijacked newsroom Signal tip line, a malicious AI model repository and a botnet spanning 83 countries.",
+   "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "BleepingComputer",
+   "Casio says Yotpo breach exposed 1.35 million customer records",
+   "Casio reports that a compromise at its third-party marketing provider Yotpo exposed about 1.35 million customer records.",
+   "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "BleepingComputer",
+   "MongoDB warns of critical flaw enabling admin password resets",
+   "MongoDB says a critical Ops Manager flaw could let attackers reset the Global Owner password and take full admin control of self-hosted deployments.",
+   "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "BleepingComputer",
+   "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+   "PaperCut says attackers are using AI-built exploit chains against internet-facing NG/MF servers and plans fixed builds for 28 December, advising customers to block internet access until then.",
+   "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "BleepingComputer",
+   "KFC Japan warns of data breach affecting up to 17.45 million customers",
+   "KFC Japan says hackers breached a third-party cloud analytics service and took customer and employee details, including names, phone numbers, emails and KFC card numbers; the breach was found on 18 December.",
+   "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "BleepingComputer",
+   "Microsoft shares mitigations for unpatched Windows SMB flaw",
+   "Microsoft has published interim mitigations for the unpatched SMB signing weakness in Windows 11 and Windows Server while a security update is prepared.",
+   "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+  ],
+  [
+   "2026-12-23",
+   "pl",
+   "Sekurak",
+   "Tauron informuje klientów o incydencie / wycieku.",
+   "Polish energy supplier Tauron has notified customers of a security incident involving their data; Sekurak shares the notice.",
+   "https://sekurak.pl/tauron-informuje-klientow-o-incydencie-wycieku/"
+  ],
   [
    "2026-12-24",
    "pl",

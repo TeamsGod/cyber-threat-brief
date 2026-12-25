@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "generated": "Friday 25 December 2026, 15:06 CET",
+ "generated": "Friday 25 December 2026, 21:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now and remove any secrets or certificates you did not add: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA), Regular Labs for Joomla 3 and PaperCut NG/MF (AI-assisted zero-day attacks, fixes due 28 December) are still exploited with no fix. The CISA KEV deadline for ServiceNow AI Platform and the iOS MobileBackup flaw falls today (25 December), with four Movable Type and Quantum CatDV flaws due tomorrow; the PAN-OS SAML deadline passed yesterday. The 06:00 full rescan of all monitored sources found no new exploited Microsoft or edge flaws overnight; holiday-period staffing makes these deadlines easy to miss.",
  "figs": [
@@ -619,6 +619,30 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 25",
+   "p",
+   "TODAY: Adminer 6.3.4 fixes a 9.8-rated login-free code execution flaw (GHSA-ppcf-545x-q33p) with a public proof of concept; the official Docker image still shipped an affected build at publication.",
+   "Not exploited yet, but a working PoC is public, so any exposed Adminer on dev or hosting servers should be updated or removed before the holidays.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 25",
+   "x",
+   "TODAY: A WordPress campaign hosted on a compromised university OPNsense firewall scans over 351,000 sites for upload flaws in Forminator, Ninja Forms, Contact Form 7 add-ons and File Manager, planting Alfa Team web shells on six confirmed sites.",
+   "Only matters for WordPress sites we or agencies run: update form and file-manager plugins and look for web shells and .htaccess files re-enabling PHP in upload folders under /wp-content/.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
     ]
    ]
   ]
@@ -3242,6 +3266,10 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+    ],
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
     ]
    ]
   ],
@@ -3276,6 +3304,23 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "GHSA-ppcf-545x-q33p (no CVE yet)",
+   "Adminer database web tool, all releases up to 6.3.3 (5.x included); official Docker image",
+   "Adminer",
+   9.8,
+   0,
+   "Fixed in 6.3.4 on 25 Dec; public proof of concept in the advisory; no attacks reported; no fixed 5.x build; the Docker 'latest' tag still pointed to affected 6.3.2 at publication",
+   "Find any Adminer instance (often left on dev, staging or hosting servers) and update to 6.3.4 or remove it; recreate Docker containers from a fixed image rather than just pulling; until then take it off the internet or behind a VPN, and block outbound connections from the web server",
+   "With no login, an attacker can use the login page to get code execution on the server where the PHP pdo_pgsql driver is installed, the server can connect out, the temp directory allows execution and OpenSSL 3.x engines are present. Adminer usually holds database credentials, so a hit exposes the databases behind it.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
     ]
    ]
   ]
@@ -4518,9 +4563,61 @@
   [
    "SecurityWeek: ScyllaDB Cloud breach exposes customer data and source code",
    "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
+  ],
+  [
+   "The Hacker News: Adminer pre-auth RCE fix",
+   "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-25",
+   "news",
+   "The Hacker News",
+   "Attacker Abuses University's Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+   "An attacker running from a compromised Indonesian university OPNsense firewall since 22 December scanned over 351,000 WordPress sites for form and file-upload plugin flaws and planted Alfa Team web shells on six confirmed sites.",
+   "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "BleepingComputer",
+   "Singapore healthcare data breach impacts 1.1 million people",
+   "Singapore's NHG Health disclosed a breach touching data on about 1.1 million people, with AI tools possibly involved in the intrusion.",
+   "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "The Hacker News",
+   "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+   "Attackers abused a flaw in how Coinbase processed deposits to take a small amount of the company's own funds; the bug is fixed and customer money was not touched.",
+   "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "The Hacker News",
+   "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+   "Adminer 6.3.4 closes a 9.8-rated flaw that lets anyone reach code execution through the login page under certain PHP setups, while the official Docker image still lagged on an affected build.",
+   "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "BleepingComputer",
+   "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+   "Google says a backdoor slipped into Debian's anacron packages about a year ago lets a local user with limited rights become root, affecting Debian-based distributions including Ubuntu and Kali.",
+   "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+  ],
+  [
+   "2026-12-24",
+   "pl",
+   "Sekurak",
+   "Cyberbezpieczeństwo w internecie według raportu Banku Pekao",
+   "Sekurak summarises a Bank Pekao report on how Poles perceive and experience online fraud and security risks.",
+   "https://sekurak.pl/cyberbezpieczenstwo-w-internecie-wedlug-raportu-banku-pekao/"
+  ],
   [
    "2026-12-24",
    "pl",
@@ -7059,13 +7156,13 @@
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   "Feed copy ends 24 Dec 09:00 ET"
+   "Feed copy ends 25 Dec 10:21 ET"
   ],
   [
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Feed served a stale cached copy (October) again on the 06:05 full run"
+   ""
   ],
   [
    "News",

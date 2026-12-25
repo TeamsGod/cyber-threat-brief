@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "generated": "Friday 25 December 2026, 07:06 CET",
+ "generated": "Friday 25 December 2026, 15:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now and remove any secrets or certificates you did not add: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
  "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA), Regular Labs for Joomla 3 and PaperCut NG/MF (AI-assisted zero-day attacks, fixes due 28 December) are still exploited with no fix. The CISA KEV deadline for ServiceNow AI Platform and the iOS MobileBackup flaw falls today (25 December), with four Movable Type and Quantum CatDV flaws due tomorrow; the PAN-OS SAML deadline passed yesterday. The 06:00 full rescan of all monitored sources found no new exploited Microsoft or edge flaws overnight; holiday-period staffing makes these deadlines easy to miss.",
  "figs": [
@@ -603,6 +603,22 @@
     [
      "SecurityWeek",
      "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
+    ]
+   ]
+  ],
+  [
+   "Dec 25",
+   "p",
+   "TODAY: Google discloses a backdoor in Debian's anacron package (CVE-2026-159651), reverted in 2.3-53.1; Adoptium reports a leaked key used to alter a Temurin 17 download listing on 24 December.",
+   "The anacron backdoor gives root to anyone who can place a trigger file locally on affected Debian/Ubuntu hosts; the Adoptium leak matters for Java build pipelines that downloaded Temurin on 24 December.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
     ]
    ]
   ]
@@ -3211,6 +3227,57 @@
      "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
     ]
    ]
+  ],
+  [
+   "P1",
+   "CVE-2026-159651 (anacron backdoor)",
+   "anacron 2.3-46 to 2.3-53 on Debian; Ubuntu 26.10 2.3-50ubuntu1",
+   "Debian / Ubuntu",
+   7.0,
+   0,
+   "Backdoor disclosed 25 Dec by Google; reverted in 2.3-53.1; no known exploitation, payload author unknown",
+   "Inventory Debian/Ubuntu hosts for anacron 2.3-46 to 2.3-53 (dpkg -l anacron), update to 2.3-53.1 or later, and check /tmp for unexpected files on affected hosts",
+   "A malicious commit planted code that runs a roughly 4 KB payload as root when a matching file appears in /tmp, so anyone able to drop that file locally gets root; since nobody knows who wrote it or whether it was used, affected Linux servers should be treated as possibly tampered with.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+    ]
+   ]
+  ],
+  [
+   "P2",
+   "Adoptium Temurin marketplace key leak (no CVE)",
+   "Eclipse Temurin 17 Linux x64 download via Adoptium marketplace/API; packages.adoptium.net repositories under review",
+   "Eclipse Adoptium",
+   null,
+   1,
+   "Altered listing live about 4 minutes on 24 Dec; release files reported unchanged; secrets rotated; API offline",
+   "If any build pulled Temurin 17 via the marketplace or API on 24 Dec, verify SHA-256 and GPG signature against the GitHub release; search DNS/proxy logs for 93ymtz.dnslog.cn and block *.dnslog.cn on build runners; pause apt upgrades from packages.adoptium.net until the project confirms its review",
+   "With a leaked signing key an attacker briefly pointed the Java download at their own host; checksum checks should catch a swapped file, but repository upload credentials were also exposed, so Java build pipelines are the place to check.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+    ]
+   ]
+  ],
+  [
+   "P2",
+   "CVE-2026-114015",
+   "iOS and iPadOS before 27.3.1 (Apple's BoringSSL build; AirDrop); also fixed in iOS/iPadOS 18.7.13, iPadOS 26.7.5 and 17.7.12",
+   "Apple",
+   8.1,
+   0,
+   "Fixed in iOS 27.3.1; no attacks reported",
+   "Covered by the iOS 27.3.1 push already in the queue; until devices update, set AirDrop to off or Contacts Only for high-risk users (Contacts Only does not fully block it)",
+   "A nearby attacker holding two public records tied to the owner's Apple Account can pose as the owner's own device over AirDrop and get a PDF opened with no tap, giving a zero-click path into the PDF viewer.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -4454,6 +4521,70 @@
   ]
  ],
  "news": [
+  [
+   "2026-12-24",
+   "pl",
+   "Sekurak",
+   "Zhackowali systemy IT w Urzędzie Miasta Krakowa.",
+   "Kraków City Hall reports a security incident affecting its IT systems and has temporarily restricted some services while it responds.",
+   "https://sekurak.pl/zhackowali-systemy-it-w-urzedzie-miasta-krakowa/"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "The Hacker News",
+   "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+   "North Korea-linked Lazarus used a rewritten BLINDINGCAN backdoor on a machine in Japan, bundled with tools that decrypt passwords saved in Chrome and Edge.",
+   "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "The Hacker News",
+   "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+   "A researcher found three ways to get past client certificate authentication in wolfSSL; all are fixed, but no CVEs were assigned, so scanners will not flag old builds.",
+   "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "The Hacker News",
+   "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+   "Google reported a backdoor (CVE-2026-159651) slipped into Debian's anacron 2.3-46 to 2.3-53 via a fake bug-fix commit a year ago; it runs a hidden payload as root and was reverted in 2.3-53.1.",
+   "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "The Hacker News",
+   "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+   "A leaked Eclipse Adoptium CI key let a bot account redirect the Linux Temurin 17 marketplace download to an outside host for about four minutes on 24 December; the API is offline while secrets are reviewed.",
+   "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "The Hacker News",
+   "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+   "Researchers showed that a certificate flaw in Apple's BoringSSL build (CVE-2026-114015, fixed in iOS 27.3.1) let a nearby attacker impersonate the owner over AirDrop; no attacks reported.",
+   "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "Security Affairs",
+   "Singapore Healthcare Breach: Attackers Accessed Data of 1.1 Million People",
+   "NHG Health says attackers abused a weak vendor-linked survey app and a CRM session key in Aug-Sep 2026 to reach names, contact details, NRIC numbers and chronic disease codes of about 1.1 million people.",
+   "https://securityaffairs.com/206378/data-breach/singapore-healthcare-breach-attackers-accessed-data-of-1-1-million-people.html"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "Security Affairs",
+   "Cyberattack on France's Interior Ministry Exposes Sensitive Police Data",
+   "France's Interior Ministry confirmed attackers used access codes taken from police mailboxes to reach the TAJ criminal records and FPR wanted-persons files, possibly removing a few dozen files.",
+   "https://securityaffairs.com/206335/data-breach/cyberattack-on-frances-interior-ministry-exposes-sensitive-police-data.html"
+  ],
   [
    "2026-12-24",
    "news",

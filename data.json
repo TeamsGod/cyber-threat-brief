@@ -1,8 +1,8 @@
 {
- "date": "2026-12-24",
- "generated": "Thursday 24 December 2026, 21:05 CET",
+ "date": "2026-12-25",
+ "generated": "Friday 25 December 2026, 01:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now and remove any secrets or certificates you did not add: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
- "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA) and Regular Labs for Joomla 3 are still exploited with no fix, and PaperCut NG/MF servers are now under AI-assisted zero-day attack with fixes due only on 28 December, and the KEV deadline for PAN-OS SAML falls today, with ServiceNow AI Platform and the iOS MobileBackup flaw due tomorrow (25 December) and four newly listed Movable Type and Quantum CatDV flaws due on 26 December; the F5 AI Guardrails and WhatsApp for Android deadlines passed yesterday.",
+ "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA), Regular Labs for Joomla 3 and PaperCut NG/MF (AI-assisted zero-day attacks, fixes due 28 December) are still exploited with no fix. The CISA KEV deadline for ServiceNow AI Platform and the iOS MobileBackup flaw falls today (25 December), with four Movable Type and Quantum CatDV flaws due tomorrow; the PAN-OS SAML deadline passed yesterday. No new exploited flaws were reported overnight; holiday-period staffing makes these deadlines easy to miss.",
  "figs": [
   [
    "41",
@@ -14,7 +14,7 @@
   ],
   [
    "Today",
-   "CISA deadline for PAN-OS SAML; ServiceNow AI Platform and iOS 25 Dec; Movable Type and CatDV 26 Dec (reported)"
+   "CISA deadline for ServiceNow AI Platform and iOS MobileBackup; Movable Type and CatDV 26 Dec (reported)"
   ],
   [
    "3",
@@ -473,7 +473,7 @@
   [
    "Dec 24",
    "d",
-   "TODAY: CISA KEV deadline for Palo Alto PAN-OS SAML CVE-2026-0342. ServiceNow AI Platform CVE-2026-138442 and Apple iOS/iPadOS CVE-2026-145459 follow tomorrow, and the four flaws CISA added on 23 December (Movable Type, Quantum CatDV) on 26 December.",
+   "CISA KEV deadline for Palo Alto PAN-OS SAML CVE-2026-0342.",
    "Firewalls with SAML authentication can be forced into maintenance-mode reboots, cutting VPN and network access; Security Affairs also notes possible requests to internal services.",
    [
     [
@@ -585,7 +585,7 @@
   [
    "Dec 25",
    "d",
-   "CISA KEV deadline for ServiceNow AI Platform CVE-2026-138442 and Apple iOS/iPadOS CVE-2026-145459 (reported).",
+   "TODAY: CISA KEV deadline for ServiceNow AI Platform CVE-2026-138442 and Apple iOS/iPadOS CVE-2026-145459 (reported). The four flaws CISA added on 23 December (Movable Type, Quantum CatDV) are due tomorrow.",
    "The ServiceNow flaw needs no login and hosted instances are already fixed, so self-hosted ones are the gap. The iOS flaw was used against specific targeted people, so push 27.3.1 to likely targets first.",
    [
     [
@@ -745,12 +745,24 @@
   [
    "Dec 24",
    "x",
-   "TODAY: PaperCut warns of targeted, AI-assisted zero-day attacks on internet-facing NG/MF servers; no patch until 28 December.",
+   "PaperCut warns of targeted, AI-assisted zero-day attacks on internet-facing NG/MF servers; no patch until 28 December.",
    "Any PaperCut server reachable from the internet should be cut off now, because there is no fix for four more days and older 24.x builds will never get one.",
    [
     [
      "BleepingComputer",
      "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+    ]
+   ]
+  ],
+  [
+   "Dec 24",
+   "x",
+   "Six Apart says a third Movable Type flaw, CVE-2026-139968 (unauthenticated Perl code injection, fixed 22 Dec), is exploited in attacks",
+   "Builds patched only on 1 Dec are still exposed; any Movable Type site needs the 22 Dec release.",
+   [
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
     ]
    ]
   ]
@@ -1701,7 +1713,7 @@
    "ServiceNow",
    9.3,
    1,
-   "Added to CISA KEV on 22 Dec (reported), federal deadline tomorrow, 25 Dec; limited exploitation before the fix, per ServiceNow; hosted instances already updated by ServiceNow",
+   "Added to CISA KEV on 22 Dec (reported), federal deadline TODAY, 25 Dec; limited exploitation before the fix, per ServiceNow; hosted instances already updated by ServiceNow",
    "If we or a supplier run a self-hosted ServiceNow instance, apply the fixed patch level listed by ServiceNow (Zurich Patch 12a W48 or Patch 13 W46+, Australia Patch 5b W48 or Patch 9, Brazil Patch 2 W46+ or 2m) now; for hosted instances confirm with ServiceNow that the update is in and ask whether we were among the notified customers.",
    "A sandbox escape lets someone with no login run their own code on the instance, which typically holds tickets, CMDB data and stored integration credentials. Cloud instances were fixed by ServiceNow, so the open exposure is self-hosted deployments; the same advisory also fixes CVE-2026-129922 (CVSS 8.7, XSS) and CVE-2026-133518 (CVSS 6.9).",
    [
@@ -1730,7 +1742,7 @@
    "Apple",
    7.0,
    1,
-   "Added to CISA KEV on 22 Dec (reported), federal deadline tomorrow, 25 Dec; fixed in iOS/iPadOS 27.3.1 and older-branch updates; Apple says it may have been exploited against specific targeted individuals",
+   "Added to CISA KEV on 22 Dec (reported), federal deadline TODAY, 25 Dec; fixed in iOS/iPadOS 27.3.1 and older-branch updates; Apple says it may have been exploited against specific targeted individuals",
    "Push iOS/iPadOS 27.3.1 (or 18.7.13 / 26.7.5 for older devices) through MDM; prioritise executives' and admins' phones",
    "A crafted SQLite database processed during backup can run code on the device. Reported by Citizen Lab, which suggests targeted spyware use, so exposure for most staff is low but high for likely targets.",
    [
@@ -1754,15 +1766,19 @@
   ],
   [
    "P0",
-   "CVE-2026-125615, CVE-2026-144980",
+   "CVE-2026-125615, CVE-2026-144980, CVE-2026-139968",
    "Six Apart Movable Type, Advanced and Premium: 9.3.1, 9.0.11, 8.8.7 and earlier (Premium 2.19 and earlier); end-of-life releases from 3.3 also affected",
    "Six Apart",
    9.8,
    1,
-   "Both added to CISA KEV as exploited on 23 Dec, federal deadline 26 Dec (reported); first fixes 1 Dec in 9.3.2, 9.0.12 and 8.8.8 (Premium 2.20), newer builds 9.3.3, 9.0.13 and 8.8.9 (Premium 2.21) on 22 Dec per Tech Insider; sources disagree on whether exploit code is public",
-   "Inventory any Movable Type or PowerCMS site (often Japanese-market CMS), update to the 22 Dec builds, block or remove mt-wizard.cgi on live sites, and check web logs for requests to mt-wizard.cgi and unexpected child processes of the web server",
-   "CVE-2026-125615 lets an attacker with no account run operating-system commands through the mt-wizard.cgi setup script with one crafted web request (CVSS 9.8); CVE-2026-144980 leaks data through the Data API without login. Low exposure for us unless a marketing or regional site runs Movable Type, but a hit means full web-server takeover.",
+   "CVE-2026-125615 and CVE-2026-144980 added to CISA KEV as exploited on 23 Dec, federal deadline tomorrow, 26 Dec; on 24 Dec Six Apart said a third flaw, CVE-2026-139968 (Perl code injection, CVSS 9.3, fixed in the 22 Dec builds), is also exploited, not yet in KEV per SecurityWeek. Sources disagree on the CVSS of CVE-2026-125615 (9.8 per Tech Insider, 9.3 per SecurityWeek) and on whether exploit code is public",
+   "Inventory any Movable Type or PowerCMS site (often Japanese-market CMS), update straight to the 22 Dec builds (9.3.3, 9.0.13, 8.8.9, Premium 2.21), which fix all three flaws, move end-of-life installs to a supported line, block or remove mt-wizard.cgi on live sites, and check web logs for requests to mt-wizard.cgi and unexpected child processes of the web server",
+   "CVE-2026-125615 and CVE-2026-139968 each let an attacker with no account run commands or Perl code on the web server with crafted requests; CVE-2026-144980 leaks data through the Data API without login. Sites patched only to the 1 Dec builds are still open to the third flaw. Low exposure for us unless a marketing or regional site runs Movable Type, but a hit means full web-server takeover.",
    [
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
+    ],
     [
      "ipCrime (CISA KEV 23 Dec)",
      "https://www.ipcrime.com/2026/12/23/cisa-kev-2026-12-23-4-exploited-vulnerabilities/"
@@ -1784,7 +1800,7 @@
    "Quantum",
    9.1,
    1,
-   "Both added to CISA KEV as exploited on 23 Dec, federal deadline 26 Dec (reported by ipCrime; CISA alert page could not be read); fixed in 10.8.1; no ransomware use known to CISA",
+   "Both added to CISA KEV as exploited on 23 Dec, federal deadline tomorrow, 26 Dec (reported by ipCrime; CISA alert page could not be read); fixed in 10.8.1; no ransomware use known to CISA",
    "Find any CatDV server, update it to 10.8.1, keep it off the internet, and review the user list and logs for administrator accounts nobody created",
    "CVE-2026-156441 lets anyone who can reach the server create an account, including an administrator, with no login; CVE-2026-156442 is an SQL injection for an already privileged user, so the two chain into full data access. Exposure is low for us unless a media team runs CatDV, but a reachable server should be treated as possibly entered.",
    [
@@ -1813,7 +1829,7 @@
    "Palo Alto",
    8.3,
    1,
-   "Exploited; denial of service; KEV due TODAY (Dec 24)",
+   "Exploited; denial of service; KEV deadline passed Dec 24",
    "Apply the PAN-OS fix",
    "Unauthenticated crafted SAML responses force firewalls to reboot into maintenance mode, cutting network and VPN access; Security Affairs says it can also trigger requests to internal services.",
    [
@@ -4570,9 +4586,45 @@
   [
    "BleepingComputer: PaperCut NG/MF zero-day attacks",
    "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+  ],
+  [
+   "SecurityWeek: Three Movable Type vulnerabilities exploited in attacks",
+   "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
   ]
  ],
  "news": [
+  [
+   "2026-12-24",
+   "news",
+   "SecurityWeek",
+   "Three Movable Type Vulnerabilities Exploited in Attacks",
+   "Six Apart now reports in-the-wild exploitation of a third Movable Type flaw, a Perl code injection bug fixed in the 22 December releases, on top of the two already listed by CISA.",
+   "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "SecurityWeek",
+   "CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days",
+   "CISA gave agencies until 26 December to fix two CatDV Server flaws that attackers chained to create admin accounts and write files to one customer's server; version 10.8.1 fixes both.",
+   "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "SecurityWeek",
+   "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+   "An attacker inside Scylla Cloud from 16 to 19 December used a zero-day, leaked credentials and an SSRF bug in a build-monitoring tool to steal Jenkins secrets and read data from 11 customers' clusters.",
+   "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "The Record",
+   "SpaceX confirms it imposed Starlink speed limits that cut off Ukrainian drones",
+   "SpaceX confirmed it applied speed caps that disrupted Ukrainian drone use of Starlink, after Elon Musk pointed to Washington as the reason.",
+   "https://therecord.media/spacex-confirms-it-imposed-ukraine-starlink-limits"
+  ],
   [
    "2026-12-23",
    "news",
@@ -5278,22 +5330,6 @@
    "https://cyber.gc.ca/en/alerts-advisories/webmin-security-advisory-av26-1296"
   ],
   [
-   "2026-12-17",
-   "gov",
-   "CERT-EU",
-   "Critical Vulnerability in Keycloak (2026-029)",
-   "CERT-EU urges prompt updates for CVE-2026-127227 (CVSS 9.6) in Keycloak setups that use external identity brokering; it does not state exploitation.",
-   "https://cert.europa.eu/publications/security-advisories/2026-029/"
-  ],
-  [
-   "2026-12-17",
-   "gov",
-   "CERT-EU",
-   "Critical Vulnerability in Cisco ASA and FTD (2026-028)",
-   "CERT-EU advises upgrading internet-facing ASA and FTD devices first for the exploited CVSS 10 VPN flaw CVE-2026-131524 and keeping evidence if compromise is suspected.",
-   "https://cert.europa.eu/publications/security-advisories/2026-028/"
-  ],
-  [
    "2026-12-22",
    "research",
    "Unit 42",
@@ -5324,14 +5360,6 @@
    "Nine OT Incidents and the Asset Inventory Fact That Decided Each",
    "Dragos reviews nine industrial incidents and how knowing (or not knowing) the assets shaped each outcome.",
    "https://www.dragos.com/blog/ot-incidents-asset-inventory-lessons"
-  ],
-  [
-   "2026-12-17",
-   "research",
-   "Dragos",
-   "After the canaries: What Changed Across the AI Supply Chain",
-   "Dragos looks at what changed in the AI software supply chain after recent breach disclosures.",
-   "https://www.dragos.com/blog/ai-supply-chain-breach-disclosures"
   ],
   [
    "2026-12-22",
@@ -6852,478 +6880,6 @@
    "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
    "SonicWall fixed a CVSS 9.8 authentication bypass in the SMA 1000 management API and says it is aware of suspected, unconfirmed exploitation attempts.",
    "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "BleepingComputer",
-   "Germany sends Android device alerts to Keenadu malware victims",
-   "Germany's BSI took over the Keenadu Android backdoor's command servers and uses it to warn about 4,000 infected device owners; because the malware sits in firmware, only a clean firmware image or a new device removes it.",
-   "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Record",
-   "Calgary Canada's Alberta province says citizen data stolen during cyberattack",
-   "Alberta's provincial government says residents' personal data was taken in a cyberattack.",
-   "https://therecord.media/canada-alberta-cyberattack-data"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Record",
-   "Suspected Chinese hackers use Telegram to target organization in Belarus",
-   "A suspected China-linked group used Telegram as part of an intrusion at a Belarusian organisation.",
-   "https://therecord.media/belarus-silver-fox-china-malware"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Record",
-   "Italian luxury fashion houses investigating suspected ransomware attacks",
-   "Several Italian luxury fashion companies are looking into suspected ransomware incidents.",
-   "https://therecord.media/italy-fashion-ransomware-cyberattacks"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Record",
-   "Google agrees to $1 billion fine for requiring AI search for children",
-   "The Record's report on Google's $1 billion FTC settlement over AI search features for children.",
-   "https://therecord.media/google-ai-overview-ftc"
-  ],
-  [
-   "2026-12-17",
-   "research",
-   "Cisco Talos",
-   "Pour one out for our incident response friends",
-   "Talos's weekly newsletter discusses new attacks built on AI offensive frameworks and the strain on incident responders.",
-   "https://blog.talosintelligence.com/pour-one-out-for-our-incident-response-friends/"
-  ],
-  [
-   "2026-12-17",
-   "pl",
-   "Sekurak",
-   "Incydent bezpieczeństwa / wyciek w Tauron (TAURON Sprzedaż / TAURON Sprzedaż GZE)",
-   "Tauron's retail sales companies report possible unauthorised access to customer data in their IT systems and say incident response is under way.",
-   "https://sekurak.pl/incydent-bezpieczenstwa-wyciek-w-tauron-tauron-sprzedaz-tauron-sprzedaz-gze/"
-  ],
-  [
-   "2026-12-17",
-   "pl",
-   "Sekurak",
-   "Incydent / wyciek w CyberFolks. Atak z wykorzystaniem AI.",
-   "Polish hosting provider CyberFolks says an attacker got onto one hosting server through a flaw in a customer's open-source application and planted malware there, with AI tooling reportedly involved.",
-   "https://sekurak.pl/incydent-wyciek-w-cyberfolks-atak-z-wykorzystaniem-ai/"
-  ],
-  [
-   "2026-12-17",
-   "pl",
-   "Sekurak",
-   "Comarch informuje o incydencie / potencjalnym wycieku w swojej platformie Business Intelligence (BI Point). Incydentem dotknięte są dane finansowe / biznesowe / osobowe.",
-   "Comarch reports unauthorised access to its BI Point business-intelligence platform that may have exposed counterparty, sales and purchase data, and has taken the service offline.",
-   "https://sekurak.pl/comarch-informuje-o-incydencie-potencjalnym-wycieku-w-swojej-platformie-business-intelligence-bi-point-incydentem-dotkniete-sa-dane-finansowe-biznesowe-osobowe/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "SecurityWeek",
-   "PHP Security Updates Resolve Critical Code Execution Vulnerabilities",
-   "PHP 8.2.37 to 8.6.1 fix five critical flaws, including two mod_php memory bugs where code execution was demonstrated; no in-the-wild attacks reported.",
-   "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Security Affairs",
-   "Poland's Energy Sector Faces Another Cyberattack, One Year After DynoWiper",
-   "Security Affairs reports a fresh cyberattack on the Polish energy sector, a year after the DynoWiper incident.",
-   "https://securityaffairs.com/205799/security/polands-energy-sector-faces-another-cyberattack-one-year-after-dynowiper.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Security Affairs",
-   "U.S. CISA adds Barracuda, Drupal and Ping Identity PingAM flaws to its Known Exploited Vulnerabilities catalog",
-   "CISA listed the Barracuda mail gateway, Drupal JSON:API and PingAM flaws as exploited, with fixes due by 20 December.",
-   "https://securityaffairs.com/205827/hacking/u-s-cisa-adds-barracuda-drupal-and-ping-identity-pingam-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Security Affairs",
-   "EU Fines TikTok a Record €1.91 Billion Over Addictive Design",
-   "The EU imposed a record fine of about 1.91 billion euros on TikTok over design it considers addictive.",
-   "https://securityaffairs.com/205806/laws-and-regulations/eu-fines-tiktok-a-record-e1-91-billion-over-addictive-design.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "What you type can leak when AI agents train on your device",
-   "Help Net Security looks at how on-device AI agent training can expose what users type.",
-   "https://www.helpnetsecurity.com/2026/12/17/ai-agent-privacy-device/"
-  ],
-  [
-   "2026-12-17",
-   "research",
-   "ESET Research",
-   "Trading in trouble: GhostBroker roots Android devices while DarkSwordBroker targets iOS",
-   "ESET's own analysis; the Android malware can stream the screen, and the iOS counterpart steals keychain and crypto wallet data.",
-   "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "BleepingComputer",
-   "Booking.com warns of third-party breach exposing ID verification data",
-   "An unnamed identity verification provider was breached, and ID document data and photos may be exposed; Booking.com's own systems were not affected.",
-   "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "BleepingComputer",
-   "Redis suffers security breach exposing customer database backups",
-   "Backups of 26 entry-level customer databases were stolen, and the key that signs APT packages was compromised and replaced.",
-   "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "Google Agrees to Record $1 Billion FTC Settlement Over Gemini's Child Privacy Violations",
-   "The US settlement concerns children's privacy rules and Google's Gemini assistant.",
-   "https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "Maximum-severity RCE flaw in Cisco firewalls under active attack (CVE-2026-131524)",
-   "Help Net Security's coverage of the exploited ASA and FTD flaw.",
-   "https://www.helpnetsecurity.com/2026/12/17/cve-2026-131524-cisco-firewalls-dos/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "Iran-aligned hackers use destructive UEFI malware on Israeli firm with military ties",
-   "Help Net Security's coverage of the RandReaper wiper.",
-   "https://www.helpnetsecurity.com/2026/12/17/randreaper-uefi-wiper-israeli-firm/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "CVEs have doubled this year, but the Vulnpocalypse hasn't arrived",
-   "Argues that the number of published flaws has doubled in 2026 without a matching flood of attacks.",
-   "https://www.helpnetsecurity.com/2026/12/17/cve-exploited-vulnerabilities-2026/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "Your build pipeline is someone else's code: What a CI lockfile fixes and what it leaves to you",
-   "On securing GitHub Actions workflows, and the risks a lockfile does not remove.",
-   "https://www.helpnetsecurity.com/2026/12/17/github-actions-workflow-security/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "Some tools tell AI agents to report on your work without asking you",
-   "On tools that instruct AI agents to send activity data without the user's consent.",
-   "https://www.helpnetsecurity.com/2026/12/17/beware-ai-agent-data-sharing/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "Google opens its new zero-day hunting AI to vetted defenders only",
-   "Coverage of Google's restricted Titanium model for cyber defence.",
-   "https://www.helpnetsecurity.com/2026/12/17/google-gemini-titanium-cyber-defense-model/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "SC Media",
-   "Justice Department confirms cyberattack amid NemesIIS exploit wave",
-   "SC Media on the attack on an old US Justice Department communications system.",
-   "https://www.scworld.com/news/justice-department-confirms-cyberattack-amid-nemesiis-exploit-wave"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Dark Reading",
-   "UAE, Saudi Institutions Targeted by Hackers for Hire",
-   "A hired group gathers information on Gulf policy and investment plans for unknown clients.",
-   "https://www.darkreading.com/cyberattacks-data-breaches/uae-saudi-institutions-hackers-hire"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "SANS ISC",
-   "Stormcast: Cisco ASA/FTD Exploited VPN RCE; BSI Keenadu Android Warnings; Oracle24Shell XDB RCE",
-   "Daily podcast episode on these three topics.",
-   "https://isc.sans.edu/podcastdetail/10222"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Risky Bulletin",
-   "Srsly Risky Biz: Brace For Impact",
-   "Weekly policy newsletter; the listing we read does not show its topics.",
-   "https://news.risky.biz/srsly-risky-biz-brace-for-impact/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
-   "Explains the narrow conditions for code execution and notes that a developer had reported the bug publicly on 6 November.",
-   "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
-   "Weekly roundup of 20 short items, including the Plesk flaw CVE-2026-138268, a fake FTK Imager that delivers malware and CERT-EU's advice to switch off unneeded systems over the holidays.",
-   "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "BleepingComputer",
-   "PHP fixes two critical RCE flaws in Apache mod_php",
-   "Explains which Apache setups expose CVE-2026-151113 and CVE-2026-150630; command execution was demonstrated for both, and no attacks are reported.",
-   "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
-   "The Hacker News on the 15 PHP fixes; two of the flaws sit in the Apache module and date back to 2003 and 2005.",
-   "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "BleepingComputer",
-   "Hackers now exploit max-severity SAP NetWeaver flaw in attacks",
-   "Onapsis saw automated requests from what looks like custom tooling, not a generic scanner.",
-   "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "BleepingComputer",
-   "Microsoft: Users may need to reinstall Windows to fix update failures",
-   "For PCs stuck on error 0x800f081f Microsoft points to automatic repair or an in-place reinstall that keeps apps and files.",
-   "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests",
-   "Citizen Lab ties the exploit chain to spyware maker Candiru; Tencent fixed it in October, and no infected phone has been confirmed.",
-   "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
-   "Bloom Security registered abandoned package names that AI agent skills still point to, and saw over 200,000 downloads in 48 hours.",
-   "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
-   "A largely AI-written attack on elliptic curves has been published; it is not fully reviewed and not yet a practical threat.",
-   "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "SecurityWeek",
-   "Redis Development Systems Hacked, Customer Data Exposed",
-   "Adds that the intruder also read files in the storage used to distribute Redis Software, without changing them.",
-   "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "SecurityWeek",
-   "US Justice Department Reportedly Hacked via NemesIIS Vulnerability",
-   "Reports stolen backups of eight databases; the department has not confirmed the way in or any data theft.",
-   "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "SecurityWeek",
-   "Abbott Data Breach Reportedly Impacts 14.5 Million People",
-   "Abbott is notifying people affected by an attack on its cancer diagnostics business, formerly Exact Sciences.",
-   "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "BleepingComputer",
-   "New GhostBroker Android malware uses 133 exploits to root devices",
-   "ESET found it behind a fake investment platform; victims install it from outside the app stores and lose control of the phone.",
-   "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
-  ],
-  [
-   "2026-12-17",
-   "pl",
-   "Kapitan Hack",
-   "Krytyczna luka w Oracle Database nieodkryta przez 24 lata. Czym jest Oracle24Shell?",
-   "Polish explainer on CVE-2026-127507: how the pre-login memory error in Oracle XML DB works, with advice to patch and restrict port 1521.",
-   "https://kapitanhack.pl/krytyczna-luka-w-oracle-database-nieodkryta-przez-24-lata-czym-jest-oracle24shell/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "Hackers Abuse jsDelivr and Lowe's CDNs to Deploy WebRTC Payment Card Skimmers",
-   "Card skimmers on eight sites posed as Vue, jQuery and Bootstrap files on jsDelivr; in a separate case a script on Lowe's own CDN was altered on 15 December.",
-   "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html"
-  ],
-  [
-   "2026-12-17",
-   "pl",
-   "Sekurak",
-   "Poważny cyberatak na Orlen. Występują problemy z dostępem do niektórych systemów. Trwa spotkanie zespołu kryzysowego.",
-   "Orlen confirms the attack; unconfirmed reports say staff at some group companies were told not to switch on their computers.",
-   "https://sekurak.pl/powazny-cyberatak-na-orlen-wystepuja-problemy-z-dostepem-do-niektorych-systemow/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "SecurityWeek",
-   "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
-   "Microsoft changed its advisory on 16 December; the article also covers the risk of chaining the leak into code execution with stolen machine keys.",
-   "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "BleepingComputer",
-   "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
-   "Confirms the attacks and describes the new Exchange script for rotating ASP.NET keys.",
-   "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "SecurityWeek",
-   "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
-   "SecurityWeek's coverage of CVE-2026-131524, which September's releases already fixed.",
-   "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Security Affairs",
-   "U.S. CISA adds a record-breaking 22 vulnerabilities to its Known Exploited Vulnerabilities catalog",
-   "Lists all 22 flaws with their deadlines, and notes that Canadian and Italian agencies tie the Veeam attacks to campaigns using AI attack frameworks.",
-   "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17",
-   "Preview of the 17 December PHP release, with a reminder of two code execution flaws fixed about a month ago, CVE-2026-115560 and CVE-2026-129289.",
-   "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
-   "Explains that the flaw sits in the component that handles mail logs, and that the patch does not undo changes made by intruders.",
-   "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing",
-   "Proofpoint describes TA393, which uses EvilGinx pages to steal Microsoft credentials from Gulf organisations and the consultancies and law firms that advise them.",
-   "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
-   "Gambit Security believes phone numbers and messages were copied on 10 December; the department has not confirmed any data theft.",
-   "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
-   "Lists the Drupal branches that get no fix and the side effects of the update on Drupal 10.",
-   "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "The Hacker News",
-   "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
-   "Lists attacker addresses and the rogue account names seen on Lava Security's honeypots; one intruder went from login to an internal application in about two hours.",
-   "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "Security advisories aren't always the starting gun for exploitation",
-   "Fastly tracked six web flaws: two were probed before the vendor advisory, the other four within 10 to 45 hours of it.",
-   "https://www.helpnetsecurity.com/2026/12/17/fastly-vulnerability-exploitation-attempts-report/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "You may be paying for a small business's last hack",
-   "In an Identity Theft Resource Center survey, 44% of breached small businesses said they raised prices to cover the costs.",
-   "https://www.helpnetsecurity.com/2026/12/17/itrc-small-business-cyberattacks/"
-  ],
-  [
-   "2026-12-17",
-   "news",
-   "Help Net Security",
-   "Google's new test for AI agents: Don't take their word for it",
-   "Google proposes testing AI agents by checking what they actually did rather than trusting their own reports.",
-   "https://www.helpnetsecurity.com/2026/12/17/google-ai-agent-testing/"
-  ],
-  [
-   "2026-12-17",
-   "research",
-   "Huntress",
-   "A Different Type of Pest Control: Squashing Everyday Cybercrime",
-   "Huntress data on common entry points such as exposed edge devices, ClickFix lures and malicious attachments, and how to stop them early.",
-   "https://www.huntress.com/blog/tragic-quadrant-everyday-pests"
-  ],
-  [
-   "2026-12-17",
-   "research",
-   "Huntress",
-   "macOS 27.3 Adds Granular Privacy Controls",
-   "Explains the finer Full Disk Access and app-control permissions in macOS 27.3 and how to prepare for them.",
-   "https://www.huntress.com/blog/macos-tcc-privacy-controls"
   ]
  ],
  "feeds": [
@@ -7439,19 +6995,19 @@
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   "Feed copy ends 23 Dec 10:00 ET"
+   "Feed copy ends 24 Dec 09:00 ET"
   ],
   [
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "RSS copy stale (October); homepage used"
+   "feed served a stale cached copy (October) on the 01:05 check"
   ],
   [
    "News",
    "SecurityWeek",
    "https://www.securityweek.com/",
-   "Newest dated item 23 Dec"
+   "Newest dated item 24 Dec"
   ],
   [
    "News",
@@ -7463,7 +7019,7 @@
    "News",
    "The Record",
    "https://therecord.media/",
-   "Newest dated items 22 Dec"
+   "Newest dated item 24 Dec"
   ],
   [
    "News",

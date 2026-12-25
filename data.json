@@ -1,15 +1,15 @@
 {
  "date": "2026-12-25",
- "generated": "Friday 25 December 2026, 01:06 CET",
+ "generated": "Friday 25 December 2026, 07:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now and remove any secrets or certificates you did not add: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
- "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA), Regular Labs for Joomla 3 and PaperCut NG/MF (AI-assisted zero-day attacks, fixes due 28 December) are still exploited with no fix. The CISA KEV deadline for ServiceNow AI Platform and the iOS MobileBackup flaw falls today (25 December), with four Movable Type and Quantum CatDV flaws due tomorrow; the PAN-OS SAML deadline passed yesterday. No new exploited flaws were reported overnight; holiday-period staffing makes these deadlines easy to miss.",
+ "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA), Regular Labs for Joomla 3 and PaperCut NG/MF (AI-assisted zero-day attacks, fixes due 28 December) are still exploited with no fix. The CISA KEV deadline for ServiceNow AI Platform and the iOS MobileBackup flaw falls today (25 December), with four Movable Type and Quantum CatDV flaws due tomorrow; the PAN-OS SAML deadline passed yesterday. The 06:00 full rescan of all monitored sources found no new exploited Microsoft or edge flaws overnight; holiday-period staffing makes these deadlines easy to miss.",
  "figs": [
   [
    "41",
    "patch-today items"
   ],
   [
-   "58",
+   "59",
    "queue entries marked exploited"
   ],
   [
@@ -22,178 +22,6 @@
   ]
  ],
  "timeline": [
-  [
-   "Dec 17",
-   "d",
-   "CISA KEV deadline passed for the Acronis Backup plugin for cPanel/WHM and Plesk, CVE-2026-87887.",
-   "Attacks on cPanel/WHM servers are limited and targeted. The build that fixed this flaw has been replaced by HF5 (1.9.3.1039, per SecurityWeek) and HF6 (1.9.3.1040), which close two more exploited flaws and three others. Check that one of these is installed.",
-   [
-    [
-     "Security Affairs",
-     "https://securityaffairs.com/204669/hacking/u-s-cisa-adds-acronis-backup-flaw-to-its-known-exploited-vulnerabilities-catalog.html"
-    ],
-    [
-     "Help Net Security",
-     "https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/"
-    ]
-   ]
-  ],
-  [
-   "Dec 17",
-   "x",
-   "Microsoft's own confirmation of attacks on IIS2Bleed (CVE-2026-145705) in Windows HTTP.sys is reported; it updated the advisory on 16 December. CISA listed the flaw the same day, due on 19 December.",
-   "Any reachable IIS server without the December Windows update can leak its secrets to someone with no login. Patch and restart first, then rotate machine keys on servers that were exposed.",
-   [
-    [
-     "BleepingComputer",
-     "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/"
-    ],
-    [
-     "SecurityWeek",
-     "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/"
-    ],
-    [
-     "CISA KEV data",
-     "https://github.com/cisagov/kev-data"
-    ]
-   ]
-  ],
-  [
-   "Dec 17",
-   "x",
-   "Orlen confirms a serious cyberattack on its infrastructure and halts its gas trading on the Polish Power Exchange, a spokesperson told Reuters. Some systems were switched off as a precaution and card payments at stations may fail; refineries and power plants are working. By late afternoon the effects had spread abroad: Do Rzeczy reports that all 30 Orlen stations in Lithuania are suspended and wholesale orders in Czechia are delayed. In the evening Orlen's Czech arm said its stations and refineries there work normally. Orlen says the attack probably came from the east; Energy Minister Motyka, citing the company's findings, says Russia is most likely behind it. The reports we read give no public evidence. Government spokesman Szłapka says investigators are still at work and that it is too early to name who did it.",
-   "The way in is not public, and the sources we read say nothing about stolen data, so there is nothing specific to patch yet. If we exchange data or have network links with Orlen group companies, foreign ones included, watch those connections and confirm unusual requests by phone.",
-   [
-    [
-     "Energetyka24",
-     "https://energetyka24.com/surowce/gaz/cyberatak-w-orlenie-spolka-wstrzymala-handel-gazem-na-gieldzie"
-    ],
-    [
-     "Do Rzeczy",
-     "https://dorzeczy.pl/kraj/989025/potezny-cyberatak-na-orlen-pilna-narada-zwolana-przez-tuska.html"
-    ],
-    [
-     "Money.pl",
-     "https://www.money.pl/gospodarka/rosja-za-cyberatakiem-na-orlen-minister-wskazuje-na-ustalenia-spolki-7362692160424192a.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 17",
-   "x",
-   "The Joomla project publishes CVE-2026-149344 in the Regular Labs Library extension and says it has been exploited. The affected Joomla 3 version is out of support and will get no fix.",
-   "An old Joomla 3 site can be taken over by someone with no login, depending on the server setup. Check agency-run and forgotten sites too; the only lasting answer is to remove the extension or move to a supported Joomla.",
-   [
-    [
-     "CVE record (Joomla)",
-     "https://www.cve.org/CVERecord?id=CVE-2026-149344"
-    ],
-    [
-     "SecurityOnline",
-     "https://securityonline.info/regular-labs-cve-2026-149344-joomla-rce/"
-    ]
-   ]
-  ],
-  [
-   "Dec 17",
-   "p",
-   "PHP releases 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1, which fix 15 flaws. Five are critical, led by CVE-2026-151070 (CVSS 9.3); no attacks are known.",
-   "Servers that run PHP as an Apache module come first, because two of the critical flaws could give an attacker code execution there. The others need settings that are off or uncommon by default.",
-   [
-    [
-     "SOCRadar",
-     "https://socradar.io/blog/php-security-update-critical-flaws/"
-    ],
-    [
-     "Dynatrace",
-     "https://www.dynatrace.com/news/security-alert/critical-vulnerabilities-in-php-cve-2026-151113-cve-2026-151070-and-others/"
-    ],
-    [
-     "PHP changelog",
-     "https://www.php.net/ChangeLog-8.php"
-    ]
-   ]
-  ],
-  [
-   "Dec 17",
-   "x",
-   "Patchstack sees the first attempts to exploit CVE-2026-13355 in the Meta Box AIO plugin for WordPress, from 04:11 UTC. It reports no successful attack so far.",
-   "An unpatched site can be taken over by someone with no login. The fix is already out, so ask whoever runs our WordPress sites whether they use this plugin.",
-   [
-    [
-     "Patchstack",
-     "https://patchstack.com/articles/exploitation-attempts-observed-against-meta-box-aio-privilege-escalation-cve-2026-13355/"
-    ],
-    [
-     "SecurityOnline",
-     "https://securityonline.info/meta-box-aio-vulnerability-cve-2026-13355/"
-    ]
-   ]
-  ],
-  [
-   "Dec 17",
-   "d",
-   "CISA adds Ping Identity PingAM CVE-2026-133146, Barracuda Email Security Gateway CVE-2026-151754 and Drupal core CVE-2026-154269 to KEV, all due on 20 December.",
-   "None of the three needs a login. Barracuda and Drupal were already known to be attacked; for PingAM the listing is the first sign of attacks we have seen. The deadline is a Sunday, so the work has to be done on Friday.",
-   [
-    [
-     "CISA KEV data",
-     "https://github.com/cisagov/kev-data"
-    ],
-    [
-     "The Circuitry (PingAM)",
-     "https://thecircuitry.to/brief/eaa79b2e-c378-453a-9f71-30f4202ecc98"
-    ]
-   ]
-  ],
-  [
-   "Dec 17",
-   "x",
-   "Tauron reports a cybersecurity incident that may have exposed personal data of a significant part of its customers. The data sits in systems used by Tauron Sprzedaż and Tauron Sprzedaż GZE. Some customer portals may be unavailable. Digital affairs minister Gawkowski says the company's operations are not at risk. Government spokesman Szłapka says nothing so far links this incident to the Orlen attack, and that more incidents like these should be expected.",
-   "The cause, the type of data and the number of people are not public, and no link to the Orlen attack has been established. Expect fake Tauron e-mails, texts and calls. Staff who are customers should block their PESEL number, as Tauron advises.",
-   [
-    [
-     "CyberDefence24",
-     "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/tauron-wyciek-danych-klientow"
-    ],
-    [
-     "Energetyka24",
-     "https://energetyka24.com/gospodarka/spolki/cyberatak-w-tauronie-mozliwy-wyciek-danych-osobowych-gawkowski-zabiera-glos"
-    ],
-    [
-     "Rzeczpospolita (government statement)",
-     "https://rp.pl/bezpieczenstwo/art45655741-sytuacja-jest-powazna-rzecznik-rzadu-o-cyberatakach-na-orlen-i-tauron"
-    ]
-   ]
-  ],
-  [
-   "Dec 17",
-   "p",
-   "The Node.js project publishes CVE-2026-143945 (CVSS 9.8), a memory flaw in JSON.parse() that affects Node.js 26 only. Version 26.15.1 closes it; no attacks are known.",
-   "A web service on Node.js 26 can be crashed by someone with no login, and in some setups taken over. Versions 22 and 24 are not affected, so start by finding which version each service and container runs.",
-   [
-    [
-     "Node.js",
-     "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
-    ],
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 17",
-   "p",
-   "Broadcom ships VMSA-2026-0012: 13 VMware flaws, four rated 9.3, including a VM escape through the SVGA 3D adapter in ESX and a command injection in vCenter's SMB backup workflow. No attacks are reported.",
-   "It does not replace the exploited vCenter flaw that was due on 18 December, but the same maintenance window can cover both. Guest-to-host escape matters most on clusters that host VMs for less trusted users or vendors.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"
-    ]
-   ]
-  ],
   [
    "Dec 18",
    "d",
@@ -763,6 +591,18 @@
     [
      "SecurityWeek",
      "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
+    ]
+   ]
+  ],
+  [
+   "Dec 24",
+   "x",
+   "ScyllaDB says an attacker used an unnamed zero-day and then an SSRF flaw in a build-monitoring service to move from its CI into the Scylla Cloud control plane (16-19 Dec), reaching 11 customers' clusters.",
+   "Only matters if we use Scylla Cloud: then rotate every database credential, review use since 16 Dec, and remove allowlist entries, roles and users nobody created.",
+   [
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
     ]
    ]
   ]
@@ -3354,6 +3194,23 @@
      "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
     ]
    ]
+  ],
+  [
+   "P2",
+   "ScyllaDB Cloud breach (no CVE)",
+   "ScyllaDB Scylla Cloud managed database service",
+   "ScyllaDB",
+   null,
+   1,
+   "Breach 16-19 Dec disclosed 24 Dec; 11 customers affected, data taken from a small set of clusters; release files not tampered with, per ScyllaDB",
+   "If we use Scylla Cloud: rotate all database credentials, review their use since 16 Dec, remove unknown IPs from allowlists and any roles or users we did not create",
+   "An attacker went from ScyllaDB's build systems to its production control plane, opened network access to some customer clusters and read data; stolen items reportedly include credentials and CI tokens, so access may outlive the fix until customers rotate.",
+   [
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -4590,9 +4447,85 @@
   [
    "SecurityWeek: Three Movable Type vulnerabilities exploited in attacks",
    "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
+  ],
+  [
+   "SecurityWeek: ScyllaDB Cloud breach exposes customer data and source code",
+   "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
   ]
  ],
  "news": [
+  [
+   "2026-12-24",
+   "news",
+   "Security Affairs",
+   "U.S. CISA adds Quantum CatDV Server and Six Apart Movable Type flaws to its Known Exploited Vulnerabilities catalog",
+   "CISA listed exploited flaws in Quantum CatDV Server and Movable Type, with a federal deadline of 26 December.",
+   "https://securityaffairs.com/206312/security/u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "Help Net Security",
+   "Cybercriminals find new ways to weaponize AI in Android malware",
+   "A Zscaler report describes criminals using AI to build and improve Android malware.",
+   "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "Dark Reading",
+   "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
+   "Dark Reading covers a new attack campaign aimed at WordPress sites, dubbed SyncPress.",
+   "https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza"
+  ],
+  [
+   "2026-12-24",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "Grafana security advisory (AV26-1303)",
+   "The Cyber Centre flags Grafana Enterprise and OSS updates that fix a remote code execution flaw in SQL Expressions.",
+   "https://cyber.gc.ca/en/alerts-advisories/grafana-security-advisory-av26-1303"
+  ],
+  [
+   "2026-12-23",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "HPE security advisory (AV26-1298)",
+   "HPE iLO 5 and iLO 6 have an authentication bypass through IPMI; fixed firmware is listed.",
+   "https://cyber.gc.ca/en/alerts-advisories/hpe-security-advisory-av26-1298"
+  ],
+  [
+   "2026-12-23",
+   "research",
+   "Unit 42",
+   "2026 Wrapped: Unit 42 Insights Edition",
+   "Unit 42 recaps its most-read analysis posts of the year and suggests planning priorities for 2027.",
+   "https://unit42.paloaltonetworks.com/2026-insights-wrapped/"
+  ],
+  [
+   "2026-12-16",
+   "gov",
+   "CERT Polska",
+   "Podatności w narzędziach zespołów CSIRT – badania z użyciem wtyczki kosa",
+   "CERT Polska's newest post: research into five CSIRT tools that produced 44 CVEs, some exposing private messages or shared threat data.",
+   "https://cert.pl/posts/2026/12/csirt-bughunting/"
+  ],
+  [
+   "2026-12-16",
+   "gov",
+   "UK NCSC",
+   "Supporting the UK through the migration to post-quantum cryptography",
+   "The NCSC's newest post explains how it will help organisations refocus on moving to post-quantum cryptography.",
+   "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography"
+  ],
+  [
+   "2026-12-10",
+   "gov",
+   "CERT-EU",
+   "2026-027: Critical Vulnerabilities in Citrix NetScaler Products",
+   "CERT-EU's newest advisory urges prompt upgrades of NetScaler ADC, Gateway and SVM after Citrix fixed 12 flaws, four critical.",
+   "https://cert.europa.eu/publications/security-advisories/2026-027/"
+  ],
   [
    "2026-12-24",
    "news",
@@ -6893,7 +6826,7 @@
    "Poland",
    "Zaufana Trzecia Strona",
    "https://zaufanatrzeciastrona.pl/",
-   "Newest post 21 Dec (sponsored); weekly roundup 19 Dec"
+   "Newest posts 21 Dec (sponsored) and 19 Dec roundup; cached copy from 24 Dec"
   ],
   [
    "Poland",
@@ -6947,7 +6880,7 @@
    "Research",
    "Palo Alto Unit 42",
    "https://unit42.paloaltonetworks.com/",
-   "Newest post 22 Dec"
+   "Newest post 23 Dec"
   ],
   [
    "Research",
@@ -7001,25 +6934,25 @@
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "feed served a stale cached copy (October) on the 01:05 check"
+   "Feed served a stale cached copy (October) again on the 06:05 full run"
   ],
   [
    "News",
    "SecurityWeek",
    "https://www.securityweek.com/",
-   "Newest dated item 24 Dec"
+   "Newest items 24 Dec"
   ],
   [
    "News",
    "Dark Reading",
    "https://www.darkreading.com/",
-   "Newest item 22 Dec"
+   "Newest item 23 Dec"
   ],
   [
    "News",
    "The Record",
    "https://therecord.media/",
-   "Newest dated item 24 Dec"
+   "Newest item 24 Dec"
   ],
   [
    "News",
@@ -7037,7 +6970,7 @@
    "News",
    "Security Affairs",
    "https://securityaffairs.com/",
-   ""
+   "Newest item 24 Dec"
   ],
   [
    "News",
@@ -7049,7 +6982,7 @@
    "News",
    "Help Net Security",
    "https://www.helpnetsecurity.com/",
-   ""
+   "Newest news 24 Dec"
   ],
   [
    "News",
@@ -7097,13 +7030,13 @@
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "Catalog not read directly; 23 Dec additions (4 CVEs) found via search and ipCrime"
+   "Catalog not read directly; no additions since 23 Dec found via search"
   ],
   [
    "Official",
    "MSRC Security Update Guide",
    "https://msrc.microsoft.com/update-guide",
-   "Not read directly; web search and vendor news used instead"
+   "Not read directly; search found no new advisory or out-of-band update since 24 Dec"
   ],
   [
    "Official",
@@ -7145,7 +7078,7 @@
    "Official",
    "Canadian Centre for Cyber Security",
    "https://www.cyber.gc.ca/en/alerts-advisories",
-   ""
+   "Newest items 24 Dec"
   ]
  ]
 }

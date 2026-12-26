@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "generated": "Saturday 26 December 2026, 07:06 CET",
+ "generated": "Saturday 26 December 2026, 14:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the 28 December fix: both are being exploited now",
  "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's patches are due 28 December. The CISA KEV deadline for Movable Type and Quantum CatDV falls today, the ServiceNow AI Platform and iOS MobileBackup deadline passed yesterday, and this morning's full rescan of all monitored sources found no new exploited Microsoft or edge flaws and no new KEV additions since 23 December.",
  "figs": [
@@ -3134,6 +3134,10 @@
     [
      "BleepingComputer",
      "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+    ],
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html"
     ]
    ]
   ],
@@ -4440,6 +4444,30 @@
   ]
  ],
  "news": [
+  [
+   "2026-12-26",
+   "news",
+   "The Hacker News",
+   "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+   "Italian payments group Nexi says an intrusion exposed card and transaction data from roughly 42,000 transactions, some with CVV codes.",
+   "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
+  ],
+  [
+   "2026-12-26",
+   "news",
+   "Security Affairs",
+   "CVE-2026-159651: Google Uncovers Hidden Root Backdoor in Linux Anacron",
+   "Security Affairs recaps Google's find of a backdoor disguised as a bug fix in Debian's anacron package that lets a local user run a hidden payload as root; Debian has removed it.",
+   "https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html"
+  ],
+  [
+   "2026-12-26",
+   "news",
+   "The Hacker News",
+   "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers' Credit Card Data",
+   "Australian fashion retailer Supré says a checkout skimmer that ran from 10 November to 24 December may have exposed payment card details of more than 32,000 customers.",
+   "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
+  ],
   [
    "2026-12-23",
    "news",

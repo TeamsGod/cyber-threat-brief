@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "generated": "Saturday 26 December 2026, 19:06 CET",
+ "generated": "Saturday 26 December 2026, 22:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the 28 December fix: both are being exploited now",
  "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's patches are due 28 December. The CISA KEV deadline for Movable Type and Quantum CatDV falls today, the ServiceNow AI Platform and iOS MobileBackup deadline passed yesterday, and this morning's full rescan of all monitored sources found no new exploited Microsoft or edge flaws and no new KEV additions since 23 December.",
  "figs": [
@@ -4444,6 +4444,14 @@
   ]
  ],
  "news": [
+  [
+   "2026-12-26",
+   "news",
+   "BleepingComputer",
+   "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+   "The last Kali release of 2026 brings five new offensive tools, the GNOME 51 desktop and better NetHunter smartwatch support.",
+   "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/"
+  ],
   [
    "2026-12-26",
    "news",

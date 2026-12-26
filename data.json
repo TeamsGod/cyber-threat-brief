@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "generated": "Saturday 26 December 2026, 14:05 CET",
+ "generated": "Saturday 26 December 2026, 19:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the 28 December fix: both are being exploited now",
  "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's patches are due 28 December. The CISA KEV deadline for Movable Type and Quantum CatDV falls today, the ServiceNow AI Platform and iOS MobileBackup deadline passed yesterday, and this morning's full rescan of all monitored sources found no new exploited Microsoft or edge flaws and no new KEV additions since 23 December.",
  "figs": [
@@ -4444,6 +4444,30 @@
   ]
  ],
  "news": [
+  [
+   "2026-12-26",
+   "news",
+   "BleepingComputer",
+   "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+   "Coinbase has confirmed that attackers abused a flaw on Christmas Day to withdraw roughly $80 million in cryptocurrency, following earlier reports of a deposit-processing bug.",
+   "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
+  ],
+  [
+   "2026-12-26",
+   "pl",
+   "Sekurak",
+   "Ktoś wrzucił backdoora do jednego z pakietów w Debianie (pakiet: anacron). Na szczęście zaktualizowany pakiet wylądował tylko w testowych wersjach dystrybucji.",
+   "Sekurak notes the backdoored anacron build that allowed root code execution reached only Debian's testing branch, not stable releases.",
+   "https://sekurak.pl/ktos-wrzucil-backdoora-do-jednego-z-pakietow-w-debianie-pakiet-anacron-na-szczescie-zaktualizowany-pakiet-wyladowal-tylko-w-testowych-wersjach-dystrybucji/"
+  ],
+  [
+   "2026-12-26",
+   "pl",
+   "Sekurak",
+   "Pokazali pełne, bezprzewodowe przejęcie iPhone (przez AirDrop).",
+   "Researchers demonstrated a wireless iPhone takeover over AirDrop by chaining several bugs, including an already-patched BoringSSL certificate-validation flaw.",
+   "https://sekurak.pl/pokazali-pelne-bezprzewodowe-przejecie-iphone-przez-airdrop/"
+  ],
   [
    "2026-12-26",
    "news",

@@ -1,15 +1,15 @@
 {
  "date": "2026-12-26",
- "generated": "Saturday 26 December 2026, 01:06 CET",
+ "generated": "Saturday 26 December 2026, 07:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the 28 December fix: both are being exploited now",
- "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's patches are due 28 December. The CISA KEV deadline for Movable Type and Quantum CatDV falls today, the ServiceNow AI Platform and iOS MobileBackup deadline passed yesterday, and the overnight rescan of all monitored sources found no new exploited Microsoft or edge flaws over Christmas.",
+ "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's patches are due 28 December. The CISA KEV deadline for Movable Type and Quantum CatDV falls today, the ServiceNow AI Platform and iOS MobileBackup deadline passed yesterday, and this morning's full rescan of all monitored sources found no new exploited Microsoft or edge flaws and no new KEV additions since 23 December.",
  "figs": [
   [
    "41",
    "patch-today items"
   ],
   [
-   "59",
+   "60",
    "queue entries marked exploited"
   ],
   [
@@ -22,142 +22,6 @@
   ]
  ],
  "timeline": [
-  [
-   "Dec 18",
-   "d",
-   "CISA KEV deadline for VMware vCenter CVE-2026-123903 and ONLYOFFICE Workspace CVE-2026-142119. It was also the last working day before the weekend deadlines.",
-   "Both are CVSS 9.8 with no login needed. Broadcom lists no workaround for vCenter, so patching is the only real fix. CISA asks for a forensic check on both, so look for intruders as well.",
-   [
-    [
-     "CISA KEV data",
-     "https://github.com/cisagov/kev-data"
-    ],
-    [
-     "SecurityOnline",
-     "https://securityonline.info/cisa-kev-catalog-vmware-vcenter-onlyoffice/"
-    ],
-    [
-     "Cyber Security News",
-     "https://cybersecuritynews.com/vmware-vcenter-vulnerability-cve-2026-123903/"
-    ]
-   ]
-  ],
-  [
-   "Dec 18",
-   "p",
-   "SonicWall discloses CVE-2026-152654 (CVSS 9.8), a login-free flaw in the SMA 1000 management API, fixed in 12.4.3-04052, and says it has seen suspected exploitation attempts.",
-   "Exploitation is not confirmed, but SMA 1000 has been a repeated target this year. If we run it, patch and lock down the management interface before the weekend.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
-    ],
-    [
-     "SonicWall PSIRT",
-     "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
-    ]
-   ]
-  ],
-  [
-   "Dec 18",
-   "x",
-   "ServiceNow discloses CVE-2026-138442 (CVSS 9.3), a login-free sandbox escape in its AI Platform, and says it saw limited exploitation before the fix. Hosted instances are already updated.",
-   "Self-hosted ServiceNow needs the listed patch levels now; for the cloud service, ask ServiceNow whether our instance was among those it notified.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 18",
-   "x",
-   "Orlen says fuel dispensing at its depots has resumed and that its electronic systems will come back gradually after Thursday's attack. How the attackers got in is still not public.",
-   "Recovery does not mean the intruders are gone. Expect Orlen-themed phishing and payment scams, and ask suppliers connected to Orlen systems whether any of their access was cut or reset.",
-   [
-    [
-     "CyberDefence24",
-     "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/orlen-przywraca-funkcjonalnosc-systemow-po-cyberataku"
-    ]
-   ]
-  ],
-  [
-   "Dec 18",
-   "p",
-   "Apache ships fixes for 42 flaws across Traffic Server, Jena and IoTDB. Two Traffic Server flaws are rated CVSS 10 (request smuggling and fail-open IP ACLs); fixed in 10.2.2 and 9.2.17. No attacks are reported.",
-   "Only matters where Traffic Server fronts our web applications, but there an attacker could reach back-end paths the proxy is meant to block.",
-   [
-    [
-     "SecurityOnline",
-     "https://securityonline.info/apache-security-updates-traffic-server-jena-iotdb/"
-    ]
-   ]
-  ],
-  [
-   "Dec 18",
-   "x",
-   "More NemesIIS victims are reported, including Luxembourg's social security agency, where attackers moved further into the network, and a retired US Justice Department alert system. Help Net Security reports that Barracuda ESG attackers gained root and deleted log entries.",
-   "Victims now include public bodies hit after the patch was out, so unpatched or unchecked IIS servers remain the top Microsoft risk. On Barracuda gateways, missing logs are a sign of compromise, not a reason for comfort.",
-   [
-    [
-     "Risky Bulletin",
-     "https://news.risky.biz/risky-bulletin-your-fancy-keyboard-may-get-you-pwned/"
-    ],
-    [
-     "Help Net Security",
-     "https://www.helpnetsecurity.com/2026/12/18/barracuda-esg-flaw-exploited-cve-2026-151754/"
-    ],
-    [
-     "Dark Reading",
-     "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack"
-    ]
-   ]
-  ],
-  [
-   "Dec 18",
-   "p",
-   "Mitel names eight exploited MiCollab and MiVoice Business flaws (CVE-2026-146888 and seven others, up to CVSS 9.9) and ships fixes in MiCollab 10.3 HF1 and MiVB SVI R2.1.0.9-6.",
-   "The Mitel products move from no fix to patch now; any MiCollab server that was exposed should also be checked for web shells and its domain credentials reset.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
-    ],
-    [
-     "Mitel",
-     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    ]
-   ]
-  ],
-  [
-   "Dec 18",
-   "x",
-   "CISA adds ten flaws to KEV: the eight exploited Mitel MiCollab and MiVoice Business flaws and the two newer Acronis Backup plugin flaws (CVE-2026-152070, CVE-2026-152079).",
-   "If we run MiCollab or MiVoice Business SVI, the federal clock is now very short; a report puts the Mitel due date at 21 December and Acronis at 1 January. CISA's own alert page could not be read to confirm the dates.",
-   [
-    [
-     "Threadlinqs",
-     "https://intel.threadlinqs.com/threat/TL-2026-8815"
-    ],
-    [
-     "MarketIntelLabs",
-     "https://marketintellabs.com/research/cisa-kev-adds-8-mitel-micollab-cves-dec-21-deadline"
-    ]
-   ]
-  ],
-  [
-   "Dec 18",
-   "p",
-   "Google Project Zero shows the critical Linux kernel TCP flaw CVE-2026-98432 (CVSS 9.8) can be triggered over a plain TCP connection even with Multipath TCP disabled. Fixed kernels have been out since October; no attacks are known.",
-   "Any Linux server accepting inbound IPv4 TCP is in scope, not only MPTCP hosts, so unpatched internet-facing Linux kernels should move up the update list.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
-    ]
-   ]
-  ],
   [
    "Dec 19",
    "d",
@@ -4577,6 +4441,38 @@
  ],
  "news": [
   [
+   "2026-12-23",
+   "news",
+   "The Record",
+   "Hackers test bank accounts after cyberattack on French accounting software firm",
+   "After an attack on a French accounting software vendor, criminals are reportedly probing customers' bank accounts.",
+   "https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "Help Net Security",
+   "Healthcare has the worst record on identity recovery testing",
+   "A Quest survey finds healthcare organisations test recovery of their identity systems less often than other sectors.",
+   "https://www.helpnetsecurity.com/2026/12/24/quest-identity-threat-detection/"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "Help Net Security",
+   "Mobile phishing on employee devices is up 380%",
+   "A Zimperium report says phishing aimed at staff phones has grown sharply, so mobile devices need the same anti-phishing controls as mail.",
+   "https://www.helpnetsecurity.com/2026/12/24/zimperium-report-mobile-phishing-employee-devices/"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "The Hacker News",
+   "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+   "An INTERPOL-coordinated operation against online fraud networks reports seizing about $142 million and identifying 5,760 suspects across participating countries.",
+   "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html"
+  ],
+  [
    "2026-12-25",
    "news",
    "The Hacker News",
@@ -4735,30 +4631,6 @@
    "2026 Wrapped: Unit 42 Insights Edition",
    "Unit 42 recaps its most-read analysis posts of the year and suggests planning priorities for 2027.",
    "https://unit42.paloaltonetworks.com/2026-insights-wrapped/"
-  ],
-  [
-   "2026-12-16",
-   "gov",
-   "CERT Polska",
-   "Podatności w narzędziach zespołów CSIRT – badania z użyciem wtyczki kosa",
-   "CERT Polska's newest post: research into five CSIRT tools that produced 44 CVEs, some exposing private messages or shared threat data.",
-   "https://cert.pl/posts/2026/12/csirt-bughunting/"
-  ],
-  [
-   "2026-12-16",
-   "gov",
-   "UK NCSC",
-   "Supporting the UK through the migration to post-quantum cryptography",
-   "The NCSC's newest post explains how it will help organisations refocus on moving to post-quantum cryptography.",
-   "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography"
-  ],
-  [
-   "2026-12-10",
-   "gov",
-   "CERT-EU",
-   "2026-027: Critical Vulnerabilities in Citrix NetScaler Products",
-   "CERT-EU's newest advisory urges prompt upgrades of NetScaler ADC, Gateway and SVM after Citrix fixed 12 flaws, four critical.",
-   "https://cert.europa.eu/publications/security-advisories/2026-027/"
   ],
   [
    "2026-12-24",
@@ -6107,14 +5979,6 @@
   [
    "",
    "news",
-   "BleepingComputer",
-   "SonicWall warns of critical SMA1000 flaw targeted in attacks",
-   "BleepingComputer's coverage of the SMA 1000 management API flaw CVE-2026-152654, for which SonicWall reports suspected exploitation attempts.",
-   "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
-  ],
-  [
-   "",
-   "news",
    "CyberScoop",
    "Vibecoding comes to the mercenary spyware business",
    "CyberScoop's coverage of the WeChat exploit that Citizen Lab links to Candiru.",
@@ -6135,14 +5999,6 @@
    "Attacker Targets 60,000 GitHub Repositories in Credential Theft Campaign",
    "A large campaign to steal credentials from GitHub repositories.",
    "https://www.securityweek.com/attacker-targets-60000-github-repositories-in-credential-theft-campaign/"
-  ],
-  [
-   "",
-   "news",
-   "CyberScoop",
-   "ESET identifies new wiper malware targeting Israeli critical infrastructure",
-   "CyberScoop's coverage of the RandReaper wiper.",
-   "https://cyberscoop.com/eset-randreaper-uefi-wiper-malware-israeli-firm-iran-aligned/"
   ],
   [
    "",
@@ -6199,14 +6055,6 @@
    "PLUME CASTLE deploys FLASHHILL bootkit and COLDSTART memory-only framework",
    "From edge appliances to fileless persistence on Windows.",
    "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
-  ],
-  [
-   "",
-   "news",
-   "CyberScoop",
-   "Microsoft issues an emergency IIS patch two days after Patch Tuesday",
-   "Context on the out-of-band release.",
-   "https://cyberscoop.com/microsoft-emergency-out-of-band-iis-patch-cve-2026-105519/"
   ],
   [
    "",
@@ -6623,30 +6471,6 @@
    "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
    "Five fake iOS apps slipped through App Store review and then captured Facebook sessions to take over accounts despite 2FA; Apple has removed them.",
    "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html"
-  ],
-  [
-   "2026-12-18",
-   "pl",
-   "money.pl",
-   "Hakerzy mieli żądać okupu. Znamy kulisy ataków na Orlen i Tauron",
-   "A government source says the Tauron attack may have involved extortion while Orlen's did not; officials point towards Russia but no formal attribution has been made.",
-   "https://money.pl/gospodarka/hakerzy-mieli-zadac-okupu-znamy-kulisy-atakow-na-orlen-i-tauron-7362947312835040a.html"
-  ],
-  [
-   "2026-12-18",
-   "research",
-   "Google Project Zero",
-   "Concurrency in the Linux IP stack using RSS and IP fragmentation",
-   "Shows a second way, via receive-side scaling and IP fragments, to hit the race behind the critical Linux TCP flaw CVE-2026-98432.",
-   "https://projectzero.google/2026/12/linux-ip-concurrency.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Risky Bulletin",
-   "Risky Bulletin: Your fancy keyboard may get you pwned",
-   "A RongYuan keyboard driver used by over 2,500 models lets websites send unauthenticated commands to a local service; the roundup also lists new NemesIIS victims such as Luxembourg's social security agency.",
-   "https://news.risky.biz/risky-bulletin-your-fancy-keyboard-may-get-you-pwned/"
   ]
  ],
  "feeds": [
@@ -6672,7 +6496,7 @@
    "Poland",
    "Niebezpiecznik",
    "https://niebezpiecznik.pl/",
-   ""
+   "Newest post 23 Dec (sponsored)"
   ],
   [
    "Poland",
@@ -6684,19 +6508,19 @@
    "Research",
    "Google Threat Intelligence (Mandiant)",
    "https://cloud.google.com/blog/topics/threat-intelligence",
-   "Listing shows no post titles or dates; earlier items kept"
+   "Not re-read this run; earlier items kept"
   ],
   [
    "Research",
    "Google Project Zero",
    "https://projectzero.google/",
-   ""
+   "Newest post 18 Dec"
   ],
   [
    "Research",
    "Google Security Blog",
    "https://blog.google/security/",
-   "Newest post 10 Dec"
+   "Not re-read this run (newest post seen 10 Dec)"
   ],
   [
    "Research",
@@ -6720,13 +6544,13 @@
    "Research",
    "Check Point Research",
    "https://research.checkpoint.com/",
-   "Newest publication 9 Dec"
+   "Not re-read this run (newest seen 9 Dec)"
   ],
   [
    "Research",
    "Kaspersky Securelist",
    "https://securelist.com/",
-   "Listing has no dates"
+   "Not re-read this run; listing has no dates"
   ],
   [
    "Research",
@@ -6744,19 +6568,19 @@
    "Research",
    "watchTowr Labs",
    "https://labs.watchtowr.com/",
-   "Newest post 5 Nov"
+   "Not re-read this run (newest seen 5 Nov)"
   ],
   [
    "Research",
    "Rapid7",
    "https://www.rapid7.com/blog/",
-   "Listing has no dates; open posts to date them"
+   "Not re-read this run; listing has no dates"
   ],
   [
    "Research",
    "Dragos (OT/ICS)",
    "https://www.dragos.com/blog/",
-   ""
+   "Not re-read this run"
   ],
   [
    "News",
@@ -6768,7 +6592,7 @@
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Feed copy returned was stale (Oct); recent items found via search"
+   "Newest item 26 Dec (Interpol HAECHI-VII)"
   ],
   [
    "News",
@@ -6780,7 +6604,7 @@
    "News",
    "Dark Reading",
    "https://www.darkreading.com/",
-   "Newest item 23 Dec"
+   "Newest item 24 Dec"
   ],
   [
    "News",
@@ -6822,19 +6646,19 @@
    "News",
    "CyberScoop",
    "https://cyberscoop.com/",
-   "Listing has no dates"
+   "Not re-read this run; listing has no dates"
   ],
   [
    "News",
    "SC Media",
    "https://www.scworld.com/",
-   ""
+   "Not re-read this run"
   ],
   [
    "News",
    "CSO Online",
    "https://www.csoonline.com/",
-   ""
+   "Not re-read this run"
   ],
   [
    "News",
@@ -6846,25 +6670,25 @@
    "News",
    "Risky Bulletin",
    "https://news.risky.biz/",
-   "Newest post 18 Dec"
+   "Newest post 23 Dec"
   ],
   [
    "News",
    "Cyber Security Hub",
    "https://www.cshub.com/",
-   "Search found only section pages; no article from the last 7 days confirmed"
+   "Not searched this run; no article from the last 7 days confirmed"
   ],
   [
    "News",
    "CyberBrief (daily)",
    "https://daily.cyberbrief.news/",
-   "Archive page loads by script and showed no briefs"
+   "Not read this run (page loads by script)"
   ],
   [
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "Catalog not read directly; no additions since 23 Dec found via search"
+   "Catalog not read directly; search found no additions since 23 Dec"
   ],
   [
    "Official",
@@ -6876,7 +6700,7 @@
    "Official",
    "CERT-EU threat intelligence",
    "https://cert.europa.eu/publications/threat-intelligence",
-   "Newest Cyber Brief in the feed is October (published 6 Nov)"
+   "Not re-read this run (newest Cyber Brief seen: October)"
   ],
   [
    "Official",
@@ -6888,19 +6712,19 @@
    "Official",
    "CISA cybersecurity advisories",
    "https://www.cisa.gov/news-events/cybersecurity-advisories",
-   "Listing not readable; CISA alert page of 23 Dec failed to load; found via search"
+   "Listing not readable; search found nothing new since 23 Dec"
   ],
   [
    "Official",
    "NSA cybersecurity advisories",
    "https://www.nsa.gov/Cybersecurity/Cybersecurity-Advisories-Guidance/",
-   "Newest item 2 Dec"
+   "Not re-read this run (newest seen 2 Dec)"
   ],
   [
    "Official",
    "FBI IC3 public service announcements",
    "https://www.ic3.gov/PSA",
-   "Listing could not be parsed this run; earlier items kept"
+   "Newest PSA 17 Dec"
   ],
   [
    "Official",

@@ -1,8 +1,8 @@
 {
- "date": "2026-12-25",
- "generated": "Friday 25 December 2026, 21:06 CET",
- "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) now and remove any secrets or certificates you did not add: attackers are using stolen third-party app credentials to read Microsoft 365 mail through Graph",
- "lede": "Two SaaS vendors have taken their platforms offline after attackers abused the app credentials customers registered in Entra ID: Microsoft tracks the Ivanti abuse as Storm-3429, an AI-assisted campaign since 19 December in which attackers also planted their own secrets on other apps, and Huntress saw ClickDimensions secrets abused in 18 tenants. Exchange on-prem (OWA), Regular Labs for Joomla 3 and PaperCut NG/MF (AI-assisted zero-day attacks, fixes due 28 December) are still exploited with no fix. The CISA KEV deadline for ServiceNow AI Platform and the iOS MobileBackup flaw falls today (25 December), with four Movable Type and Quantum CatDV flaws due tomorrow; the PAN-OS SAML deadline passed yesterday. The 06:00 full rescan of all monitored sources found no new exploited Microsoft or edge flaws overnight; holiday-period staffing makes these deadlines easy to miss.",
+ "date": "2026-12-26",
+ "generated": "Saturday 26 December 2026, 01:06 CET",
+ "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the 28 December fix: both are being exploited now",
+ "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's patches are due 28 December. The CISA KEV deadline for Movable Type and Quantum CatDV falls today, the ServiceNow AI Platform and iOS MobileBackup deadline passed yesterday, and the overnight rescan of all monitored sources found no new exploited Microsoft or edge flaws over Christmas.",
  "figs": [
   [
    "41",
@@ -14,7 +14,7 @@
   ],
   [
    "Today",
-   "CISA deadline for ServiceNow AI Platform and iOS MobileBackup; Movable Type and CatDV 26 Dec (reported)"
+   "CISA deadline for Movable Type and Quantum CatDV (reported); ServiceNow and iOS passed 25 Dec"
   ],
   [
    "3",
@@ -413,7 +413,7 @@
   [
    "Dec 25",
    "d",
-   "TODAY: CISA KEV deadline for ServiceNow AI Platform CVE-2026-138442 and Apple iOS/iPadOS CVE-2026-145459 (reported). The four flaws CISA added on 23 December (Movable Type, Quantum CatDV) are due tomorrow.",
+   "CISA KEV deadline passed for ServiceNow AI Platform CVE-2026-138442 and Apple iOS/iPadOS CVE-2026-145459 (reported). The four flaws CISA added on 23 December (Movable Type, Quantum CatDV) were due on 26 December.",
    "The ServiceNow flaw needs no login and hosted instances are already fixed, so self-hosted ones are the gap. The iOS flaw was used against specific targeted people, so push 27.3.1 to likely targets first.",
    [
     [
@@ -545,7 +545,7 @@
   [
    "Dec 26",
    "d",
-   "CISA KEV deadline for Movable Type CVE-2026-125615 and CVE-2026-144980 and Quantum CatDV CVE-2026-156441 and CVE-2026-156442 (reported).",
+   "TODAY: CISA KEV deadline for Movable Type CVE-2026-125615 and CVE-2026-144980 and Quantum CatDV CVE-2026-156441 and CVE-2026-156442 (reported).",
    "The deadline falls on a holiday; anything internet-facing on these products should be fixed before staff leave.",
    [
     [
@@ -609,7 +609,7 @@
   [
    "Dec 25",
    "p",
-   "TODAY: Google discloses a backdoor in Debian's anacron package (CVE-2026-159651), reverted in 2.3-53.1; Adoptium reports a leaked key used to alter a Temurin 17 download listing on 24 December.",
+   "Google discloses a backdoor in Debian's anacron package (CVE-2026-159651), reverted in 2.3-53.1; Adoptium reports a leaked key used to alter a Temurin 17 download listing on 24 December.",
    "The anacron backdoor gives root to anyone who can place a trigger file locally on affected Debian/Ubuntu hosts; the Adoptium leak matters for Java build pipelines that downloaded Temurin on 24 December.",
    [
     [
@@ -625,7 +625,7 @@
   [
    "Dec 25",
    "p",
-   "TODAY: Adminer 6.3.4 fixes a 9.8-rated login-free code execution flaw (GHSA-ppcf-545x-q33p) with a public proof of concept; the official Docker image still shipped an affected build at publication.",
+   "Adminer 6.3.4 fixes a 9.8-rated login-free code execution flaw (GHSA-ppcf-545x-q33p) with a public proof of concept; the official Docker image still shipped an affected build at publication.",
    "Not exploited yet, but a working PoC is public, so any exposed Adminer on dev or hosting servers should be updated or removed before the holidays.",
    [
     [
@@ -637,7 +637,7 @@
   [
    "Dec 25",
    "x",
-   "TODAY: A WordPress campaign hosted on a compromised university OPNsense firewall scans over 351,000 sites for upload flaws in Forminator, Ninja Forms, Contact Form 7 add-ons and File Manager, planting Alfa Team web shells on six confirmed sites.",
+   "A WordPress campaign hosted on a compromised university OPNsense firewall scans over 351,000 sites for upload flaws in Forminator, Ninja Forms, Contact Form 7 add-ons and File Manager, planting Alfa Team web shells on six confirmed sites.",
    "Only matters for WordPress sites we or agencies run: update form and file-manager plugins and look for web shells and .htaccess files re-enabling PHP in upload folders under /wp-content/.",
    [
     [
@@ -1593,7 +1593,7 @@
    "ServiceNow",
    9.3,
    1,
-   "Added to CISA KEV on 22 Dec (reported), federal deadline TODAY, 25 Dec; limited exploitation before the fix, per ServiceNow; hosted instances already updated by ServiceNow",
+   "Added to CISA KEV on 22 Dec (reported), federal deadline passed 25 Dec; limited exploitation before the fix, per ServiceNow; hosted instances already updated by ServiceNow",
    "If we or a supplier run a self-hosted ServiceNow instance, apply the fixed patch level listed by ServiceNow (Zurich Patch 12a W48 or Patch 13 W46+, Australia Patch 5b W48 or Patch 9, Brazil Patch 2 W46+ or 2m) now; for hosted instances confirm with ServiceNow that the update is in and ask whether we were among the notified customers.",
    "A sandbox escape lets someone with no login run their own code on the instance, which typically holds tickets, CMDB data and stored integration credentials. Cloud instances were fixed by ServiceNow, so the open exposure is self-hosted deployments; the same advisory also fixes CVE-2026-129922 (CVSS 8.7, XSS) and CVE-2026-133518 (CVSS 6.9).",
    [
@@ -1622,7 +1622,7 @@
    "Apple",
    7.0,
    1,
-   "Added to CISA KEV on 22 Dec (reported), federal deadline TODAY, 25 Dec; fixed in iOS/iPadOS 27.3.1 and older-branch updates; Apple says it may have been exploited against specific targeted individuals",
+   "Added to CISA KEV on 22 Dec (reported), federal deadline passed 25 Dec; fixed in iOS/iPadOS 27.3.1 and older-branch updates; Apple says it may have been exploited against specific targeted individuals",
    "Push iOS/iPadOS 27.3.1 (or 18.7.13 / 26.7.5 for older devices) through MDM; prioritise executives' and admins' phones",
    "A crafted SQLite database processed during backup can run code on the device. Reported by Citizen Lab, which suggests targeted spyware use, so exposure for most staff is low but high for likely targets.",
    [
@@ -1651,7 +1651,7 @@
    "Six Apart",
    9.8,
    1,
-   "CVE-2026-125615 and CVE-2026-144980 added to CISA KEV as exploited on 23 Dec, federal deadline tomorrow, 26 Dec; on 24 Dec Six Apart said a third flaw, CVE-2026-139968 (Perl code injection, CVSS 9.3, fixed in the 22 Dec builds), is also exploited, not yet in KEV per SecurityWeek. Sources disagree on the CVSS of CVE-2026-125615 (9.8 per Tech Insider, 9.3 per SecurityWeek) and on whether exploit code is public",
+   "CVE-2026-125615 and CVE-2026-144980 added to CISA KEV as exploited on 23 Dec, federal deadline TODAY, 26 Dec; on 24 Dec Six Apart said a third flaw, CVE-2026-139968 (Perl code injection, CVSS 9.3, fixed in the 22 Dec builds), is also exploited, not yet in KEV per SecurityWeek. Sources disagree on the CVSS of CVE-2026-125615 (9.8 per Tech Insider, 9.3 per SecurityWeek) and on whether exploit code is public",
    "Inventory any Movable Type or PowerCMS site (often Japanese-market CMS), update straight to the 22 Dec builds (9.3.3, 9.0.13, 8.8.9, Premium 2.21), which fix all three flaws, move end-of-life installs to a supported line, block or remove mt-wizard.cgi on live sites, and check web logs for requests to mt-wizard.cgi and unexpected child processes of the web server",
    "CVE-2026-125615 and CVE-2026-139968 each let an attacker with no account run commands or Perl code on the web server with crafted requests; CVE-2026-144980 leaks data through the Data API without login. Sites patched only to the 1 Dec builds are still open to the third flaw. Low exposure for us unless a marketing or regional site runs Movable Type, but a hit means full web-server takeover.",
    [
@@ -1680,7 +1680,7 @@
    "Quantum",
    9.1,
    1,
-   "Both added to CISA KEV as exploited on 23 Dec, federal deadline tomorrow, 26 Dec (reported by ipCrime; CISA alert page could not be read); fixed in 10.8.1; no ransomware use known to CISA",
+   "Both added to CISA KEV as exploited on 23 Dec, federal deadline TODAY, 26 Dec (reported by ipCrime; CISA alert page could not be read); fixed in 10.8.1; no ransomware use known to CISA",
    "Find any CatDV server, update it to 10.8.1, keep it off the internet, and review the user list and logs for administrator accounts nobody created",
    "CVE-2026-156441 lets anyone who can reach the server create an account, including an administrator, with no login; CVE-2026-156442 is an SQL injection for an already privileged user, so the two chain into full data access. Exposure is low for us unless a media team runs CatDV, but a reachable server should be treated as possibly entered.",
    [
@@ -3381,64 +3381,58 @@
  },
  "stories": [
   [
-   "Poland",
-   "Orlen hit by a serious cyberattack",
-   "Gas trading was halted, stations in Lithuania were suspended on Thursday afternoon and the Płock refinery was cut off from part of its IT, though refineries keep working. Prime Minister Tusk met the ministers responsible. Energy Minister Motyka says Russia is most likely behind it, citing Orlen's findings, while the government spokesman says it is too early to name anyone. No public evidence has been given.",
-   "https://www.money.pl/gospodarka/rosja-za-cyberatakiem-na-orlen-minister-wskazuje-na-ustalenia-spolki-7362692160424192a.html"
-  ],
-  [
-   "Poland",
-   "Tauron warns of a possible customer data leak",
-   "The energy group says an incident may have exposed personal data of a significant part of its customers. It has not said how it happened, and the government says nothing so far links it to the Orlen attack. Forsal lists other recent Polish incidents, among them Comarch's BI Point platform and the distributor Action; no link between them is confirmed.",
-   "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/tauron-wyciek-danych-klientow"
-  ],
-  [
-   "Worm",
-   "NemesIIS Autohunt spreads between IIS servers by itself",
-   "It picks a country, scans a random address block on ports 80 and 443, and infects vulnerable hosts. ESET believes the author speaks Chinese.",
-   "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
-  ],
-  [
-   "Government",
-   "French Treasury breached through an unnamed Microsoft flaw",
-   "The ministry confirmed the intrusion on 12 December. Investigators had found no data theft by 13 December, and no CVE has been published.",
-   "https://www.esecurityplanet.com/cybersecurity-threats/news-french-treasury-cyberattack-microsoft-flaw/"
-  ],
-  [
-   "AI attacks",
-   "Extortion group from the Com scene uses the ARTEX framework",
-   "Unit 42 ties the group Inception to the AI attack framework with moderate to high confidence. It is the first such link for a crowd better known for phone scams.",
-   "https://cyberscoop.com/unit-42-com-extortion-group-inception-artex-ai-framework/"
-  ],
-  [
-   "Government",
-   "Czech ministry breach began with an old, forgotten account",
-   "Attackers entered through an internet-facing application on police servers and used an account whose password dated from 2014. Full recovery may take months. The ministry keeps only three months of logs, so much of an earlier breach cannot be reconstructed.",
-   "https://therecord.media/czech-republic-cyberattack-babis"
-  ],
-  [
-   "Supply chain",
-   "Engine-diagnostics updater delivers a credential stealer",
-   "Microsoft links the DEUTZ SerDia attack to an AI attack framework and counts more than a thousand devices in hundreds of companies.",
-   "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
-  ],
-  [
-   "Government",
-   "US Justice Department confirms breach of an old system",
-   "The department says the alert system was being retired and is now offline. Gambit Security believes phone numbers and messages were copied; the department has not confirmed that, and sources differ on whether NemesIIS was the way in.",
-   "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html"
+   "Identity",
+   "Attackers read Microsoft 365 mail with app secrets stolen from Ivanti",
+   "Microsoft tracks the campaign as Storm-3429: integration secrets customers stored in Ivanti's cloud ITSM were used to sign in as the app, search mailboxes through Graph and add attacker-owned secrets to other apps, so rotating only the Ivanti secret is not enough.",
+   "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
   ],
   [
    "Identity",
-   "Hostile Harbor kit enrols its own MFA in about 18 seconds",
-   "Huntress ties the phishing kit to more than 2,890 successful logins across 286 identities. It adds an authenticator named NO_DEVICE, so a password reset alone does not remove the attacker.",
-   "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+   "Click (ClickDimensions) goes offline after app-secret abuse in 18 tenants",
+   "Huntress saw stolen Click app secrets used to get Graph, Dataverse and Azure tokens without any user sign-in; in one tenant the attacker added six new secrets to three apps.",
+   "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
   ],
   [
-   "Microsoft 365",
-   "SoftSeal let spoofed mail pass SPF and DMARC",
-   "Guardio estimates tens of millions of messages posing as more than 100 brands were relayed through Microsoft's own servers before the fix.",
-   "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+   "Zero-day",
+   "PaperCut NG/MF servers hit by AI-assisted zero-day chains",
+   "PaperCut reports targeted attacks on internet-facing print servers with no patch until 28 December and warns the fix may be weaponised within a day or two of release; 24.x and older will not be fixed.",
+   "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+  ],
+  [
+   "Identity",
+   "Microsoft partner environment at Dicker Data used to break into customer tenants",
+   "Attackers with stolen partner credentials used delegated admin rights and Temporary Access Passes to create admins in customer tenants, bypassing the customers' own MFA.",
+   "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/"
+  ],
+  [
+   "Supply chain",
+   "Google finds a year-old backdoor in Debian’s anacron package",
+   "A malicious commit let a local user get root on Debian, Ubuntu and Kali systems with the affected builds; the code was reverted in 2.3-53.1, and its author and any use remain unknown.",
+   "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+  ],
+  [
+   "Poland",
+   "Kraków City Hall hit by an IT security incident",
+   "The city office restricted some online services, including mKraków and the open data portal, while it handles an attack on its systems; no attribution or data-loss details yet.",
+   "https://sekurak.pl/zhackowali-systemy-it-w-urzedzie-miasta-krakowa/"
+  ],
+  [
+   "KEV",
+   "CISA deadline today for exploited Movable Type and Quantum CatDV flaws",
+   "Four flaws added on 23 December are due on 26 December; Six Apart also says a third Movable Type flaw, fixed in the 22 December builds, is exploited.",
+   "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
+  ],
+  [
+   "Microsoft",
+   "Exchange OWA zero-day still has only a mitigation",
+   "CVE-2026-145693 lets a crafted email run script in a victim's OWA session; Exchange Online is not affected, and the automatic mitigation reaches only servers on the June 2026 update or later.",
+   "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/"
+  ],
+  [
+   "Breach",
+   "W3C breached through its public HTML validator",
+   "An attacker used a critical flaw in the Nu HTML Checker to reach W3C's network and steal credentials, databases and source code; all account passwords were reset.",
+   "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
   ]
  ],
  "steps": [
@@ -3447,8 +3441,8 @@
    "Compare the last reboot with the update time. Defender XDR: DeviceEvents | where ActionType == \"UserAccountCreated\" and AccountName =~ \"nmsadm\"; DeviceNetworkEvents | where RemoteUrl has \"ipdeny.com\"; DeviceProcessEvents | where InitiatingProcessFileName =~ \"w3wp.exe\" and FileName in~ (\"powershell.exe\",\"cmd.exe\"). Microsoft also reports worm loaders named iis.exe or iisadmin.exe, SYSTEM scheduled tasks and attempts to add Defender exclusions. For IIS2Bleed, look in web logs for 404 errors on short names such as WEB~1.CON followed by 206 responses to the same client, and for repeated HTTP.sys crashes. Then rotate machine keys on any host exposed before patching."
   ],
   [
-   "Hunt for the ransomware stage",
-   "ThreatDown saw w3wp.exe start vbc.exe and cvtres.exe as SYSTEM before Weaxor; Sophos saw it injected into notepad.exe. Defender XDR: DeviceProcessEvents | where InitiatingProcessFileName =~ \"w3wp.exe\" and FileName in~ (\"vbc.exe\", \"cvtres.exe\", \"notepad.exe\", \"msbuild.exe\") and AccountName =~ \"system\". ASP.NET also uses the compilers legitimately, so review hits in context."
+   "Hunt for attacker-added app secrets in Entra ID",
+   "List every app registration and service principal credential added since 18 December and remove any that nobody can account for, starting with Ivanti, Click and other SaaS integrations. Defender XDR / Sentinel: AuditLogs | where OperationName has_any (\"Add service principal credentials\",\"Update application – Certificates and secrets management\") | where TimeGenerated > datetime(2026-12-18); then check app sign-ins: AADServicePrincipalSignInLogs | where TimeGenerated > datetime(2026-12-18) | summarize count() by ServicePrincipalName, IPAddress, and look for Graph mail reads by those apps in MicrosoftGraphActivityLogs. Also review GDAP partner roles and Temporary Access Pass creation."
   ],
   [
    "Review vCenter and Veeam before and after the patch",
@@ -4567,6 +4561,18 @@
   [
    "The Hacker News: Adminer pre-auth RCE fix",
    "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+  ],
+  [
+   "Google finds a year-old backdoor in Debian’s anacron package",
+   "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+  ],
+  [
+   "Kraków City Hall hit by an IT security incident",
+   "https://sekurak.pl/zhackowali-systemy-it-w-urzedzie-miasta-krakowa/"
+  ],
+  [
+   "W3C breached through its public HTML validator",
+   "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
   ]
  ],
  "news": [
@@ -4905,14 +4911,6 @@
    "Prezes Orlenu przyznaje: firma nie doszła jeszcze do siebie w pełni po cyberataku",
    "Orlen's CEO says the company has not yet regained full operating capacity after the attack, and that the protective measures it has started will take at least several weeks.",
    "https://xyz.pl/dzieje-sie/prezes-orlenu-przyznaje-firma-nie-doszla-jeszcze-do-siebie-w-pelni-po-cyberataku-3007"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Dark Reading",
-   "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
-   "Dark Reading recaps the Orlen ransomware attack that disrupted fuel payments and supply abroad, and the separate Tauron breach that exposed customer data.",
-   "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption"
   ],
   [
    "2026-12-24",
@@ -6628,35 +6626,11 @@
   ],
   [
    "2026-12-18",
-   "news",
-   "CSO Online",
-   "Barracuda email gateways are under attack again; this time, attackers can erase the logs",
-   "Explains how the exploited Barracuda ESG command injection flaw gives root on the appliance and lets intruders wipe log entries.",
-   "https://www.csoonline.com/article/4263329/barracuda-email-gateways-are-under-attack-again-this-time-attackers-can-erase-the-logs.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "SC Media",
-   "Cyberattacks on major insurers highlight growing AI threats",
-   "Recent intrusions at large insurers show AI tooling making long-standing security gaps faster and cheaper to exploit.",
-   "https://www.scworld.com/news/cyberattacks-on-major-insurers-highlight-growing-ai-threats"
-  ],
-  [
-   "2026-12-18",
    "pl",
    "money.pl",
    "Hakerzy mieli żądać okupu. Znamy kulisy ataków na Orlen i Tauron",
    "A government source says the Tauron attack may have involved extortion while Orlen's did not; officials point towards Russia but no formal attribution has been made.",
    "https://money.pl/gospodarka/hakerzy-mieli-zadac-okupu-znamy-kulisy-atakow-na-orlen-i-tauron-7362947312835040a.html"
-  ],
-  [
-   "2026-12-18",
-   "research",
-   "Unit 42",
-   "The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement",
-   "Com-linked attackers hijack enterprise identities and move through cloud tenants to steal data and extort victims.",
-   "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/"
   ],
   [
    "2026-12-18",
@@ -6668,379 +6642,11 @@
   ],
   [
    "2026-12-18",
-   "pl",
-   "Sekurak",
-   "Włamanie do pepper.pl – wyciekły hasła w formie hashy",
-   "Deal site Pepper says an intruder reached some of its systems from 3-4 December through an external vendor's tool, and that hashed user passwords were exposed.",
-   "https://sekurak.pl/wlamanie-do-pepper-pl-wyciekly-hasla-w-formie-hashy/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Record",
-   "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
-   "Orlen and Tauron both disclosed cyber incidents that disrupted some services and may have exposed data, with investigations still under way.",
-   "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Record",
-   "Crypto thefts top record $10 billion in 2026, with North Korea behind most losses",
-   "A year-end tally puts 2026 cryptocurrency theft at a record level, with North Korean groups responsible for the bulk of it.",
-   "https://therecord.media/crypto-thefts-hit-record-ten-billion"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "BleepingComputer",
-   "Polish energy giants hit by cyberattacks disrupting gas station sales",
-   "Orlen and Tauron both report attacks that disrupted operations, including card payments at fuel stations, and that may have exposed data.",
-   "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "BleepingComputer",
-   "Quest Diagnostics breach exposes health data of 2.45 million patients",
-   "Quest says an intrusion disclosed in October exposed personal and medical records of roughly 2.45 million people.",
-   "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "BleepingComputer",
-   "FreshBooks takes accounting platform offline after security threat",
-   "FreshBooks shut down its platform after spotting a threat, leaving customers locked out of their accounts for more than a day.",
-   "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "BleepingComputer",
-   "Side-channel attack could leak 1Password vault data to any site",
-   "Researchers show that, in its default setup, the 1Password browser extension could reveal stored contact and card details to visited websites while the vault is unlocked.",
-   "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "BleepingComputer",
-   "New Barracuda ESG vulnerability exploited in zero-day attacks",
-   "Barracuda has patched an Email Security Gateway command injection flaw that attackers were already using.",
-   "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "BleepingComputer",
-   "Deloitte data breach exposed info of nearly 390,000 employees",
-   "Deloitte discloses that a September intrusion took payroll data on about 390,000 staff.",
-   "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Security Affairs",
-   "Christmas Smart Lights Could Have Exposed 14.7 Million Govee Users to Hackers",
-   "Govee fixed a flaw in its smart-light platform that could have let attackers control devices and see users' home addresses.",
-   "https://securityaffairs.com/205905/hacking/christmas-smart-lights-could-have-exposed-14-7-million-govee-users-to-hackers.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Security Affairs",
-   "Commercial spyware vendor Candiru Used Zero-Click Exploit to Target WeChat Android Users",
-   "Citizen Lab ties a zero-click WeChat for Android exploit chain to the spyware vendor Candiru.",
-   "https://securityaffairs.com/205878/uncategorized/commercial-spyware-vendor-candiru-used-zero-click-exploit-to-target-wechat-android-users.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Security Affairs",
-   "PHP Fixes 15 Security Flaws, Including Bugs Dating Back More Than 20 Years",
-   "Covers the PHP release that closes five critical flaws, some of them present for two decades.",
-   "https://securityaffairs.com/205863/security/php-fixes-15-security-flaws-including-bugs-dating-back-more-than-20-years.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Security Affairs",
-   "Google Faces Record $1 Billion Penalty Over Gemini and Children's Privacy",
-   "Google agreed to settle FTC charges over making Gemini available to children under 13.",
-   "https://securityaffairs.com/205849/laws-and-regulations/google-faces-record-1-billion-penalty-over-gemini-and-childrens-privacy.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Help Net Security",
-   "Russian cybercriminal who funded SCADA attacks on oil and gas sites gets 100 months behind bars",
-   "A US court sentenced a Russian national who financed intrusions into oil and gas control systems to just over eight years.",
-   "https://www.helpnetsecurity.com/2026/12/18/russian-cybercriminal-scada-attacks/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Help Net Security",
-   "The scam invoice that got almost everything right",
-   "Walk-through of a near-perfect fake invoice aimed at a family office and the small details that exposed it.",
-   "https://www.helpnetsecurity.com/2026/12/18/ben-skean-360-privacy-family-office-scam/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Help Net Security",
-   "NIST wants forensic labs' deepfake findings to stand up in court",
-   "NIST proposes a framework so deepfake-detection results from forensic labs can be used as evidence.",
-   "https://www.helpnetsecurity.com/2026/12/18/nist-deepfake-detection-framework/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "SecurityWeek",
-   "SonicWall Fixes SMA 1000 Flaw After Suspected Attacks",
-   "SecurityWeek's coverage of the SMA 1000 management API fix, which SonicWall issued after seeing what it calls suspected exploitation attempts.",
-   "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "SecurityWeek",
-   "Second Anthropic-Found Drupal Flaw Comes Under Attack",
-   "Covers the exploited Drupal JSON:API flaw CVE-2026-154269 and notes that Drupal Steward blocks only some attack paths, so sites should upgrade.",
-   "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "SecurityWeek",
-   "Fake Job Interview Led to 1Password Data Breach",
-   "SecurityWeek on how the November 1Password breach began with a malicious coding task from a fake job interview on a developer's personal computer.",
-   "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "SecurityWeek",
-   "Microsoft Security Scan Triggered Major Azure Outage",
-   "Microsoft says an internal security scan hit a dormant Host Agent bug and caused the 13-14 December Azure storage outage across 26 services; it found no sign of malicious activity.",
-   "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "SecurityWeek",
-   "In Other News: Deloitte Breach Affects 390k, Google's Gemini Titanium, Record Crypto Theft",
-   "Weekly roundup: a Deloitte payroll breach hit about 390,000 people, a Kubernetes garbage-collector flaw reaches VMware products, and TRM Labs counts nearly $9 billion in 2026 crypto theft.",
-   "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-   "Mitel lists eight exploited flaws in MiCollab and MiVoice Business, now fixed in MiCollab 10.3 HF1 and MiVB SVI R2.1.0.9-6.",
-   "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
-   "Five LiteLLM advisories let key holders take admin control and read stored AI provider keys; fixed releases are out.",
-   "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
-   "A new Rust backdoor that can spread on its own is pushed through fake-fix prompts on hacked WordPress sites.",
-   "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
-   "A suspected Iranian spying operation lures policy experts to spoofed think-tank and news sites that drop Windows and macOS backdoors.",
-   "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-   "Apache fixed 39 Traffic Server flaws, two rated 10.0 that allow request smuggling past the proxy.",
-   "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Help Net Security",
-   "Attackers exploit Barracuda ESG flaw to gain root access, delete log entries (CVE-2026-151754)",
-   "Attackers using the Barracuda mail gateway flaw obtain root on the appliance and wipe log entries to hide their tracks.",
-   "https://www.helpnetsecurity.com/2026/12/18/barracuda-esg-flaw-exploited-cve-2026-151754/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Help Net Security",
-   "Booking.com discloses second breach this year, customers' ID verification data exposed",
-   "Booking.com says outsiders may have reached data customers submitted to an identity-verification provider, including ID document details and selfies; its own systems were not hit.",
-   "https://www.helpnetsecurity.com/2026/12/18/booking-com-identity-verification-data-breach/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Help Net Security",
-   "Cloaked phishing kit built for live vishing calls targets customers of some 40 banks",
-   "A phishing kit made to be run alongside live phone calls is aimed at customers of roughly 40 banks.",
-   "https://www.helpnetsecurity.com/2026/12/18/vishing-phishing-kit-us-uk-banks/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Help Net Security",
-   "Steal a session and many ZTNA setups won't ask who you are again",
-   "A survey finds many zero-trust access deployments do not re-check identity once a session token has been stolen.",
-   "https://www.helpnetsecurity.com/2026/12/18/vpn-to-ztna-survey/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Help Net Security",
-   "Old OT vulnerabilities can stay dangerous for years",
-   "Known flaws in industrial control systems remain exploitable long after disclosure because patching in OT is slow.",
-   "https://www.helpnetsecurity.com/2026/12/18/patch-ot-vulnerabilities/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Dark Reading",
-   "Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack",
-   "Critical flaws in Cisco firewalls and Barracuda mail gateways are both being exploited, putting perimeter devices in focus again.",
-   "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "Dark Reading",
-   "Amid Increasing Attacks, Small Businesses Need More Government Support",
-   "The G7 cybersecurity working group says attacks on small firms threaten supply chains and calls for more state support.",
-   "https://www.darkreading.com/cybersecurity-operations/increasing-attacks-small-businesses-government-support"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Record",
-   "Russian hacker jailed for attacks on U.S. and European energy facilities",
-   "A Russian national received a prison sentence for his role in hacking energy facilities in the US and Europe.",
-   "https://therecord.media/russian-hacker-artem-revenskii-sentenced"
-  ],
-  [
-   "2026-12-18",
    "news",
    "Risky Bulletin",
    "Risky Bulletin: Your fancy keyboard may get you pwned",
    "A RongYuan keyboard driver used by over 2,500 models lets websites send unauthenticated commands to a local service; the roundup also lists new NemesIIS victims such as Luxembourg's social security agency.",
    "https://news.risky.biz/risky-bulletin-your-fancy-keyboard-may-get-you-pwned/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "SANS ISC",
-   "MCP Scans and AI-Named SSH Logins; PHP Security Update; Exploited Barracuda ESG Flaw (Dec 18 2026)",
-   "The Stormcast covers scanning for MCP servers, SSH login attempts with AI-themed usernames, the PHP release and the Barracuda ESG attacks.",
-   "https://isc.sans.edu/podcastdetail/10224"
-  ],
-  [
-   "2026-12-18",
-   "research",
-   "Huntress",
-   "Rapid Response Rewind: 2026 Incident Recap",
-   "Huntress looks back at the year's largest incidents it responded to and gives its expectations for 2027.",
-   "https://www.huntress.com/blog/2026-rapid-response-rewind"
-  ],
-  [
-   "2026-12-18",
-   "pl",
-   "Kapitan Hack",
-   "Luka w FortiWeb jest celem ataków. Łatanie nie wystarcza",
-   "Kapitan Hack warns that FortiWeb CVE-2026-142383 is under attack and that upgrading does not remove admin accounts attackers may already have created.",
-   "https://kapitanhack.pl/luka-w-fortiweb-jest-celem-atakow-latanie-nie-wystarcza/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "SecurityWeek",
-   "Critical Ping Identity Vulnerability Exploited in Attacks",
-   "CISA lists PingAM flaw CVE-2026-133146 (CVSS 9.5) as exploited with a 20 December deadline; it hits default self-hosted installs that expose self-service registration in the top-level realm.",
-   "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/"
-  ],
-  [
-   "2026-12-18",
-   "pl",
-   "Sekurak",
-   "Włamanie do 1Password rozpoczęło się od fałszywej rekrutacji na LinkedIn.",
-   "Polish write-up of the 1Password breach: a developer ran a malicious coding task from a fake LinkedIn recruiter on a personal computer.",
-   "https://sekurak.pl/wlamanie-do-1password-rozpoczelo-sie-od-falszywej-rekrutacji-na-linkedin/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "SecurityWeek",
-   "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
-   "Barracuda's newest Email Security Gateway zero-day, CVE-2026-151754, is the third exploited ESG flaw since November, and the earlier patches do not cover it.",
-   "https://securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "BleepingComputer",
-   "1Password links November security breach to fake job interview",
-   "1Password traced last month's breach to a developer who ran a malicious coding test from a fake recruiter on a personal computer.",
-   "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-   "A stolen GitHub token let the attacker ship unreviewed code and copy US account records; the company says encrypted vaults were not taken.",
-   "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
-   "Broadcom fixed 13 flaws across ESX, vCenter, Workstation, Fusion and Remote Console; four are rated 9.3 and no attacks are reported.",
-   "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-   "Further coverage of the two newly exploited Acronis cPanel plugin flaws that let low-privileged users gain more access.",
-   "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-   "ServiceNow fixed a CVSS 9.3 sandbox escape that lets unauthenticated users run code and says it was exploited in a limited way before the fix; self-hosted customers must patch.",
-   "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
-  ],
-  [
-   "2026-12-18",
-   "news",
-   "The Hacker News",
-   "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-   "SonicWall fixed a CVSS 9.8 authentication bypass in the SMA 1000 management API and says it is aware of suspected, unconfirmed exploitation attempts.",
-   "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
   ]
  ],
  "feeds": [
@@ -7054,13 +6660,13 @@
    "Poland",
    "Zaufana Trzecia Strona",
    "https://zaufanatrzeciastrona.pl/",
-   "Newest posts 21 Dec (sponsored) and 19 Dec roundup; cached copy from 24 Dec"
+   "Newest posts 21 Dec (sponsored) and 19 Dec roundup"
   ],
   [
    "Poland",
    "Kapitan Hack",
    "https://kapitanhack.pl/",
-   ""
+   "Feed could not be summarised this run; earlier items kept"
   ],
   [
    "Poland",
@@ -7162,7 +6768,7 @@
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   ""
+   "Feed copy returned was stale (Oct); recent items found via search"
   ],
   [
    "News",
@@ -7180,7 +6786,7 @@
    "News",
    "The Record",
    "https://therecord.media/",
-   "Newest item 24 Dec"
+   "Newest item 23 Dec"
   ],
   [
    "News",
@@ -7198,7 +6804,7 @@
    "News",
    "Security Affairs",
    "https://securityaffairs.com/",
-   "Newest item 24 Dec"
+   "Newest item 25 Dec"
   ],
   [
    "News",

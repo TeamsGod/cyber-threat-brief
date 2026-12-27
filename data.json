@@ -1,8 +1,8 @@
 {
  "date": "2026-12-27",
- "generated": "Sunday 27 December 2026, 02:05 CET",
+ "generated": "Sunday 27 December 2026, 08:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the fix due Tuesday 29 December: both are being exploited now",
- "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut has scheduled NG/MF 26.0.8 and 25.0.15 for Tuesday 29 December (28 Dec 23:00 UTC). This overnight full rescan found no new exploited Microsoft or edge flaws, no new Microsoft advisories and no new CISA KEV additions since 23 December; the next KEV deadline is 30 December.",
+ "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut has scheduled NG/MF 26.0.8 and 25.0.15 for Tuesday 29 December (28 Dec 23:00 UTC). This morning's full rescan found no new exploited Microsoft or edge flaws, no new Microsoft advisories and no new CISA KEV additions since 23 December; the next KEV deadline is 30 December.",
  "figs": [
   [
    "41",
@@ -471,22 +471,6 @@
    ]
   ],
   [
-   "Dec 27",
-   "d",
-   "TODAY: Overnight full rescan of all monitored sources: no new CISA KEV additions, no new Microsoft advisories or out-of-band updates, and no new exploited flaws in our estate since 26 December.",
-   "Nothing new to patch today; the open work is still the Entra app-secret clean-up (Ivanti, Click), Exchange OWA mitigation and PaperCut isolation.",
-   [
-    [
-     "Canadian Centre for Cyber Security",
-     "https://www.cyber.gc.ca/en/alerts-advisories/grafana-security-advisory-av26-1303"
-    ],
-    [
-     "BleepingComputer",
-     "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
-    ]
-   ]
-  ],
-  [
    "Dec 29",
    "p",
    "PaperCut NG/MF 26.0.8 and 25.0.15 are scheduled to ship (Tuesday 29 December, 28 Dec 23:00 UTC), fixing the zero-days exploited since 24 December; 24.x and older get no fix.",
@@ -499,6 +483,34 @@
     [
      "Security Affairs",
      "https://securityaffairs.com/206388/security/papercut-warns-of-exploit-chains-targeting-internet-exposed-servers.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 24",
+   "p",
+   "Researcher Hyunwoo Kim publishes a working remote-root proof of concept (THE-TCP-RCE) chaining two Linux TCP bugs, tracked only by kernel commit hashes, against a test Debian 4.12 kernel.",
+   "Exposure is unclear until distributions say which kernels need the fixes; old kernels on internet-facing appliances are the main worry.",
+   [
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 27",
+   "d",
+   "TODAY: 06:00 full rescan of all monitored sources: no new CISA KEV additions, no new Microsoft advisories or out-of-band updates, and no new exploited flaws in our estate. New since yesterday: a public Linux TCP remote-root proof of concept (no CVE yet) and a Tanium fix notice from Canada's Cyber Centre. 07:05 hourly check: nothing new since the 06:00 run. 08:05 hourly check: nothing new.",
+   "Nothing new to patch today; the open work is still the Entra app-secret clean-up (Ivanti, Click), Exchange OWA mitigation and PaperCut isolation before Tuesday's fix.",
+   [
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html"
+    ],
+    [
+     "Canadian Centre for Cyber Security",
+     "https://cyber.gc.ca/en/alerts-advisories/tanium-security-advisory-av26-1302"
     ]
    ]
   ]
@@ -2153,6 +2165,23 @@
   ],
   [
    "P1",
+   "THE-TCP-RCE (no CVE; Linux kernel commits c92e8c02fe66 and 76f0dcbb5ae1a7)",
+   "Linux kernel TCP stack; proof shown only on Debian kernel 4.12.13-1~bpo9+1 (other affected versions not stated)",
+   "Linux",
+   null,
+   0,
+   "Publicly disclosed with working proof of concept (24 Dec); no CVE, no CVSS and no fixed kernel versions named in the coverage; no in-the-wild use reported",
+   "Check vendor kernel advisories for these two commits; keep internet-facing Linux servers and appliances on current supported kernels and patch as soon as distributions ship fixes; prioritise old or unsupported kernels on edge devices",
+   "The published chain gives remote root over plain TCP with no login on the tested nginx/Debian setup, defeating KASLR with an older info leak. The researcher says it does not prove every Linux system is affected, so exposure is unclear until distributions map the fixes.",
+   [
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
    "CVE-2026-152979",
    "mcp-atlassian, the MCP server that links AI assistants to Jira and Confluence, before 0.23.1",
    "Open source",
@@ -3301,6 +3330,12 @@
    "W3C breached through its public HTML validator",
    "An attacker used a critical flaw in the Nu HTML Checker to reach W3C's network and steal credentials, databases and source code; all account passwords were reset.",
    "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+  ],
+  [
+   "Linux",
+   "Public remote-root proof of concept for the Linux TCP stack",
+   "A researcher chained two TCP bugs, so far tracked only by kernel commit hashes, into remote root on a test Debian kernel; no CVE or fixed versions are named yet, so watch distribution advisories.",
+   "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html"
   ]
  ],
  "steps": [
@@ -4449,9 +4484,137 @@
   [
    "Security Affairs: PaperCut warns of exploit chains",
    "https://securityaffairs.com/206388/security/papercut-warns-of-exploit-chains-targeting-internet-exposed-servers.html"
+  ],
+  [
+   "Linux TCP Exploit Chains Two Old Kernel Bugs to Gain Remote Root Access (Security Affairs)",
+   "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html"
+  ],
+  [
+   "Tanium security advisory AV26-1302 (Canadian Centre for Cyber Security)",
+   "https://cyber.gc.ca/en/alerts-advisories/tanium-security-advisory-av26-1302"
   ]
  ],
  "news": [
+  [
+   "2026-12-27",
+   "news",
+   "Security Affairs",
+   "AI-Powered Cyberattacks Hit More Than 50 Chinese Payment Firms",
+   "Citing Caixin, the outlet says attackers using AI-driven methods broke into ERP and office-automation systems at over 50 Chinese payment firms to push fraudulent transfers, the latest wave on 24 December.",
+   "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html"
+  ],
+  [
+   "2026-12-26",
+   "news",
+   "Security Affairs",
+   "Linux TCP Exploit Chains Two Old Kernel Bugs to Gain Remote Root Access",
+   "Researcher Hyunwoo Kim published a proof of concept that chains two TCP bugs, tracked only by commit hashes, to get remote root on a test Debian 4.12 kernel running nginx; no in-the-wild use is mentioned.",
+   "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html"
+  ],
+  [
+   "2026-12-24",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "Tanium security advisory (AV26-1302)",
+   "Tanium has fixed issues across Tanium Server, TanOS, Patch, Enforce, Threat Response, Comply and other modules; the notice lists fixed builds but no CVEs or severity.",
+   "https://cyber.gc.ca/en/alerts-advisories/tanium-security-advisory-av26-1302"
+  ],
+  [
+   "",
+   "research",
+   "Kaspersky Securelist",
+   "The signed checkpoint that told two different stories: the Verus-Ethereum incident",
+   "A forensic walk-through of the Verus-Ethereum cross-chain bridge incident and how a signed checkpoint was abused.",
+   "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/"
+  ],
+  [
+   "2026-12-18",
+   "research",
+   "Google Project Zero",
+   "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+   "Project Zero explains how receive-side scaling and IP fragmentation can be used to win kernel race conditions in the Linux network stack remotely.",
+   "https://projectzero.google/2026/12/linux-ip-concurrency.html"
+  ],
+  [
+   "2026-12-10",
+   "research",
+   "Google Project Zero",
+   "Testing ubiquitous binary formats, Part 1: zlib(s)",
+   "First part of a series fuzzing widely used binary-format libraries, starting with zlib and its forks.",
+   "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html"
+  ],
+  [
+   "2026-12-17",
+   "research",
+   "ESET Research",
+   "Trading in trouble: GhostBroker roots Android devices while DarkSwordBroker targets iOS",
+   "ESET describes fake trading apps that root Android phones and a companion iOS campaign aimed at would-be investors.",
+   "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/"
+  ],
+  [
+   "2026-12-16",
+   "research",
+   "ESET Research",
+   "RandReaper: UEFI wiper targets Israeli company",
+   "ESET reports a destructive wiper that also tampers with UEFI firmware, used against a company in Israel.",
+   "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/"
+  ],
+  [
+   "2026-12-10",
+   "research",
+   "Google Security Blog",
+   "Post-quantum security on Android: From hardware to applications",
+   "Google outlines its plan for post-quantum cryptography across Android hardware, the OS and apps.",
+   "https://blog.google/security/post-quantum-security-on-android/"
+  ],
+  [
+   "2026-12-03",
+   "research",
+   "Google Security Blog",
+   "Keeping HTTPS Connections Safe in Chrome",
+   "Google describes changes in Chrome meant to keep HTTPS connections trustworthy.",
+   "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+  ],
+  [
+   "2026-12-17",
+   "research",
+   "Cisco Talos",
+   "Pour one out for our incident response friends",
+   "Talos newsletter on the year-end pressure on incident responders and recent threat activity.",
+   "https://blog.talosintelligence.com/pour-one-out-for-our-incident-response-friends/"
+  ],
+  [
+   "2026-11-05",
+   "research",
+   "watchTowr Labs",
+   "Barracuda Networks is your new best friend (Barracuda Email Security Gateway Pre-Auth Remote Root RCE CVE-2026-116606 / CVE-2026-111560)",
+   "watchTowr details a login-free remote root chain in Barracuda's Email Security Gateway.",
+   "https://labs.watchtowr.com/barracuda-networks-is-your-new-best-friend-barracuda-email-security-gateway-pre-auth-remote-root-rce-cve-2026-116606-cve-2026-111560/"
+  ],
+  [
+   "2026-12-09",
+   "research",
+   "Check Point Research",
+   "Caspian Raven Targets Energy and Defense Across the Caucasus",
+   "Check Point profiles a group it calls Caspian Raven going after energy and defence organisations in the Caucasus.",
+   "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/"
+  ],
+  [
+   "2026-12-09",
+   "research",
+   "Check Point Research",
+   "Zero Trust Is Not Enough for AI Security: How Agents Fail Together",
+   "Check Point argues that chains of cooperating AI agents can fail together in ways per-agent zero-trust controls miss.",
+   "https://research.checkpoint.com/2026/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together/"
+  ],
+  [
+   "2026-12-02",
+   "gov",
+   "NSA",
+   "CSA: Immediate Actions to Push Toward Post-Quantum",
+   "Joint advisory listing the first concrete steps organisations should take now to move to post-quantum cryptography.",
+   "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+  ],
   [
    "2026-12-25",
    "pl",
@@ -6562,7 +6725,7 @@
    "Poland",
    "Sekurak",
    "https://sekurak.pl/",
-   ""
+   "Newest post 26 Dec"
   ],
   [
    "Poland",
@@ -6598,13 +6761,13 @@
    "Research",
    "Google Project Zero",
    "https://projectzero.google/",
-   "Not re-read this run (newest seen 18 Dec)"
+   "Newest post 18 Dec"
   ],
   [
    "Research",
    "Google Security Blog",
    "https://blog.google/security/",
-   "Not re-read this run (newest seen 10 Dec)"
+   "Newest post 10 Dec"
   ],
   [
    "Research",
@@ -6616,7 +6779,7 @@
    "Research",
    "Cisco Talos",
    "https://blog.talosintelligence.com/",
-   "Not re-read this run (newest seen 17 Dec)"
+   "Newest post 17 Dec"
   ],
   [
    "Research",
@@ -6628,19 +6791,19 @@
    "Research",
    "Check Point Research",
    "https://research.checkpoint.com/",
-   "Not re-read this run (newest seen 9 Dec)"
+   "Newest post 9 Dec"
   ],
   [
    "Research",
    "Kaspersky Securelist",
    "https://securelist.com/",
-   "Not re-read this run; listing has no dates"
+   "Listing has no dates"
   ],
   [
    "Research",
    "ESET Research",
    "https://www.eset.com/blog/en/research/",
-   "Not re-read this run (newest seen 17 Dec)"
+   "Newest post 17 Dec"
   ],
   [
    "Research",
@@ -6652,7 +6815,7 @@
    "Research",
    "watchTowr Labs",
    "https://labs.watchtowr.com/",
-   "Not re-read this run (newest seen 5 Nov)"
+   "Newest post 5 Nov"
   ],
   [
    "Research",
@@ -6676,7 +6839,7 @@
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Newest item 26 Dec 14:17"
+   "Newest item 26 Dec; none dated 27 Dec"
   ],
   [
    "News",
@@ -6700,19 +6863,19 @@
    "News",
    "The Register",
    "https://www.theregister.com/security/",
-   "Paywalled for automated readers"
+   "Paywalled for automated readers; search found nothing new"
   ],
   [
    "News",
    "Krebs on Security",
    "https://krebsonsecurity.com/",
-   "Not re-read this run"
+   "Newest post 21 Dec"
   ],
   [
    "News",
    "Security Affairs",
    "https://securityaffairs.com/",
-   "Newest item 26 Dec"
+   "Newest item 27 Dec"
   ],
   [
    "News",
@@ -6730,7 +6893,7 @@
    "News",
    "CyberScoop",
    "https://cyberscoop.com/",
-   "Not re-read this run; listing has no dates"
+   "Listing has no dates; nothing new found"
   ],
   [
    "News",
@@ -6766,7 +6929,7 @@
    "News",
    "CyberBrief (daily)",
    "https://daily.cyberbrief.news/",
-   "Not read this run (page loads by script)"
+   "Archive page did not render (loads by script)"
   ],
   [
    "Official",
@@ -6802,13 +6965,13 @@
    "Official",
    "NSA cybersecurity advisories",
    "https://www.nsa.gov/Cybersecurity/Cybersecurity-Advisories-Guidance/",
-   "Not re-read this run (newest seen 2 Dec)"
+   "Newest item 2 Dec"
   ],
   [
    "Official",
    "FBI IC3 public service announcements",
    "https://www.ic3.gov/PSA",
-   "Newest PSA 17 Dec"
+   "Not re-read this run (newest PSA seen 17 Dec)"
   ],
   [
    "Official",

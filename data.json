@@ -1,8 +1,8 @@
 {
- "date": "2026-12-26",
- "generated": "Saturday 26 December 2026, 22:05 CET",
- "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the 28 December fix: both are being exploited now",
- "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's patches are due 28 December. The CISA KEV deadline for Movable Type and Quantum CatDV falls today, the ServiceNow AI Platform and iOS MobileBackup deadline passed yesterday, and this morning's full rescan of all monitored sources found no new exploited Microsoft or edge flaws and no new KEV additions since 23 December.",
+ "date": "2026-12-27",
+ "generated": "Sunday 27 December 2026, 02:05 CET",
+ "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the fix due Tuesday 29 December: both are being exploited now",
+ "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut has scheduled NG/MF 26.0.8 and 25.0.15 for Tuesday 29 December (28 Dec 23:00 UTC). This overnight full rescan found no new exploited Microsoft or edge flaws, no new Microsoft advisories and no new CISA KEV additions since 23 December; the next KEV deadline is 30 December.",
  "figs": [
   [
    "41",
@@ -13,8 +13,8 @@
    "queue entries marked exploited"
   ],
   [
-   "Today",
-   "CISA deadline for Movable Type and Quantum CatDV (reported); ServiceNow and iOS passed 25 Dec"
+   "Dec 29",
+   "PaperCut NG/MF fix due (26.0.8, 25.0.15); next CISA KEV deadline 30 Dec"
   ],
   [
    "3",
@@ -22,46 +22,6 @@
   ]
  ],
  "timeline": [
-  [
-   "Dec 19",
-   "d",
-   "CISA KEV deadline passed for 18 flaws, including Windows HTTP.sys CVE-2026-145705 (IIS2Bleed), Cisco ASA/FTD CVE-2026-131524, SAP NetWeaver CVE-2026-120017, FortiWeb CVE-2026-142383, Veeam Service Provider Console and F5 BIG-IP CVE-2026-41225.",
-   "The deadline has passed. CISA also asked for a forensic check on Cisco, SAP, FortiWeb, Veeam and F5, so any of these still unpatched should be treated as possibly entered; it did not ask for one on IIS2Bleed.",
-   [
-    [
-     "CISA KEV data",
-     "https://github.com/cisagov/kev-data"
-    ],
-    [
-     "The Hacker News (Cisco)",
-     "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 19",
-   "x",
-   "Orlen says all disrupted stations are working again and card payments are normal. Deputy PM Gawkowski says state institutions are at heightened readiness; Rzeczpospolita reports a ransom demand to Tauron, which Tauron has not confirmed. The energy minister says Orlen's findings point to Russia.",
-   "How the attackers got in is still not public, so there is no specific flaw to patch. Expect phishing that uses the Orlen and Tauron incidents as a lure, and for Tauron customers among staff, possible misuse of leaked personal data.",
-   [
-    [
-     "BankInfoSecurity",
-     "https://www.bankinfosecurity.com/poland-raises-cyber-alert-after-energy-sector-attacks-a-33756"
-    ]
-   ]
-  ],
-  [
-   "Dec 19",
-   "x",
-   "money.pl, citing a government source, reports that attackers demanded a ransom from Tauron but not from Orlen; Deputy PM Gawkowski calls the Orlen incident ransomware. Nobody has officially attributed either attack.",
-   "For us the open question is still how attackers got in: until that is public, treat it as a reminder to check edge devices, remote access and backup isolation rather than as a known technique to hunt.",
-   [
-    [
-     "money.pl",
-     "https://money.pl/gospodarka/hakerzy-mieli-zadac-okupu-znamy-kulisy-atakow-na-orlen-i-tauron-7362947312835040a.html"
-    ]
-   ]
-  ],
   [
    "Dec 20",
    "d",
@@ -409,7 +369,7 @@
   [
    "Dec 26",
    "d",
-   "TODAY: CISA KEV deadline for Movable Type CVE-2026-125615 and CVE-2026-144980 and Quantum CatDV CVE-2026-156441 and CVE-2026-156442 (reported).",
+   "CISA KEV deadline for Movable Type CVE-2026-125615 and CVE-2026-144980 and Quantum CatDV CVE-2026-156441 and CVE-2026-156442 (reported).",
    "The deadline falls on a holiday; anything internet-facing on these products should be fixed before staff leave.",
    [
     [
@@ -437,7 +397,7 @@
   [
    "Dec 24",
    "x",
-   "PaperCut warns of targeted, AI-assisted zero-day attacks on internet-facing NG/MF servers; no patch until 28 December.",
+   "PaperCut warns of targeted, AI-assisted zero-day attacks on internet-facing NG/MF servers; no patch until the release scheduled for 29 December (28 Dec 23:00 UTC).",
    "Any PaperCut server reachable from the internet should be cut off now, because there is no fix for four more days and older 24.x builds will never get one.",
    [
     [
@@ -509,6 +469,38 @@
      "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
     ]
    ]
+  ],
+  [
+   "Dec 27",
+   "d",
+   "TODAY: Overnight full rescan of all monitored sources: no new CISA KEV additions, no new Microsoft advisories or out-of-band updates, and no new exploited flaws in our estate since 26 December.",
+   "Nothing new to patch today; the open work is still the Entra app-secret clean-up (Ivanti, Click), Exchange OWA mitigation and PaperCut isolation.",
+   [
+    [
+     "Canadian Centre for Cyber Security",
+     "https://www.cyber.gc.ca/en/alerts-advisories/grafana-security-advisory-av26-1303"
+    ],
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
+    ]
+   ]
+  ],
+  [
+   "Dec 29",
+   "p",
+   "PaperCut NG/MF 26.0.8 and 25.0.15 are scheduled to ship (Tuesday 29 December, 28 Dec 23:00 UTC), fixing the zero-days exploited since 24 December; 24.x and older get no fix.",
+   "PaperCut expects the fix to be reverse-engineered within a day or two, so internet-facing servers must be patched the same morning or stay offline.",
+   [
+    [
+     "PaperCut advance notice",
+     "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    ],
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/206388/security/papercut-warns-of-exploit-chains-targeting-internet-exposed-servers.html"
+    ]
+   ]
   ]
  ],
  "queue": [
@@ -519,13 +511,21 @@
    "PaperCut",
    null,
    1,
-   "Exploited zero-day, no patch: PaperCut reports targeted exploitation of internet-facing servers; fixes 26.0.8 and 25.0.15 are scheduled for 28 Dec 23:00 UTC",
+   "Exploited zero-day, no patch yet: PaperCut reports targeted exploitation of internet-facing servers; fixed builds 26.0.8 and 25.0.15 are scheduled for Tuesday 29 Dec (28 Dec 23:00 UTC)",
    "Find every PaperCut NG/MF server and block all internet access to it now; hunt for rogue admin accounts, unfamiliar plugin files, config changes, tampered logs and odd outbound connections; rebuild from clean backups if compromised; upgrade 24.x and older; apply 26.0.8/25.0.15 as soon as they ship",
    "Attackers chain several flaws, using AI-built multi-step attacks, against PaperCut servers reachable from the internet; print servers often run with high privileges on Windows and sit next to Active Directory. No CVEs or CVSS have been published, and PaperCut warns that bots may weaponise the fix within 24-48 hours of release.",
    [
     [
      "BleepingComputer",
      "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+    ],
+    [
+     "PaperCut advance notice",
+     "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    ],
+    [
+     "Security Affairs",
+     "https://securityaffairs.com/206388/security/papercut-warns-of-exploit-chains-targeting-internet-exposed-servers.html"
     ]
    ]
   ],
@@ -4441,9 +4441,129 @@
   [
    "W3C breached through its public HTML validator",
    "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+  ],
+  [
+   "PaperCut: advance notice of the 29 December NG/MF security update",
+   "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+  ],
+  [
+   "Security Affairs: PaperCut warns of exploit chains",
+   "https://securityaffairs.com/206388/security/papercut-warns-of-exploit-chains-targeting-internet-exposed-servers.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-25",
+   "pl",
+   "Zaufana Trzecia Strona",
+   "Weekendowa Lektura: odcinek 708 [2026-12-25]. Bierzcie i czytajcie",
+   "Holiday edition of the weekly link roundup, with a column on screen-free holidays and a ShinyHunters story among the picks.",
+   "https://zaufanatrzeciastrona.pl/post/weekendowa-lektura-odcinek-707-2026-12-19-bierzcie-i-czytajcie-kopia/"
+  ],
+  [
+   "2026-12-16",
+   "gov",
+   "CERT Polska",
+   "Podatności w narzędziach zespołów CSIRT – badania z użyciem wtyczki kosa",
+   "CERT Polska reviewed five tools used by incident response teams and published 44 CVEs, some exposing private messages or allowing shared threat data to be altered.",
+   "https://cert.pl/posts/2026/12/csirt-bughunting/"
+  ],
+  [
+   "2026-12-14",
+   "gov",
+   "CERT Polska",
+   "„U nas to się nie wydarzy”. Najdroższe założenie w cyberbezpieczeństwie",
+   "A ransomware preparedness guide arguing that readiness must involve management and the whole organisation, not only IT.",
+   "https://cert.pl/posts/2026/12/poradnik-ransomware/"
+  ],
+  [
+   "2026-12-10",
+   "gov",
+   "CERT-EU",
+   "2026-027: Critical Vulnerabilities in Citrix NetScaler Products",
+   "CERT-EU flags 12 Citrix fixes, four critical, in NetScaler ADC, Gateway and SVM, with no exploitation reported at the time.",
+   "https://cert.europa.eu/publications/security-advisories/2026-027/"
+  ],
+  [
+   "2026-12-10",
+   "gov",
+   "CERT-EU",
+   "2026-024: Critical Vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys",
+   "CERT-EU covers NemesIIS (CVE-2026-142748, exploited), IIS2Bleed (CVE-2026-145705) and the out-of-band fix for exploited CVE-2026-105519.",
+   "https://cert.europa.eu/publications/security-advisories/2026-024/"
+  ],
+  [
+   "2026-12-16",
+   "gov",
+   "UK NCSC",
+   "Supporting the UK through the migration to post-quantum cryptography",
+   "The NCSC explains how it will help organisations refocus on moving to post-quantum cryptography.",
+   "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography"
+  ],
+  [
+   "2026-12-09",
+   "gov",
+   "UK NCSC",
+   "Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
+   "The NCSC urges immediate mitigation of the exploited ASP.NET flaw CVE-2026-142748 (NemesIIS).",
+   "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"
+  ],
+  [
+   "2026-12-17",
+   "gov",
+   "FBI IC3",
+   "North Korean TraderTraitor Operated Fictitious Company \"CITA Lab\" to Target Blockchain...",
+   "The FBI warns that North Korea's TraderTraitor ran a fake company called CITA Lab to target blockchain firms and their staff.",
+   "https://www.ic3.gov/PSA/2026/PSA261217"
+  ],
+  [
+   "2026-12-05",
+   "gov",
+   "FBI IC3",
+   "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+   "The FBI describes attackers using advanced AI to automate intrusions against government and private-sector targets.",
+   "https://www.ic3.gov/PSA/2026/PSA261205"
+  ],
+  [
+   "2026-12-23",
+   "news",
+   "Risky Bulletin",
+   "Risky Bulletin: Germany takes down AI-coded dark web marketplace",
+   "News roundup: German police take down a dark web market built with AI coding tools, an Australian Home Affairs hack and the FISA Section 702 renewal.",
+   "https://news.risky.biz/risky-bulletin-germany-takes-down-ai-coded-dark-web-marketplace/"
+  ],
+  [
+   "2026-12-18",
+   "news",
+   "Risky Bulletin",
+   "Risky Bulletin: Your fancy keyboard may get you pwned",
+   "Roundup covering a hacked Dutch STD testing service, a new Google cyber AI model and an AI-assisted WeChat exploit.",
+   "https://news.risky.biz/risky-bulletin-your-fancy-keyboard-may-get-you-pwned/"
+  ],
+  [
+   "2026-12-22",
+   "research",
+   "Microsoft Threat Intelligence",
+   "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+   "Microsoft details how Storm-3429 signed in to Entra tenants with Ivanti-linked app secrets, searched mailboxes through Graph and used agentic offensive frameworks.",
+   "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  ],
+  [
+   "2026-12-22",
+   "research",
+   "Microsoft Threat Intelligence",
+   "Defending against a critical JSON.parse vulnerability in Node.js",
+   "Microsoft gives detection and mitigation guidance for CVE-2026-143945, which lets an unauthenticated attacker crash Node.js 26 through JSON parsing.",
+   "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "SecurityWeek",
+   "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+   "Weekly roundup: Orlen ransomware and a possible Tauron customer data breach, Microsoft confirming the unpatched SMB AES-GMAC signing flaw CVE-2026-126983, a State Department incident tied to NemesIIS, the Yodeck signage breach and an ADB botnet.",
+   "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/"
+  ],
   [
    "2026-12-26",
    "news",
@@ -6435,102 +6555,6 @@
    "Bot Farm Used US Residential IPs to Run 330,000 Fake iPhone Giveaway Scams",
    "A bot operation used US home-internet addresses to run fake prize pages that harvested personal details and signed victims up for paid subscriptions.",
    "https://securityaffairs.com/205992/cyber-crime/bot-farm-used-us-residential-ips-to-run-330000-fake-iphone-giveaway-scams.html"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "Security Affairs",
-   "Russian hacker sentenced to 100 months for attacks on US and European energy infrastructure",
-   "A US court gave a Russian national 100 months in prison for his part in attacks on energy facilities and a hotel booking fraud.",
-   "https://securityaffairs.com/205977/cyber-crime/russian-hacker-sentenced-to-100-months-for-attacks-on-us-and-european-energy-infrastructure.html"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "Security Affairs",
-   "U.S. CISA adds Acronis and Mitel flaws to its Known Exploited Vulnerabilities catalog",
-   "Covers CISA's addition of the exploited Acronis backup-plugin and Mitel MiCollab/MiVoice Business flaws to its exploited list.",
-   "https://securityaffairs.com/205952/security/u-s-cisa-adds-acronis-and-mitel-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "Security Affairs",
-   "ARTEX, CyberStrikeAI and More: Tracking the Rise of Offensive AI Frameworks",
-   "Hunt.io research on spotting AI-driven attack frameworks through exposed infrastructure, agent logs and behaviour patterns.",
-   "https://securityaffairs.com/205921/ai/artex-cyberstrikeai-and-more-tracking-the-rise-of-offensive-ai-frameworks.html"
-  ],
-  [
-   "2026-12-19",
-   "pl",
-   "Zaufana Trzecia Strona",
-   "Weekendowa Lektura: odcinek 707 [2026-12-19]. Bierzcie i czytajcie",
-   "Weekly link roundup, led by a report that Polish city surveillance systems run on software from a Russian company and by the Redis account-takeover incident.",
-   "https://zaufanatrzeciastrona.pl/post/weekendowa-lektura-odcinek-707-2026-12-19-bierzcie-i-czytajcie/"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "BleepingComputer",
-   "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-   "Intruders reached systems behind Konami's Konami Style web store that held customer account records going back to 2003, affecting up to 2.24 million accounts.",
-   "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "SecurityWeek",
-   "Russian Jailed in US for Role in ICS Hacking Spree",
-   "A Russian national tied to the state-backed group Sector16 received a US prison sentence for breaking into industrial control and SCADA systems.",
-   "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "SecurityWeek",
-   "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
-   "SecurityWeek says the two exploited Acronis cPanel/WHM plugin flaws (CVE-2026-152070, CVE-2026-152079) are fixed in build 1.9.3.1039, with a later HF6 build closing three more high-severity bugs; CISA's federal deadline is 1 January.",
-   "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "BleepingComputer",
-   "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-   "Attackers replied to GitHub bug reports, including Codex and Claude Code issues, with tailored 'fixes' that tell users to run a PowerShell command installing malware; researchers counted 50 such comments from 36 accounts in 45 repositories.",
-   "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/"
-  ],
-  [
-   "2026-12-19",
-   "pl",
-   "Sekurak",
-   "Duży wyciek danych finansowych / księgowych z faktura.pl Dane z kilkunastu lat (!)",
-   "Invoicing service faktura.pl says a bug let an outsider download some stored documents, mostly from 2008 to 2022; it says this year's invoices, passwords, card data and KSeF certificates were not touched.",
-   "https://sekurak.pl/duzy-wyciek-danych-finansowych-ksiegowych-z-faktura-pl-dane-z-kilkunastu-lat/"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "The Hacker News",
-   "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-   "Project Zero showed the IPv4 TCP connection-setup race CVE-2026-98432 can be hit over an ordinary TCP connection, not only via MPTCP; fixed kernels exist and no attacks are known.",
-   "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "The Hacker News",
-   "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
-   "CISA has put the two newer Acronis cPanel/WHM backup plugin flaws on its exploited list after reports of attacks.",
-   "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html"
-  ],
-  [
-   "2026-12-19",
-   "news",
-   "The Hacker News",
-   "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
-   "Five fake iOS apps slipped through App Store review and then captured Facebook sessions to take over accounts despite 2FA; Apple has removed them.",
-   "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html"
   ]
  ],
  "feeds": [
@@ -6544,13 +6568,13 @@
    "Poland",
    "Zaufana Trzecia Strona",
    "https://zaufanatrzeciastrona.pl/",
-   "Newest posts 21 Dec (sponsored) and 19 Dec roundup"
+   "Newest post 25 Dec (weekly roundup)"
   ],
   [
    "Poland",
    "Kapitan Hack",
    "https://kapitanhack.pl/",
-   "Feed could not be summarised this run; earlier items kept"
+   "Newest post 23 Dec"
   ],
   [
    "Poland",
@@ -6574,13 +6598,13 @@
    "Research",
    "Google Project Zero",
    "https://projectzero.google/",
-   "Newest post 18 Dec"
+   "Not re-read this run (newest seen 18 Dec)"
   ],
   [
    "Research",
    "Google Security Blog",
    "https://blog.google/security/",
-   "Not re-read this run (newest post seen 10 Dec)"
+   "Not re-read this run (newest seen 10 Dec)"
   ],
   [
    "Research",
@@ -6592,7 +6616,7 @@
    "Research",
    "Cisco Talos",
    "https://blog.talosintelligence.com/",
-   "Newest post 17 Dec"
+   "Not re-read this run (newest seen 17 Dec)"
   ],
   [
    "Research",
@@ -6616,7 +6640,7 @@
    "Research",
    "ESET Research",
    "https://www.eset.com/blog/en/research/",
-   "Newest post 17 Dec"
+   "Not re-read this run (newest seen 17 Dec)"
   ],
   [
    "Research",
@@ -6646,19 +6670,19 @@
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   "Feed copy ends 25 Dec 10:21 ET"
+   "Feed copy ends 26 Dec 10:32 ET"
   ],
   [
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Newest item 26 Dec (Interpol HAECHI-VII)"
+   "Newest item 26 Dec 14:17"
   ],
   [
    "News",
    "SecurityWeek",
    "https://www.securityweek.com/",
-   "Newest items 24 Dec"
+   "Newest item 25 Dec (stored copy)"
   ],
   [
    "News",
@@ -6682,13 +6706,13 @@
    "News",
    "Krebs on Security",
    "https://krebsonsecurity.com/",
-   "Copy read shows newest post 11 Nov; no links on page"
+   "Not re-read this run"
   ],
   [
    "News",
    "Security Affairs",
    "https://securityaffairs.com/",
-   "Newest item 25 Dec"
+   "Newest item 26 Dec"
   ],
   [
    "News",

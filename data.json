@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "generated": "Sunday 27 December 2026, 20:05 CET",
+ "generated": "Sunday 27 December 2026, 23:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the fix due Tuesday 29 December: both are being exploited now",
  "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut has scheduled NG/MF 26.0.8 and 25.0.15 for Tuesday 29 December (28 Dec 23:00 UTC). This morning's full rescan found no new exploited Microsoft or edge flaws, no new Microsoft advisories and no new CISA KEV additions since 23 December; the next KEV deadline is 30 December.",
  "figs": [
@@ -501,7 +501,7 @@
   [
    "Dec 27",
    "d",
-   "TODAY: 06:00 full rescan of all monitored sources: no new CISA KEV additions, no new Microsoft advisories or out-of-band updates, and no new exploited flaws in our estate. New since yesterday: a public Linux TCP remote-root proof of concept (no CVE yet) and a Tanium fix notice from Canada's Cyber Centre. 07:05 hourly check: nothing new since the 06:00 run. 08:05, 09:05, 10:05, 11:05, 12:05, 13:05, 14:05, 15:06, 16:05, 17:05 and 18:05 hourly checks: nothing new to patch.",
+   "TODAY: 06:00 full rescan of all monitored sources: no new CISA KEV additions, no new Microsoft advisories or out-of-band updates, and no new exploited flaws in our estate. New since yesterday: a public Linux TCP remote-root proof of concept (no CVE yet) and a Tanium fix notice from Canada's Cyber Centre. 07:05 hourly check: nothing new since the 06:00 run. 08:05, 09:05, 10:05, 11:05, 12:05, 13:05, 14:05, 15:06, 16:05, 17:05, 18:05, 19:05, 20:05 and 21:05 hourly checks: nothing new to patch.",
    "Nothing new to patch today; the open work is still the Entra app-secret clean-up (Ivanti, Click), Exchange OWA mitigation and PaperCut isolation before Tuesday's fix.",
    [
     [

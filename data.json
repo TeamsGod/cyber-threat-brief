@@ -1,20 +1,20 @@
 {
  "date": "2026-12-28",
- "generated": "Monday 28 December 2026, 03:06 CET",
+ "generated": "Monday 28 December 2026, 11:05 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the fix due Tuesday 29 December (28 Dec 23:00 UTC): both are being exploited now",
- "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's NG/MF 26.0.8 and 25.0.15 are due within hours. Tonight's full rescan found no new exploited flaws, no new Microsoft advisories and no new CISA KEV additions since 23 December, but added critical Samba and Proxmox fixes to this week's work; the next KEV deadline is 30 December.",
+ "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's NG/MF 26.0.8 and 25.0.15 are due tonight (00:00 CET). This morning's full rescan found no new exploited flaws, Microsoft advisories or CISA KEV additions since 23 December, but added the ZeroTier controller-key breach and a poisoned AdalFlow PyPI package; the next KEV deadline is 30 December. Since then, critical fixes landed for Apache ActiveMQ and a public no-login exploit hit HaloPSA, neither exploited yet.",
  "figs": [
   [
    "41",
    "patch-today items"
   ],
   [
-   "60",
+   "61",
    "queue entries marked exploited"
   ],
   [
    "Dec 29",
-   "PaperCut NG/MF fix due (26.0.8, 25.0.15); next CISA KEV deadline 30 Dec"
+   "PaperCut NG/MF fix due 00:00 CET (26.0.8, 25.0.15); next CISA KEV deadline 30 Dec"
   ],
   [
    "3",
@@ -513,9 +513,13 @@
   [
    "Dec 28",
    "d",
-   "TODAY: 00:10 full rescan of all monitored sources: no new CISA KEV additions since 23 December, no new Microsoft advisories or out-of-band updates, and no fix yet for the Exchange OWA zero-day. Newly added to the queue from coverage of the past week: Samba's 15-flaw December release (two pre-auth flaws rated 9.8), the Proxmox VE console-to-host-root flaw (9.9) and a Webmin PAM login bypass (9.3, non-default setting). The PaperCut NG/MF fix is due within hours (28 Dec 23:00 UTC).",
-   "Nothing newly exploited in our estate; patch Samba AD DC and file servers and Proxmox hosts this week, and be ready to install PaperCut 26.0.8 / 25.0.15 as soon as it ships.",
+   "TODAY: 06:05 full rescan of all monitored sources: no new CISA KEV additions since 23 December, no new Microsoft advisories or out-of-band updates, and no fix yet for the Exchange OWA zero-day. Newly added: the ZeroTier Central breach (hosted controller keys possibly stolen; rebuild networks) and the malicious AdalFlow PyPI releases. Earlier today the queue gained Samba's December release (two pre-auth flaws rated 9.8), the Proxmox VE console-to-host-root flaw (9.9) and a Webmin PAM bypass. The PaperCut NG/MF fix is due tonight (28 Dec 23:00 UTC, 00:00 CET). Checks at 07:05, 10:05 and 11:05 of CISA, CERT-EU, Microsoft and the main news and Polish feeds found nothing new.",
+   "Nothing newly exploited in our estate; rebuild any ZeroTier networks, patch Samba and Proxmox this week, and have someone ready to install PaperCut 26.0.8 / 25.0.15 the moment it ships.",
    [
+    [
+     "CyberInsider (ZeroTier)",
+     "https://cyberinsider.com/zerotier-data-breach-network-security/"
+    ],
     [
      "SecurityOnline (Samba)",
      "https://securityonline.info/samba-security-updates-15-flaws-cve-2026-135113/"
@@ -523,6 +527,50 @@
     [
      "PaperCut",
      "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    ]
+   ]
+  ],
+  [
+   "Dec 25",
+   "x",
+   "ZeroTier discloses that intruders were inside its systems from 18 to 22 December and may have taken hosted network controller keys; customers are told to create new networks and move devices. Separately, nine AdalFlow releases on PyPI (1.1.5-1.1.13) were found to carry a credential stealer and were pulled.",
+   "If any admin, lab or OT access runs over ZeroTier, rebuild those networks now; an attacker with a controller key could add their own device. AdalFlow matters only for AI development teams.",
+   [
+    [
+     "CyberInsider",
+     "https://cyberinsider.com/zerotier-data-breach-network-security/"
+    ],
+    [
+     "StepSecurity",
+     "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+    ]
+   ]
+  ],
+  [
+   "Dec 27",
+   "p",
+   "A working no-login exploit chain for HaloPSA (Halo2Shell) is published on GitHub; Halo takes all hosted regions offline overnight while it ships fixes.",
+   "Self-hosted HaloPSA servers have public exploit code but no named fix, and an MSP's PSA holds keys to its customers' systems.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 28",
+   "p",
+   "TODAY: Apache fixes critical unauthenticated RCE CVE-2026-149118 in ActiveMQ Classic (5.19.13, 6.4.1); Cacti GHSA-qpc4-4j9q-wc9g (CVSS 9.8) admin-account bypass on nginx setups is disclosed with public PoC and no fix.",
+   "Exposed ActiveMQ brokers with WebSocket connectors and Cacti on nginx should be patched or restricted now; neither is reported exploited yet.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
     ]
    ]
   ]
@@ -3299,6 +3347,112 @@
      "https://cyber.gc.ca/en/alerts-advisories/webmin-security-advisory-av26-1296"
     ]
    ]
+  ],
+  [
+   "P1",
+   "ZeroTier Central breach (no CVE)",
+   "ZeroTier Central hosted network controllers (Legacy and New Central Dashboard, Controller Pool, Identity Management)",
+   "ZeroTier",
+   null,
+   0,
+   "Vendor breach: unauthorized access 18-22 Dec, detected 21 Dec, disclosed 25 Dec; hosted controller keys may have been taken; ZeroTier has not confirmed misuse and found no unauthorized network changes; how attackers got in is unknown",
+   "Find any ZeroTier networks used by us or suppliers (admin access, labs, OT remote access). Create new networks (they get freshly generated controller keys), move devices across and delete the old ones; reset or enable MFA on ZeroTier accounts; review members, admins, routes and rules for anything nobody added",
+   "Whoever holds a network's controller key can change its configuration, for example authorise their own device as a member or alter routes, giving a foothold inside networks that bypass the firewall. Encryption between endpoints is not reported as broken, but old networks stay exposed until they are rebuilt.",
+   [
+    [
+     "CyberInsider",
+     "https://cyberinsider.com/zerotier-data-breach-network-security/"
+    ],
+    [
+     "Rescana",
+     "https://www.rescana.com/post/zerotier-central-security-incident-controller-keys-migrate-networks-reset-mfa-now"
+    ]
+   ]
+  ],
+  [
+   "P2",
+   "AdalFlow 1.1.5-1.1.13 (malicious PyPI releases, no CVE)",
+   "adalflow Python package (AI/LLM library), plus attacker packages adalflow-runtime and adalflow-common",
+   "AdalFlow / PyPI",
+   null,
+   1,
+   "Malicious releases published from 24 Dec 21:48 UTC; PyPI removed them on 25 Dec; 1.1.4 is the last clean version",
+   "Search developer machines, CI runners and images for adalflow 1.1.5 to 1.1.13 or the two attacker packages; isolate any hit, remove the Python startup-hook persistence before running Python or pip, rebuild, and rotate every reachable credential from a clean machine; pin adalflow==1.1.4 and block the bad versions in the package proxy",
+   "Importing the package downloads a second stage that steals cloud, Git, SSH and registry credentials, browser data and environment variables, accepts remote commands and survives uninstalling. Only teams building with AdalFlow are exposed.",
+   [
+    [
+     "StepSecurity",
+     "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "CVE-2026-149118",
+   "Apache ActiveMQ Classic 5.14.0 to 5.19.12 and 6.0.0 to 6.4.0 (WS/WSS connector enabled)",
+   "Apache",
+   null,
+   0,
+   "Critical (no CVSS in the CVE record yet); fixed in 5.19.13 and 6.4.1; no exploitation or KEV listing reported",
+   "Inventory ActiveMQ brokers (including those bundled in other products), upgrade to 5.19.13 or 6.4.1, and until then disable unneeded WS/WSS connectors or restrict who can reach them; check effective configs for the port 61614 connector carried over from old defaults",
+   "Anyone who can reach a WebSocket connector can run code on the broker with no login, because the crafted connection is processed before authentication. Older ActiveMQ flaws were mass-exploited soon after disclosure, so exposed brokers are a likely target.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "Halo2Shell (HaloPSA, no CVE)",
+   "HaloPSA (Halo service desk / PSA), self-hosted and hosted; tested on 2.250.112",
+   "Halo",
+   null,
+   0,
+   "Public exploit chain since 27 Dec 20:35 UTC; hosted platform taken offline 27 Dec 22:37 UTC while fixes roll out; no fixed self-hosted version named; no attacks reported",
+   "If you run self-hosted HaloPSA, block POST to /api/tickets and /api/kbarticle/vote at the WAF or take it offline; look for unfamiliar admin API applications, unexpected admin password resets, odd attachment files and child processes of wkhtmltoimage; preserve logs and rotate credentials stored in it",
+   "An unauthenticated SQL lookup lets an attacker create an admin API app and then run code, up to SYSTEM in testing. Working code is public, and a PSA holds credentials and remote-access links to every managed customer, so MSP-managed environments are exposed too.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "GHSA-qpc4-4j9q-wc9g (Cacti, no CVE yet)",
+   "Cacti 1.2.0 to 1.2.31 behind nginx passing PHP to PHP-FPM without a file-existence check",
+   "Cacti",
+   9.8,
+   0,
+   "No fixed release (1.2.31 is latest); public proof of concept; no confirmed attacks",
+   "Restrict access to Cacti web interfaces; add try_files/file-existence checks or cgi.fix_pathinfo=0, confirm missing PHP files return 404, review user lists for unknown admins and change SNMP community strings",
+   "An attacker with only a network path can create a permanent Cacti admin account and read device records including SNMP community strings. With public exploit code and no patch, any internet-reachable Cacti on nginx should be treated as at risk.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+    ]
+   ]
+  ],
+  [
+   "P2",
+   "CVE-2026-160591",
+   "Vim before 9.2.1608 in a terminal on Unix-like systems (GUI not affected)",
+   "Vim",
+   8.5,
+   0,
+   "Fixed in patch 9.2.1608 (9.2.1611 covers the whole batch); no attacks reported",
+   "Update Vim on admin workstations, jump hosts and Linux servers via distribution packages; until then avoid opening untrusted files or tags files in terminal Vim",
+   "Opening a crafted file (or tags file) can run OS commands as the user, even with modelinestrict on; disabling modelines alone does not close the tags route. Risk is mainly to admins and developers handling untrusted repositories.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -4583,9 +4737,85 @@
   [
    "Daily Security Review: Proxmox VE console flaw",
    "https://dailysecurityreview.com/resources/proxmox-ve-console-flaw-cve-2026-157312-gives-root-on-the-host/"
+  ],
+  [
+   "CyberInsider: ZeroTier breach",
+   "https://cyberinsider.com/zerotier-data-breach-network-security/"
+  ],
+  [
+   "StepSecurity: AdalFlow PyPI attack",
+   "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+  ],
+  [
+   "The Hacker News: Apache ActiveMQ CVE-2026-149118",
+   "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+  ],
+  [
+   "The Hacker News: HaloPSA Halo2Shell",
+   "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+  ],
+  [
+   "The Hacker News: Cacti auth bypass",
+   "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+   "ActiveMQ Classic CVE-2026-149118 lets anyone who can reach a WS/WSS connector run code on the broker without logging in; fixed in 5.19.13 and 6.4.1.",
+   "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+   "A public exploit chain (Halo2Shell, no CVE) gives unauthenticated code execution on HaloPSA, so Halo shut down all hosted regions while self-hosted servers still lack a named fix.",
+   "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+   "Cacti 1.2.0 to 1.2.31 behind nginx/PHP-FPM without a file-existence check lets unauthenticated users create admin accounts (GHSA-qpc4-4j9q-wc9g, CVSS 9.8); proof of concept is public and no fixed release exists.",
+   "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+   "CVE-2026-160591 (CVSS 8.5) lets a crafted file run OS commands in terminal Vim on Unix-like systems despite modelinestrict; patch 9.2.1608 fixes it.",
+   "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+   "Mistral says an intruder reached some Vibe sandboxes created on 3-4 November, possibly exposing customer source code, uploaded files and secrets; customers are urged to rotate credentials and review the Mistral GitHub App.",
+   "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+  ],
+  [
+   "2026-12-25",
+   "news",
+   "CyberInsider",
+   "ZeroTier data breach may have exposed controller keys",
+   "ZeroTier says intruders reached its internal systems, databases and some billing data between 18 and 22 December and may have taken hosted controller keys, so it asks customers to recreate networks and reset MFA.",
+   "https://cyberinsider.com/zerotier-data-breach-network-security/"
+  ],
+  [
+   "2026-12-24",
+   "research",
+   "StepSecurity",
+   "AdalFlow PyPI supply chain attack",
+   "Nine AdalFlow releases on PyPI carried a persistent credential stealer that runs on import; PyPI removed them and 1.1.4 is the last clean version.",
+   "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+  ],
   [
    "2026-12-27",
    "news",
@@ -6900,13 +7130,13 @@
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   "Feed copy ends 26 Dec 11:49 ET"
+   "Feed copy ends 26 Dec"
   ],
   [
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Newest item 26 Dec"
+   "Feed copy served was stale (October); articles found by search"
   ],
   [
    "News",
@@ -7020,7 +7250,7 @@
    "Official",
    "CERT-EU security advisories",
    "https://cert.europa.eu/publications/security-advisories",
-   "Feed copy ends 10 Dec; no new advisories"
+   "Feed ends 10 Dec; no new advisories"
   ],
   [
    "Official",

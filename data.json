@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "generated": "Monday 28 December 2026, 11:05 CET",
+ "generated": "Monday 28 December 2026, 21:06 CET",
  "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until the fix due Tuesday 29 December (28 Dec 23:00 UTC): both are being exploited now",
  "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix; PaperCut's NG/MF 26.0.8 and 25.0.15 are due tonight (00:00 CET). This morning's full rescan found no new exploited flaws, Microsoft advisories or CISA KEV additions since 23 December, but added the ZeroTier controller-key breach and a poisoned AdalFlow PyPI package; the next KEV deadline is 30 December. Since then, critical fixes landed for Apache ActiveMQ and a public no-login exploit hit HaloPSA, neither exploited yet.",
  "figs": [
@@ -513,7 +513,7 @@
   [
    "Dec 28",
    "d",
-   "TODAY: 06:05 full rescan of all monitored sources: no new CISA KEV additions since 23 December, no new Microsoft advisories or out-of-band updates, and no fix yet for the Exchange OWA zero-day. Newly added: the ZeroTier Central breach (hosted controller keys possibly stolen; rebuild networks) and the malicious AdalFlow PyPI releases. Earlier today the queue gained Samba's December release (two pre-auth flaws rated 9.8), the Proxmox VE console-to-host-root flaw (9.9) and a Webmin PAM bypass. The PaperCut NG/MF fix is due tonight (28 Dec 23:00 UTC, 00:00 CET). Checks at 07:05, 10:05 and 11:05 of CISA, CERT-EU, Microsoft and the main news and Polish feeds found nothing new.",
+   "TODAY: 06:05 full rescan of all monitored sources: no new CISA KEV additions since 23 December, no new Microsoft advisories or out-of-band updates, and no fix yet for the Exchange OWA zero-day. Newly added: the ZeroTier Central breach (hosted controller keys possibly stolen; rebuild networks) and the malicious AdalFlow PyPI releases. Earlier today the queue gained Samba's December release (two pre-auth flaws rated 9.8), the Proxmox VE console-to-host-root flaw (9.9) and a Webmin PAM bypass. The PaperCut NG/MF fix is due tonight (28 Dec 23:00 UTC, 00:00 CET). Checks at 07:05, 10:05, 11:05 and 16:05 of CISA, CERT-EU, Microsoft and the main news and Polish feeds found nothing new.",
    "Nothing newly exploited in our estate; rebuild any ZeroTier networks, patch Samba and Proxmox this week, and have someone ready to install PaperCut 26.0.8 / 25.0.15 the moment it ships.",
    [
     [
@@ -573,6 +573,18 @@
      "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
     ]
    ]
+  ],
+  [
+   "Dec 28",
+   "x",
+   "TODAY: Lupovis reports a LiteLLM gateway breach in which an attacker used React2Shell on a Next.js front end, stole the LiteLLM master key and created a $1M-budget virtual key; CVE-2026-42271 reported exploited.",
+   "Matters only where teams run self-hosted LiteLLM or Next.js front ends: patch, move secrets out of app-readable environment variables and rotate AI provider keys.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+    ]
+   ]
   ]
  ],
  "queue": [
@@ -598,6 +610,10 @@
     [
      "Security Affairs",
      "https://securityaffairs.com/206388/security/papercut-warns-of-exploit-chains-targeting-internet-exposed-servers.html"
+    ],
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/"
     ]
    ]
   ],
@@ -3453,6 +3469,31 @@
      "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
     ]
    ]
+  ],
+  [
+   "P1",
+   "CVE-2026-42271 (LiteLLM, also CVE-2026-42208)",
+   "LiteLLM AI gateway proxy, self-hosted (Snyk lists 1.74.2 up to before 1.83.7 for CVE-2026-42271)",
+   "BerriAI",
+   8.7,
+   1,
+   "Reported exploited (The Hacker News, citing Lupovis, 28 Dec); fixed upstream months ago; not a new zero-day",
+   "If any team runs LiteLLM, confirm it is on a current release with all December fixes, keep it off the internet, move the master key out of app-readable environment variables, rotate the master key and every stored provider key, and review /key/list and /config requests and new virtual keys",
+   "Any user holding a LiteLLM key can run commands on the host through CVE-2026-42271, and a stolen master key lets an attacker mint keys and read all stored AI provider credentials; Lupovis reports a real breach that started from React2Shell (CVE-2025-55182) on a Next.js front end. Rotating keys is needed after patching.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+    ],
+    [
+     "Snyk",
+     "https://security.snyk.io/vuln/SNYK-PYTHON-LITELLM-16119122"
+    ],
+    [
+     "NVD",
+     "https://nvd.nist.gov/vuln/detail/CVE-2026-42271"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -4757,9 +4798,133 @@
   [
    "The Hacker News: Cacti auth bypass",
    "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+  ],
+  [
+   "The Hacker News: LiteLLM master key stolen after React2Shell",
+   "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+   "Weekly roundup covering Apple's exploited MobileBackup flaw CVE-2026-145459, the Halo2Shell HaloPSA chain, the W3C breach via Nu HTML Checker and the Coinbase Christmas Day exploit.",
+   "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+   "Lupovis describes an intruder who went from a React2Shell-vulnerable Next.js front end into Kubernetes, pulled the LiteLLM master key from the environment and minted a high-budget virtual key; the article also says the LiteLLM command-injection flaw CVE-2026-42271 is being exploited.",
+   "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+   "Follow-up on the poisoned adalflow Python releases: nine malicious versions pushed within two hours carried a credential stealer with persistence that outlives uninstalling the package.",
+   "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+   "SafeDep found three npm packages (raster-svg, raster-decode, raster-run, now removed) that together decrypt and launch a Windows installer hidden in an SVG logo, which drops a remote access trojan that steals browser and Discord credentials.",
+   "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "The Hacker News",
+   "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+   "Google added safeguards to its newest Gemini models and changed its usage policy to forbid using them to break cryptography.",
+   "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html"
+  ],
+  [
+   "2026-12-28",
+   "pl",
+   "Sekurak",
+   "Znaleziono backdoor w Anacronie w repozytorium Debiana",
+   "Sekurak walks through how the backdoor planted in Debian's anacron package could let a local user gain root, and which builds to check.",
+   "https://sekurak.pl/znaleziono-backdoor-w-anacronie-w-repozytorium-debiana/"
+  ],
+  [
+   "2026-12-28",
+   "pl",
+   "Sekurak",
+   "Chyba największy cyberatak na Kraków ever. \"Większość elektronicznych usług magistratu pozostaje niedostępna\"",
+   "Sekurak reports that Kraków City Hall cut its infrastructure off from the internet after the cyberattack, leaving most of the city's online services unavailable.",
+   "https://sekurak.pl/chyba-najwiekszy-cyberatak-na-krakow-ever-wiekszosc-elektronicznych-uslug-magistratu-pozostaje-niedostepna/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "SecurityWeek",
+   "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns",
+   "A Dutch court has halted sales of Meta's camera-equipped smart glasses in the Netherlands, citing privacy concerns.",
+   "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "SecurityWeek",
+   "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+   "PaperCut says a multi-step chain of several still-undisclosed CVEs is hitting internet-facing NG/MF servers; fixes 26.0.8 and 25.0.15 are due 28 Dec 23:00 UTC and 24.x and older will get none.",
+   "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "SecurityWeek",
+   "Mistral AI Discloses Security Breach Affecting Vibe Users",
+   "An attacker reached a limited number of Mistral Vibe cloud sandboxes in early November, possibly exposing linked GitHub source code, uploaded files and session history; users should rotate secrets kept there.",
+   "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "SecurityWeek",
+   "Blackboard Breach Triggers Global Learning Platform Outage",
+   "Blackboard took its learning platform offline worldwide after intruders used a single sign-on configuration issue to reach some customer environments; restoration began 27 December.",
+   "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "SecurityWeek",
+   "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
+   "Vodafone says an attack around 22 December touched some digital services and limited customer data, but not its communications network.",
+   "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "SecurityWeek",
+   "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+   "Rogers reports its second breach this year after attackers reached an internal system holding internet and TV customer data.",
+   "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/"
+  ],
+  [
+   "2026-12-27",
+   "news",
+   "BleepingComputer",
+   "Vodafone data breach exposes banking details of some UK customers",
+   "Vodafone says a breach hit fewer than 25,000 UK customers and may have exposed personal data, bank account details and partial card data.",
+   "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/"
+  ],
+  [
+   "2026-12-27",
+   "news",
+   "BleepingComputer",
+   "Rogers warns of data breach impacting internet and TV customers",
+   "Canadian telecom Rogers is warning internet and TV customers after attackers got into an internal system holding customer information.",
+   "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/"
+  ],
   [
    "2026-12-28",
    "news",
@@ -7022,7 +7187,7 @@
    "Poland",
    "Sekurak",
    "https://sekurak.pl/",
-   "Newest post 26 Dec"
+   "Newest post 28 Dec"
   ],
   [
    "Poland",
@@ -7130,19 +7295,19 @@
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   "Feed copy ends 26 Dec"
+   "Feed copy ends 27 Dec"
   ],
   [
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Feed copy served was stale (October); articles found by search"
+   "Newest item 28 Dec"
   ],
   [
    "News",
    "SecurityWeek",
    "https://www.securityweek.com/",
-   "Newest item 25 Dec (stored copy)"
+   "Newest item 28 Dec"
   ],
   [
    "News",

@@ -1,24 +1,24 @@
 {
  "date": "2026-12-29",
- "generated": "Tuesday 29 December 2026, 04:05 CET",
- "headline": "Rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions) and remove any secrets or certificates you did not add, and keep PaperCut NG/MF servers off the internet until you install 26.0.8 or 25.0.15, due today (29 December): both are being exploited now",
- "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. Exchange on-prem OWA, Regular Labs for Joomla 3 and PaperCut NG/MF remain exploited with no fix installed; PaperCut's NG/MF 26.0.8 and 25.0.15 are due today and PaperCut warns the fix may be reverse-engineered within a day or two. The overnight full rescan found no new CISA KEV additions or Microsoft advisories since 23 December; the next KEV deadline is tomorrow, 30 December, and Office Online Server leaves support on 31 December.",
+ "generated": "Tuesday 29 December 2026, 12:05 CET",
+ "headline": "Install PaperCut NG/MF 26.0.8 or 25.0.15 on every print server and patch self-hosted HaloPSA (2.250.115) and XenMobile Server (10.15 RP15 / 10.16 RP10 Hotfix), all exploited, this morning, and rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions)",
+ "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. PaperCut shipped NG/MF 26.0.8 and 25.0.15 overnight for exploited flaws, Halo confirms Halo2Shell attacks on self-hosted HaloPSA, and Citrix reports exploitation of XenMobile Server (CVE-2026-90436), the same flaw reportedly used to breach its Endpoint Management cloud. No new CISA KEV additions or Microsoft advisories since 23 December; the next KEV deadline is tomorrow, 30 December, and Office Online Server leaves support on 31 December. Self-hosted mailcow servers also need the 2026-12b update today: mailcow reports attacks on a SOGo bug that exposes every mailbox without a login.",
  "figs": [
   [
-   "41",
+   "45",
    "patch-today items"
   ],
   [
-   "61",
+   "68",
    "queue entries marked exploited"
   ],
   [
-   "Dec 29",
-   "PaperCut NG/MF fix due today (26.0.8, 25.0.15); next CISA KEV deadline 30 Dec"
+   "Dec 30",
+   "next CISA KEV deadline; PaperCut NG/MF 26.0.8 / 25.0.15 released 29 Dec"
   ],
   [
    "3",
-   "patch-today products with no patch (Exchange OWA, Regular Labs for Joomla 3, PaperCut NG/MF)"
+   "patch-today products with no patch (Exchange OWA, Regular Labs for Joomla 3, UI-TARS MCP servers on npm)"
   ]
  ],
  "timeline": [
@@ -397,16 +397,20 @@
   [
    "Dec 29",
    "p",
-   "TODAY: PaperCut NG/MF 26.0.8 and 25.0.15 are scheduled to ship (Tuesday 29 December), fixing the zero-days exploited against internet-facing servers; at 00:25 CET PaperCut's notice still showed the release as scheduled, with no time of day given.",
-   "PaperCut expects the fix to be reverse-engineered within a day or two, so internet-facing servers must be patched the same morning or stay offline.",
+   "TODAY: PaperCut released NG/MF 26.0.8 and 25.0.15 (about 00:00 CET) with a bulletin listing seven CVEs, including CVE-2026-160619 (deserialization to code execution) and CVE-2026-160620 (Unicode username privilege escalation), both 9.2 in CVSS 4.0.",
+   "The fix is out and the clock on reverse-engineering has started: upgrade every NG/MF server this morning and check for attacker footholds, since 24.x and older get no fix.",
    [
     [
-     "PaperCut advance notice",
-     "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+     "PaperCut security bulletin (29 Dec)",
+     "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
     ],
     [
-     "Security Affairs",
-     "https://securityaffairs.com/206388/security/papercut-warns-of-exploit-chains-targeting-internet-exposed-servers.html"
+     "CVE record CVE-2026-160619",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-160619"
+    ],
+    [
+     "DEV Community (CVE table)",
+     "https://dev.to/dohyeontech/papercuts-seven-cve-patch-up-to-four-flaws-chained-to-rce-in-2608-and-25015-5pm"
     ]
    ]
   ],
@@ -533,16 +537,84 @@
   [
    "Dec 29",
    "d",
-   "TODAY: 00:25 full rescan and hourly checks at 02:05, 03:05 and 04:05 found no new CISA KEV additions since 23 December, no new Microsoft advisory or out-of-band update, and no new exploited zero-day; PaperCut's 26.0.8/25.0.15 release was still not shown as shipped at 04:05.",
-   "No change to the patch-today list: keep PaperCut NG/MF servers off the internet until 26.0.8/25.0.15 are installed, and keep hunting for attacker-added secrets on Entra apps linked to Ivanti cloud ITSM and Click.",
+   "TODAY: 06:05 full rescan of all monitored sources found no new CISA KEV additions since 23 December and no new Microsoft advisory or out-of-band update; new since the last check are Halo's confirmation that Halo2Shell is exploited and Citrix's XenMobile advisory (both below). The 12:05 check of CISA, CERT-EU, Microsoft and the main news and Polish feeds found nothing new.",
+   "Patch-today list changes for PaperCut only: it now has a fix to install. Keep hunting for attacker-added secrets on Entra apps linked to Ivanti cloud ITSM and Click.",
    [
     [
-     "PaperCut",
-     "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+     "PaperCut security bulletin (29 Dec)",
+     "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
     ],
     [
      "SecurityWeek",
      "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/"
+    ]
+   ]
+  ],
+  [
+   "Dec 29",
+   "x",
+   "TODAY: Halo confirms limited exploitation of Halo2Shell on unpatched self-hosted HaloPSA servers and names fixed builds 2.250.115 (stable) and 2.264.9 (beta).",
+   "Self-hosted HaloPSA can be taken over without a login, and the PSA holds keys to every managed customer; patch and run Halo's IoC checks.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+    ],
+    [
+     "Huntress",
+     "https://www.huntress.com/blog/halo2shell-halopsa"
+    ]
+   ]
+  ],
+  [
+   "Dec 28",
+   "x",
+   "Citrix advisory CTX697472: CVE-2026-90436 (Apache Axis deserialization) is exploited on unmitigated XenMobile servers; fixed in 10.15 RP15 Hotfix and 10.16 RP10 Hotfix. Reports on 29 Dec say the same flaw was used to breach the Citrix Endpoint Management cloud on 24 Dec.",
+   "An on-prem XenMobile server stores AD and Entra service credentials and device policies; an unauthenticated takeover exposes them, and cloud CEM customers may need to rotate credentials they configured.",
+   [
+    [
+     "Citrix CTX697472",
+     "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+    ],
+    [
+     "Cyber Security News",
+     "https://cybersecuritynews.com/citrix-cloud-breach/"
+    ]
+   ]
+  ],
+  [
+   "Dec 28",
+   "x",
+   "mailcow ships 2026-12b, a critical update for a SOGo flaw that lets anyone read files in the SOGo container without logging in, and says it has reports of the bug being exploited; the fix is not yet in any upstream SOGo release. Separately, Red Hat takes Ansible Galaxy offline after attackers ran code on its import servers.",
+   "Self-hosted mailcow servers can lose every mailbox to an unauthenticated attacker, and Ansible pipelines that pulled collections since 7 December may have fetched untrusted code. Update mailcow today and revoke the Ansible Galaxy OAuth app in GitHub.",
+   [
+    [
+     "mailcow release notes",
+     "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b"
+    ],
+    [
+     "The Hacker News (mailcow)",
+     "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
+    ],
+    [
+     "The Hacker News (Ansible Galaxy)",
+     "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 29",
+   "x",
+   "TODAY: VulnCheck lists CVE-2026-81735 (CVSS 10.0) in ByteDance's UI-TARS MCP servers as exploited; the fix was never published to npm and the project is archived (10:05 check). No new CISA KEV additions or Microsoft advisories since 09:05.",
+   "Any developer or AI-agent host running these npm MCP servers in HTTP mode can be taken over without a login; find and remove them, since there is no fixed package to install.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+    ],
+    [
+     "VulnCheck advisory",
+     "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution"
     ]
    ]
   ]
@@ -550,30 +622,59 @@
  "queue": [
   [
    "P0",
-   "PaperCut NG/MF December 24 advisory (no CVE published yet)",
-   "PaperCut NG and MF print management servers, including 26.0.7 and 25.0.14 (exact range not yet disclosed); 24.x and older will not be fixed",
-   "PaperCut",
-   null,
+   "CVE-2026-81735",
+   "ByteDance UI-TARS MCP servers on npm: mcp-http-server 1.2.4, @agent-infra/mcp-server-commands 1.2.29 and the @agent-infra filesystem server 1.2.29 (also GHSA-h392-jwjc-v348 DNS rebinding)",
+   "ByteDance",
+   10.0,
    1,
-   "Exploited zero-day, no patch yet: PaperCut reports targeted exploitation of internet-facing servers; fixed builds 26.0.8 and 25.0.15 are scheduled for Tuesday 29 Dec (28 Dec 23:00 UTC)",
-   "Find every PaperCut NG/MF server and block all internet access to it now; hunt for rogue admin accounts, unfamiliar plugin files, config changes, tampered logs and odd outbound connections; rebuild from clean backups if compromised; upgrade 24.x and older; apply 26.0.8/25.0.15 as soon as they ship",
-   "Attackers chain several flaws, using AI-built multi-step attacks, against PaperCut servers reachable from the internet; print servers often run with high privileges on Windows and sit next to Active Directory. No CVEs or CVSS have been published, and PaperCut warns that bots may weaponise the fix within 24-48 hours of release.",
+   "Exploited: listed in VulnCheck's KEV database (reported 29 Dec); fix merged on GitHub but never published to npm, and the project was archived on 9 Nov, so no fixed package exists; not in CISA KEV as of this check",
+   "Search developer machines, CI runners and AI agent hosts for these packages (npm ls, lockfiles) and remove them; if one must stay, build from patched source and bind it with --host 127.0.0.1; look for unexpected child processes of the server and rotate secrets on any host where it listened on a network interface",
+   "In HTTP mode these MCP servers listen on every interface with no login, so anyone who can reach the port can run commands as the user running it; a separate DNS rebinding flaw lets a malicious web page reach a localhost-only copy. Exposure for us is limited to developers or teams experimenting with AI agents, but such hosts often hold cloud and source-code tokens.",
    [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+    ],
+    [
+     "VulnCheck advisory",
+     "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution"
+    ],
+    [
+     "Pluto Security",
+     "https://pluto.security/blog/cvss-10-in-bytedance/"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "PaperCut NG/MF 29 Dec bulletin: CVE-2026-160619, CVE-2026-160620 and five more",
+   "PaperCut NG and MF (Windows, Linux, macOS) before 26.0.8 and before 25.0.15; 24.x and older get no fix",
+   "PaperCut",
+   9.2,
+   1,
+   "Exploited; patch released: PaperCut shipped 26.0.8 and 25.0.15 at about 28 Dec 23:00 UTC and published seven CVEs (two rated 9.2 in CVSS 4.0); the bulletin says attackers chained up to four flaws to reach code execution",
+   "Install 26.0.8 (or 25.0.15) on every NG/MF application server this morning; move 24.x and older to 26.0.8; keep servers off the internet until upgraded; then hunt for rogue admin accounts, odd usernames that resemble admins, unfamiliar files and config changes, and rebuild from clean backups if compromised",
+   "An unauthenticated network attacker who can write a crafted file can get code execution with the application server's privileges (CVE-2026-160619), and a Unicode username trick lets a newly registered user inherit an administrator's rights (CVE-2026-160620). Now that the fix is public, PaperCut expects it to be reverse-engineered within a day or two, and upgrading does not remove accounts or files an attacker already planted.",
+   [
+    [
+     "PaperCut security bulletin (29 Dec)",
+     "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+    ],
+    [
+     "CVE record CVE-2026-160619",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-160619"
+    ],
+    [
+     "CVE record CVE-2026-160620",
+     "https://cveawg.mitre.org/api/cve/CVE-2026-160620"
+    ],
+    [
+     "DEV Community (CVE table)",
+     "https://dev.to/dohyeontech/papercuts-seven-cve-patch-up-to-four-flaws-chained-to-rce-in-2608-and-25015-5pm"
+    ],
     [
      "BleepingComputer",
      "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
-    ],
-    [
-     "PaperCut advance notice",
-     "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
-    ],
-    [
-     "Security Affairs",
-     "https://securityaffairs.com/206388/security/papercut-warns-of-exploit-chains-targeting-internet-exposed-servers.html"
-    ],
-    [
-     "SecurityWeek",
-     "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/"
     ]
    ]
   ],
@@ -777,6 +878,73 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "CVE-2026-90436",
+   "Citrix Endpoint Management - XenMobile Server (on-premises) before 10.15 Rolling Patch 15 and before 10.16 Rolling Patch 10 (Apache Axis 1.4 component)",
+   "Citrix (Cloud Software Group)",
+   null,
+   1,
+   "Exploited: Citrix advisory CTX697472 (28 Dec) reports exploits against unmitigated XenMobile servers; fixed in 10.15 RP15 Hotfix and 10.16 RP10 Hotfix; NetScaler WAF signatures available; no CVSS published (rated Critical)",
+   "Install 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix on every XenMobile server today, apply the new NetScaler WAF signatures in front of it, then check the server for compromise and rotate the AD/LDAP service account and any Entra ID credentials it stores",
+   "An unauthenticated attacker can send a crafted SOAP fault that the Apache Axis library deserializes unsafely, which lets them instantiate classes on the server remotely. An MDM server holds directory service accounts, device policies with Wi-Fi/VPN secrets and push certificates, so a takeover exposes identity credentials and every enrolled phone.",
+   [
+    [
+     "Citrix CTX697472",
+     "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+    ],
+    [
+     "Cyber Security News",
+     "https://cybersecuritynews.com/citrix-cloud-breach/"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "Halo2Shell (HaloPSA, no CVE)",
+   "HaloPSA (Halo service desk / PSA), self-hosted instances before 2.250.115 (stable) and 2.264.9 (beta)",
+   "Halo",
+   null,
+   1,
+   "Exploited: Halo confirms limited exploitation of unpatched self-hosted servers (at least one organisation as of 28 Dec); fixed in 2.250.115 (stable) and 2.264.9 (beta); hosted instances patched; no CVE assigned",
+   "Back up the database and keep logs, then upgrade self-hosted HaloPSA to 2.250.115 or 2.264.9 today (or keep it offline); run Halo's IoC checks even after patching (IIS log patterns, new admin API keys, admin password resets, new Windows accounts or scheduled tasks, outbound TCP 4444); make sure Halo's SQL account is not sysadmin and xp_cmdshell is off; rotate credentials stored in the PSA",
+   "Without signing in, an attacker can create an admin API key, reset the admin password and run commands on the Windows server, up to SYSTEM. Public exploit code is in use, and a PSA holds credentials and remote-access links to every managed customer, so a compromise spreads to MSP-managed environments; patching does not remove keys or accounts already planted.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+    ],
+    [
+     "Huntress",
+     "https://www.huntress.com/blog/halo2shell-halopsa"
+    ],
+    [
+     "The Hacker News (27 Dec)",
+     "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+    ]
+   ]
+  ],
+  [
+   "P0",
+   "mailcow SOGo file read (no CVE yet; fixed in mailcow 2026-12b)",
+   "mailcow-dockerized mail server, releases up to 2026-12a with SOGo enabled (the default); fixed in 2026-12b (sogo-mailcow 5.12.14-2)",
+   "mailcow / Alinto (SOGo)",
+   null,
+   1,
+   "Exploited: mailcow says it has reports of attacks (release notes of 28 Dec); upstream SOGo has not shipped the fix in a release, so only mailcow 2026-12b carries it",
+   "Run ./update.sh to reach 2026-12b today (earlier December updates lack the fix); if DOVECOT_MASTER_PASS was set by hand, change it afterwards; if you cannot update, set SKIP_SOGO=y or add the nginx block rules from the release notes; check for other self-hosted SOGo installs",
+   "Anyone on the network, with no login, can read files inside the SOGo container, which can expose the internal Dovecot master credential and with it every mailbox on the server. The SOGo version string is the same in vulnerable and fixed builds, so a version check will not show whether you are patched.",
+   [
+    [
+     "mailcow release notes 2026-12b",
+     "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
     ]
    ]
   ],
@@ -1695,6 +1863,27 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "Citrix Endpoint Management cloud breach (24 Dec)",
+   "Citrix Endpoint Management (CEM) cloud service",
+   "Citrix (Cloud Software Group)",
+   null,
+   1,
+   "Breach via CVE-2026-90436 reported 29 Dec; Citrix says it rebuilt the service and rotated keys it manages. Sources differ: Cyber Security News says customers must rotate credentials they configured, while CTX697472 says Citrix-managed cloud customers need no action",
+   "If you use CEM cloud, treat credentials stored in it as exposed: reset the AD/LDAP and Entra ID accounts CEM uses, replace API keys, Apple VPP/DEP tokens and APNs certificates, change Wi-Fi/VPN passwords pushed in policies, review enrolled devices since 24 Dec, and warn users about targeted phishing",
+   "According to Cyber Security News, the attacker took one cloud server without signing in and reached customer databases, backups and service credentials, so directory and Entra service accounts configured in CEM could be used against your tenant. Citrix's own advisory says cloud customers need no action, so confirm with Citrix whether your tenant was notified.",
+   [
+    [
+     "Cyber Security News",
+     "https://cybersecuritynews.com/citrix-cloud-breach/"
+    ],
+    [
+     "Citrix CTX697472",
+     "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
     ]
    ]
   ],
@@ -3381,23 +3570,6 @@
   ],
   [
    "P1",
-   "Halo2Shell (HaloPSA, no CVE)",
-   "HaloPSA (Halo service desk / PSA), self-hosted and hosted; tested on 2.250.112",
-   "Halo",
-   null,
-   0,
-   "Public exploit chain since 27 Dec 20:35 UTC; hosted platform taken offline 27 Dec 22:37 UTC while fixes roll out; no fixed self-hosted version named; no attacks reported",
-   "If you run self-hosted HaloPSA, block POST to /api/tickets and /api/kbarticle/vote at the WAF or take it offline; look for unfamiliar admin API applications, unexpected admin password resets, odd attachment files and child processes of wkhtmltoimage; preserve logs and rotate credentials stored in it",
-   "An unauthenticated SQL lookup lets an attacker create an admin API app and then run code, up to SYSTEM in testing. Working code is public, and a PSA holds credentials and remote-access links to every managed customer, so MSP-managed environments are exposed too.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
-    ]
-   ]
-  ],
-  [
-   "P1",
    "GHSA-qpc4-4j9q-wc9g (Cacti, no CVE yet)",
    "Cacti 1.2.0 to 1.2.31 behind nginx passing PHP to PHP-FPM without a file-existence check",
    "Cacti",
@@ -3454,6 +3626,27 @@
      "https://nvd.nist.gov/vuln/detail/CVE-2026-42271"
     ]
    ]
+  ],
+  [
+   "P2",
+   "Ansible Galaxy compromise (no CVE)",
+   "Ansible Galaxy public collection registry (galaxy.ansible.com) and self-hosted galaxy-importer",
+   "Red Hat / Ansible community",
+   null,
+   1,
+   "Breach disclosed 28-29 Dec; Galaxy offline; attack code ran on Galaxy's servers from 7 Dec; no confirmed token theft published yet",
+   "Revoke the 'Ansible Galaxy' OAuth app in GitHub settings, rotate Galaxy publishing tokens, list collections pulled by hosts and CI since 7 Dec and verify them against upstream git tags; self-hosted importers: set run_ansible_doc = False",
+   "Malicious uploads ran code on Galaxy's import worker and tried to read users' GitHub OAuth tokens and cloud credentials, so linked GitHub accounts and any collection versions published since 7 Dec cannot be fully trusted until republished. Risk for us is mainly automation pipelines that pull from Galaxy.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+    ],
+    [
+     "StepSecurity",
+     "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -3507,7 +3700,8 @@
    "<b>Legacy BIOS boot is going away.</b> Future Windows 11 releases, probably from 27H2, and Windows Server 2028 will start only on UEFI, per SecurityOnline, which cites Microsoft KB5143468. Existing releases are not affected. Generation 1 Hyper-V machines cannot move to those Windows 11 builds, so list them now.",
    "<b>Classic Outlook stays until at least 2035.</b> Microsoft has extended support from 2029 and dropped the automatic move to new Outlook planned for March 2027, per Windows Latest and SecurityOnline. Nothing to install: review any migration plan built around the March date, and keep classic Outlook in the patch scope for longer.",
    "<b>Azure outage of 13-14 December explained.</b> Microsoft says its own internal security scan hit a dormant Host Agent bug, so storage servers were taken offline and 26 services, including Key Vault, AKS and VMs, were disrupted for about 18.5 hours. No malicious activity was found; a permanent fix is planned for April 2027.",
-   "<b>Office Online Server ends on 31 December.</b> After that date Microsoft ships no more fixes. Its guidance of 15 December: install the 10 December IIS out-of-band fix and the 8 December .NET fix on every OOS server (DR and test included), remove internet exposure, and move to Microsoft 365 or desktop Office."
+   "<b>Office Online Server ends on 31 December.</b> After that date Microsoft ships no more fixes. Its guidance of 15 December: install the 10 December IIS out-of-band fix and the 8 December .NET fix on every OOS server (DR and test included), remove internet exposure, and move to Microsoft 365 or desktop Office.",
+   "<b>Teams: custom blocked-file list.</b> Admins can now replace Microsoft's default list of weaponizable file extensions in Teams chats (Messaging settings > Messaging safety, or Set-CsTeamsMessagingConfiguration, 1-250 extensions); a custom list stops Microsoft's automatic updates to it, so keep the default unless you need to add types."
   ]
  },
  "stories": [
@@ -3518,6 +3712,12 @@
    "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
   ],
   [
+   "Mail server",
+   "Exploited SOGo flaw in mailcow exposes every mailbox",
+   "mailcow reports attacks on a SOGo bug that lets unauthenticated users read container files, including the credential that opens all mailboxes; update to 2026-12b and rotate a hand-set Dovecot master password.",
+   "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b"
+  ],
+  [
    "Identity",
    "Click (ClickDimensions) goes offline after app-secret abuse in 18 tenants",
    "Huntress saw stolen Click app secrets used to get Graph, Dataverse and Azure tokens without any user sign-in; in one tenant the attacker added six new secrets to three apps.",
@@ -3525,9 +3725,9 @@
   ],
   [
    "Zero-day",
-   "PaperCut NG/MF servers hit by AI-assisted zero-day chains",
-   "PaperCut reports targeted attacks on internet-facing print servers with no patch until 28 December and warns the fix may be weaponised within a day or two of release; 24.x and older will not be fixed.",
-   "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+   "PaperCut ships fixes for NG/MF flaws used in AI-assisted attack chains",
+   "PaperCut released 26.0.8 and 25.0.15 overnight on 29 December with seven CVEs; attackers had chained up to four of them to run code on internet-facing servers.",
+   "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
   ],
   [
    "Identity",
@@ -3564,12 +3764,6 @@
    "W3C breached through its public HTML validator",
    "An attacker used a critical flaw in the Nu HTML Checker to reach W3C's network and steal credentials, databases and source code; all account passwords were reset.",
    "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
-  ],
-  [
-   "Linux",
-   "Public remote-root proof of concept for the Linux TCP stack",
-   "A researcher chained two TCP bugs, so far tracked only by kernel commit hashes, into remote root on a test Debian kernel; no CVE or fixed versions are named yet, so watch distribution advisories.",
-   "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html"
   ]
  ],
  "steps": [
@@ -4762,9 +4956,177 @@
   [
    "The Hacker News: LiteLLM master key stolen after React2Shell",
    "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+  ],
+  [
+   "PaperCut security bulletin (29 Dec)",
+   "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+  ],
+  [
+   "CVE record CVE-2026-160619",
+   "https://cveawg.mitre.org/api/cve/CVE-2026-160619"
+  ],
+  [
+   "CVE record CVE-2026-160620",
+   "https://cveawg.mitre.org/api/cve/CVE-2026-160620"
+  ],
+  [
+   "DEV Community (CVE table)",
+   "https://dev.to/dohyeontech/papercuts-seven-cve-patch-up-to-four-flaws-chained-to-rce-in-2608-and-25015-5pm"
+  ],
+  [
+   "Citrix CTX697472",
+   "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+  ],
+  [
+   "Cyber Security News: Citrix cloud breach",
+   "https://cybersecuritynews.com/citrix-cloud-breach/"
+  ],
+  [
+   "The Hacker News: Halo confirms Halo2Shell exploitation",
+   "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+  ],
+  [
+   "Huntress: Halo2Shell",
+   "https://www.huntress.com/blog/halo2shell-halopsa"
+  ],
+  [
+   "Cyber Security News: Teams weaponizable file protection",
+   "https://cybersecuritynews.com/microsoft-teams-weaponizable-file-protection"
+  ],
+  [
+   "mailcow-dockerized release 2026-12b",
+   "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b"
+  ],
+  [
+   "The Hacker News: Ansible Galaxy breach",
+   "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+  ],
+  [
+   "The Hacker News: ByteDance UI-TARS CVE-2026-81735 exploited",
+   "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+   "A missing-authentication flaw in ByteDance's UI-TARS MCP servers is exploited per VulnCheck, and the npm packages still ship without the fix.",
+   "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+   "mailcow says a SOGo bug letting unauthenticated users read container files, and from there reach every mailbox, is being exploited, and ships the fix in 2026-12b.",
+   "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "Hackers Breached Ansible Galaxy and Planted Code Targeting Users' GitHub OAuth Tokens",
+   "Attackers uploaded collections that ran on Ansible Galaxy's import servers to harvest credentials, including GitHub OAuth tokens; Galaxy is offline while Red Hat investigates.",
+   "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+   "Citrix confirms an attacker copied customer data from its Endpoint Management cloud and tells every customer to rotate credentials stored in the service.",
+   "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+   "PaperCut fixes seven flaws, two of them critical, after attackers chained several to run code on internet-facing NG and MF servers.",
+   "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+   "Lantern's direct Android APKs are still signed with a key exposed in its December breach, though no misuse has been reported.",
+   "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+   "Halo says a few unpatched self-hosted HaloPSA servers were attacked through Halo2Shell and lists fixed builds plus indicators to check even after patching.",
+   "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "Cyber Security News",
+   "Hackers Breach Citrix Cloud, Steal Customer Data and Expose Access Credentials",
+   "An attacker used an Apache Axis flaw to break into the Citrix Endpoint Management cloud on 24 Dec and copy customer data and stored service credentials.",
+   "https://cybersecuritynews.com/citrix-cloud-breach/"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "Cyber Security News",
+   "Microsoft Teams Expands Weaponizable File Protection to Block Dangerous Files in Workplace Chats",
+   "Teams admins can now define their own list of blocked file extensions for chats instead of using only Microsoft's default list.",
+   "https://cybersecuritynews.com/microsoft-teams-weaponizable-file-protection"
+  ],
+  [
+   "2026-12-28",
+   "research",
+   "Citrix",
+   "Citrix Security Advisory for Impact of CVE-2026-90436 on Citrix Endpoint Management - XenMobile Server",
+   "Citrix reports exploitation of an Apache Axis deserialization flaw on unmitigated XenMobile servers and lists the hotfix releases that fix it.",
+   "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+  ],
+  [
+   "2026-12-27",
+   "research",
+   "Huntress",
+   "Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers",
+   "Huntress explains how the public Halo2Shell exploit takes over self-hosted HaloPSA and why MSP customers downstream are at risk.",
+   "https://www.huntress.com/blog/halo2shell-halopsa"
+  ],
+  [
+   "2026-12-28",
+   "research",
+   "Unit 42",
+   "Abuse With RMMs: The Needle in a Haystack",
+   "Unit 42 describes how attackers misuse legitimate remote management tools such as ScreenConnect and AnyDesk and how to hunt for it.",
+   "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "SC Media",
+   "Mistral AI's vibe coding and productivity tools hacked",
+   "A breach at Mistral AI may have exposed customer source code, files and AI session histories from Vibe sandboxes.",
+   "https://www.scworld.com/news/mistral-ais-vibe-coding-and-productivity-tools-hacked"
+  ],
+  [
+   "2026-12-29",
+   "research",
+   "PaperCut",
+   "PaperCut NG/MF Security Bulletin (29 Dec 2026)",
+   "PaperCut's bulletin for 26.0.8 and 25.0.15 fixes seven CVEs, including a deserialization flaw leading to code execution and a Unicode username privilege escalation, both used in exploit chains against internet-facing servers.",
+   "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+  ],
+  [
+   "2026-12-28",
+   "pl",
+   "Kapitan Hack",
+   "Po ConnectWise przyszedł czas na Ivanti. Kolejny atak na zaufane aplikacje w Microsoft Entra ID",
+   "Kapitan Hack explains how stolen Ivanti integration credentials gave attackers access to Microsoft 365 tenants and why changes in Entra ID alone will not fully contain the damage.",
+   "https://kapitanhack.pl/po-connectwise-przyszedl-czas-na-ivanti-kolejny-atak-na-zaufane-aplikacje-w-microsoft-entra-id/"
+  ],
   [
    "2026-12-21",
    "pl",
@@ -6779,7 +7141,7 @@
    "Poland",
    "Sekurak",
    "https://sekurak.pl/",
-   "Newest post 28 Dec"
+   "Newest post 28 Dec (stored copy)"
   ],
   [
    "Poland",
@@ -6791,7 +7153,7 @@
    "Poland",
    "Kapitan Hack",
    "https://kapitanhack.pl/",
-   "Newest post 23 Dec"
+   "Newest post 28 Dec"
   ],
   [
    "Poland",
@@ -6803,7 +7165,7 @@
    "Poland",
    "CERT Polska",
    "https://cert.pl/",
-   "Not re-read this run (newest post seen 16 Dec)"
+   "Read OK; newest post 16 Dec"
   ],
   [
    "Research",
@@ -6815,7 +7177,7 @@
    "Research",
    "Google Project Zero",
    "https://projectzero.google/",
-   "Not re-read this run; newest post 18 Dec"
+   "Newest post 18 Dec"
   ],
   [
    "Research",
@@ -6839,37 +7201,37 @@
    "Research",
    "Palo Alto Unit 42",
    "https://unit42.paloaltonetworks.com/",
-   "Newest post 23 Dec"
+   "Newest post 28 Dec"
   ],
   [
    "Research",
    "Check Point Research",
    "https://research.checkpoint.com/",
-   "Not re-read this run; newest post 9 Dec"
+   "Newest post 9 Dec"
   ],
   [
    "Research",
    "Kaspersky Securelist",
    "https://securelist.com/",
-   "Listing has no dates"
+   "Not re-read this run; listing has no dates"
   ],
   [
    "Research",
    "ESET Research",
    "https://www.eset.com/blog/en/research/",
-   "Not re-read this run; newest post 17 Dec"
+   "Newest post 17 Dec"
   ],
   [
    "Research",
    "Huntress",
    "https://www.huntress.com/blog",
-   "Newest post 23 Dec"
+   "Newest post 27 Dec"
   ],
   [
    "Research",
    "watchTowr Labs",
    "https://labs.watchtowr.com/",
-   "Not re-read this run; newest post 5 Nov"
+   "Newest post 5 Nov"
   ],
   [
    "Research",
@@ -6893,7 +7255,7 @@
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Feed copy stale (October); homepage newest item 28 Dec"
+   "Feed copy stale (October); article of 29 Dec found by search"
   ],
   [
    "News",
@@ -6905,7 +7267,7 @@
    "News",
    "Dark Reading",
    "https://www.darkreading.com/",
-   "Newest item 24 Dec"
+   "Newest item 23 Dec"
   ],
   [
    "News",
@@ -6947,13 +7309,13 @@
    "News",
    "CyberScoop",
    "https://cyberscoop.com/",
-   "Listing has no dates; nothing new found"
+   "Not re-read this run; listing has no dates"
   ],
   [
    "News",
    "SC Media",
    "https://www.scworld.com/",
-   "Not re-read this run"
+   "Newest item 28 Dec"
   ],
   [
    "News",
@@ -6971,7 +7333,7 @@
    "News",
    "Risky Bulletin",
    "https://news.risky.biz/",
-   "Not re-read this run; newest post 23 Dec"
+   "Newest post 23 Dec"
   ],
   [
    "News",
@@ -6983,7 +7345,7 @@
    "News",
    "CyberBrief (daily)",
    "https://daily.cyberbrief.news/",
-   "Archive page did not render (loads by script)"
+   "Not read this run (page loads by script)"
   ],
   [
    "Official",
@@ -7025,7 +7387,7 @@
    "Official",
    "FBI IC3 public service announcements",
    "https://www.ic3.gov/PSA",
-   "Not re-read this run (newest PSA seen 17 Dec)"
+   "Newest PSA 17 Dec"
   ],
   [
    "Official",

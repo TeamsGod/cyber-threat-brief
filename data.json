@@ -1,15 +1,15 @@
 {
  "date": "2026-12-29",
- "generated": "Tuesday 29 December 2026, 12:05 CET",
- "headline": "Install PaperCut NG/MF 26.0.8 or 25.0.15 on every print server and patch self-hosted HaloPSA (2.250.115) and XenMobile Server (10.15 RP15 / 10.16 RP10 Hotfix), all exploited, this morning, and rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions)",
- "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. PaperCut shipped NG/MF 26.0.8 and 25.0.15 overnight for exploited flaws, Halo confirms Halo2Shell attacks on self-hosted HaloPSA, and Citrix reports exploitation of XenMobile Server (CVE-2026-90436), the same flaw reportedly used to breach its Endpoint Management cloud. No new CISA KEV additions or Microsoft advisories since 23 December; the next KEV deadline is tomorrow, 30 December, and Office Online Server leaves support on 31 December. Self-hosted mailcow servers also need the 2026-12b update today: mailcow reports attacks on a SOGo bug that exposes every mailbox without a login.",
+ "generated": "Tuesday 29 December 2026, 20:05 CET",
+ "headline": "Install PaperCut NG/MF 26.0.8 or 25.0.15 on every print server and patch self-hosted HaloPSA (2.250.115) and XenMobile Server (10.15 RP15 / 10.16 RP10 Hotfix), all exploited, this morning, and rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions), and upgrade any SonicWall SMA 1000 to 12.4.3-04052 and Rocket Terminal Emulator Web to 10.3.1.5 (both on CISA KEV, due 31 Dec)",
+ "lede": "Attackers are still using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph and to plant their own secrets on other apps. PaperCut shipped NG/MF 26.0.8 and 25.0.15 overnight for exploited flaws, Halo confirms Halo2Shell attacks on self-hosted HaloPSA, and Citrix reports exploitation of XenMobile Server (CVE-2026-90436), the same flaw reportedly used to breach its Endpoint Management cloud. CISA added SonicWall SMA 1000 CVE-2026-152654, Rocket Terminal Emulator Web CVE-2026-155261 and a third Movable Type flaw (CVE-2026-139968) to KEV on 28 December (deadline 31 December); the next KEV deadline is tomorrow, 30 December, and Office Online Server leaves support on 31 December. Self-hosted mailcow servers also need the 2026-12b update today: mailcow reports attacks on a SOGo bug that exposes every mailbox without a login.",
  "figs": [
   [
-   "45",
+   "47",
    "patch-today items"
   ],
   [
-   "68",
+   "70",
    "queue entries marked exploited"
   ],
   [
@@ -537,7 +537,7 @@
   [
    "Dec 29",
    "d",
-   "TODAY: 06:05 full rescan of all monitored sources found no new CISA KEV additions since 23 December and no new Microsoft advisory or out-of-band update; new since the last check are Halo's confirmation that Halo2Shell is exploited and Citrix's XenMobile advisory (both below). The 12:05 check of CISA, CERT-EU, Microsoft and the main news and Polish feeds found nothing new.",
+   "TODAY: 06:05 full rescan of all monitored sources found no new CISA KEV additions since 23 December and no new Microsoft advisory or out-of-band update; new since the last check are Halo's confirmation that Halo2Shell is exploited and Citrix's XenMobile advisory (both below). The 12:05 and 19:05 checks of CISA, CERT-EU, Microsoft and the main news and Polish feeds found nothing new.",
    "Patch-today list changes for PaperCut only: it now has a fix to install. Keep hunting for attacker-added secrets on Entra apps linked to Ivanti cloud ITSM and Click.",
    [
     [
@@ -615,6 +615,70 @@
     [
      "VulnCheck advisory",
      "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution"
+    ]
+   ]
+  ],
+  [
+   "Dec 28",
+   "x",
+   "CISA added the SonicWall SMA 1000 management API authentication bypass (CVE-2026-152654) to KEV, saying it is exploited; SonicWall still calls exploitation unconfirmed.",
+   "No login is needed to read the gateway configuration and, where SSH is reachable, take over the appliance; a P0 for anyone running SMA 1000.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
+    ]
+   ]
+  ],
+  [
+   "Dec 31",
+   "d",
+   "CISA KEV deadline for SonicWall SMA 1000 CVE-2026-152654, Rocket Terminal Emulator Web CVE-2026-155261 and Movable Type CVE-2026-139968.",
+   "Federal deadline in two days; treat it as ours if we have SMA 1000 appliances.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
+    ],
+    [
+     "The Hacker News (KEV 28 Dec)",
+     "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 29",
+   "d",
+   "TODAY: 13:05 check found that CISA added SonicWall SMA 1000 CVE-2026-152654 to KEV on 28 December (earlier checks missed it), plus a Defender for Endpoint web-protection gap on iOS 27 and Citrix disclosing its Endpoint Management cloud breach with a call to rotate credentials.",
+   "SonicWall moves to patch-today; iPhone users with Connectivity Assist on can reach sites Defender reports as blocked.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
+    ],
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/"
+    ],
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
+    ]
+   ]
+  ],
+  [
+   "Dec 29",
+   "x",
+   "TODAY: 14:05 check found CISA's 28 December KEV batch also included Rocket Terminal Emulator Web CVE-2026-155261 and Movable Type CVE-2026-139968 (both due 31 December); Laravel Livewire fixed a critical no-login code execution flaw and the BunkerBuster Linux IPv6 firewall bypass (CVE-2026-157642) was disclosed. No new Microsoft advisories.",
+   "Anyone running Rocket's RTE Web for mainframe access must patch and rotate stored mainframe credentials before 31 December; Linux servers that rely only on host firewalls for IPv6 need perimeter filtering until distro kernels ship.",
+   [
+    [
+     "The Hacker News (KEV 28 Dec)",
+     "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+    ],
+    [
+     "The Hacker News (BunkerBuster)",
+     "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
     ]
    ]
   ]
@@ -1731,10 +1795,14 @@
    "Six Apart",
    9.8,
    1,
-   "CVE-2026-125615 and CVE-2026-144980 added to CISA KEV as exploited on 23 Dec, federal deadline passed 26 Dec; on 24 Dec Six Apart said a third flaw, CVE-2026-139968 (Perl code injection, CVSS 9.3, fixed in the 22 Dec builds), is also exploited, not yet in KEV per SecurityWeek. Sources disagree on the CVSS of CVE-2026-125615 (9.8 per Tech Insider, 9.3 per SecurityWeek) and on whether exploit code is public",
+   "All three now in CISA KEV: CVE-2026-125615 and CVE-2026-144980 added 23 Dec (deadline passed 26 Dec), CVE-2026-139968 (Perl code injection, CVSS 9.3, fixed in the 22 Dec builds) added 28 Dec with a 31 Dec deadline. Sources disagree on the CVSS of CVE-2026-125615 (9.8 per Tech Insider, 9.3 per SecurityWeek) and on whether exploit code is public",
    "Inventory any Movable Type or PowerCMS site (often Japanese-market CMS), update straight to the 22 Dec builds (9.3.3, 9.0.13, 8.8.9, Premium 2.21), which fix all three flaws, move end-of-life installs to a supported line, block or remove mt-wizard.cgi on live sites, and check web logs for requests to mt-wizard.cgi and unexpected child processes of the web server",
    "CVE-2026-125615 and CVE-2026-139968 each let an attacker with no account run commands or Perl code on the web server with crafted requests; CVE-2026-144980 leaks data through the Data API without login. Sites patched only to the 1 Dec builds are still open to the third flaw. Low exposure for us unless a marketing or regional site runs Movable Type, but a hit means full web-server takeover.",
    [
+    [
+     "The Hacker News (KEV 28 Dec)",
+     "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+    ],
     [
      "SecurityWeek",
      "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
@@ -1850,6 +1918,39 @@
    ]
   ],
   [
+   "P0",
+   "CVE-2026-152654",
+   "SonicWall SMA 1000 (6210, 7210, 8200v) firmware 12.4.3-03670 and older",
+   "SonicWall",
+   9.8,
+   1,
+   "Added to CISA KEV on 28 Dec (federal deadline 31 Dec); fix in 12.4.3-04052 or later. SonicWall still says customer exploitation is unconfirmed, CISA lists it as exploited. Shadowserver sees about 400 exposed SMA 1000 instances",
+   "Upgrade SMA 1000 appliances on 12.4.3 or older to 12.4.3-04052 or later today (12.5.x not affected). Until then block internet access to the management interface and inbound SSH, and check for unexpected config exports, unknown authorized_keys entries and root SSH logins",
+   "An authentication bypass in the management API lets an attacker with no login read the appliance configuration and change security settings, and take over the operating system where SSH is reachable. SMA 1000 is a remote-access gateway, so a stolen configuration can expose VPN users and secrets; relevant only if we run these appliances.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+    ],
+    [
+     "The Hacker News (KEV 28 Dec)",
+     "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+    ],
+    [
+     "SonicWall PSIRT",
+     "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+    ],
+    [
+     "Risky Bulletin",
+     "https://news.risky.biz/risky-bulletin-your-fancy-keyboard-may-get-you-pwned/"
+    ]
+   ]
+  ],
+  [
    "P1",
    "CVE-2026-126983",
    "Windows SMB signing (AES-GMAC with SMB Multichannel): Windows 11 23H2-26H2, Windows Server 2022 and 2025",
@@ -1884,6 +1985,10 @@
     [
      "Citrix CTX697472",
      "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+    ],
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/"
     ]
    ]
   ],
@@ -2099,31 +2204,6 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
-    ]
-   ]
-  ],
-  [
-   "P1",
-   "CVE-2026-152654",
-   "SonicWall SMA 1000 (6210, 7210, 8200v) firmware 12.4.3-03670 and older",
-   "SonicWall",
-   9.8,
-   0,
-   "Patched in 12.4.3-04052; SonicWall reports suspected exploitation attempts but no confirmed compromise of customers (Dec 18); not in KEV. Risky Bulletin calls it a zero-day, while SonicWall speaks only of suspected attempts",
-   "Upgrade SMA 1000 appliances on the 12.4.3 branch to 12.4.3-04052 or later (12.5.x is not affected). Until then restrict the management interface and SSH to admin networks, and check for unexpected config exports, unknown authorized_keys entries and root SSH logins",
-   "An authentication bypass in the management API lets an attacker with no login read the appliance configuration and change security settings, and take over the operating system where SSH is reachable. SMA 1000 is a remote-access gateway, so a stolen configuration can expose VPN users and secrets; relevant only if we run these appliances.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
-    ],
-    [
-     "SonicWall PSIRT",
-     "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
-    ],
-    [
-     "Risky Bulletin",
-     "https://news.risky.biz/risky-bulletin-your-fancy-keyboard-may-get-you-pwned/"
     ]
    ]
   ],
@@ -3647,6 +3727,78 @@
      "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
     ]
    ]
+  ],
+  [
+   "P0",
+   "CVE-2026-155261",
+   "Rocket Terminal Emulator Web Edition (RTE Web) before 10.3.1.5; Rocket TE Desktop deployments managed through WDM also affected",
+   "Rocket Software",
+   7.0,
+   1,
+   "Added to CISA KEV on 28 Dec (federal deadline 31 Dec); Rocket reports exploitation; fixed in 10.3.1.5",
+   "Find any RTE Web / WDM server (mainframe 3270/5250 web access), upgrade to 10.3.1.5 today, restrict it to internal users, rotate mainframe credentials saved in RTE Web or WDM sessions even after upgrading, and review its access and network logs for WebSocket connections to unexpected internal hosts",
+   "A missing authentication check lets anyone who can reach RTE Web use it as an open TCP proxy over WebSocket into whatever internal addresses the server can reach, so an internet-exposed instance becomes a door into the internal network and mainframe. Rocket advises credential rotation regardless of patching; relevant only if we run Rocket terminal emulation.",
+   [
+    [
+     "The Hacker News (KEV 28 Dec)",
+     "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+    ],
+    [
+     "cve.report (CVE record)",
+     "https://cve.report/CVE-2026-155261"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "GHSA-cj62-77f8-5j8p (Laravel Livewire, no CVE)",
+   "livewire/livewire PHP package 4.3.2 to 4.4.13 (Laravel apps)",
+   "Livewire",
+   null,
+   0,
+   "Critical; fixed in 4.4.14 on 29 Dec; no workaround; no attacks reported",
+   "Ask app teams to run composer show livewire/livewire on every Laravel app and upgrade to 4.4.14 or later, prioritising internet-facing apps with open registration",
+   "An attacker with no account can run PHP code on the server through any Livewire component that uses pagination, which also covers components behind open sign-up. Production mode is affected, so an exposed Laravel app means full web-server compromise.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "CVE-2026-157642 (BunkerBuster)",
+   "Linux kernel netfilter IPv6 fragment handling, since 3.13; fixed upstream in 6.6.166, 6.12.123, 6.18.69, 7.3.10 and 7.4; RHEL 8-10, Debian 12-13 and many Ubuntu kernels not yet fixed",
+   "Linux kernel",
+   7.6,
+   0,
+   "Publicly disclosed 29 Dec with a demonstration reaching SSH through a blocking rule; no attacks reported; not in KEV; CVSS 7.6 is Red Hat's preliminary score (Red Hat rates impact as instability or DoS rather than bypass)",
+   "On internet-facing Linux hosts that rely on host firewalls (nftables/iptables) for IPv6, install distro kernels as they ship; until then filter IPv6 at the perimeter or cloud security group, or disable IPv6 where unused, and make sure SSH and admin services require keys or MFA regardless of firewall rules",
+   "Fragmented IPv6 packets from the internet can slip past host firewall rules and reach ports that should be blocked, such as SSH, if the attacker's traffic matches some other allowed rule. Perimeter firewalls and cloud security groups are not affected, so the exposure is Linux servers protected only by their own firewall.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+    ]
+   ]
+  ],
+  [
+   "P2",
+   "CVE-2026-137688",
+   "QEMU/KVM hosts using vhost-net (bug introduced in QEMU 5.1.0); Proxmox VE fixed in pve-qemu-kvm 11.1.3-5",
+   "QEMU",
+   8.2,
+   0,
+   "Not exploited; exploit code withheld; Proxmox fixed, Red Hat has no packages yet (workaround: userspace networking for untrusted VMs); upstream fix status unclear",
+   "Update pve-qemu-kvm / QEMU packages on any KVM or Proxmox hosts when available, then fully stop and start each VM (a guest reboot does not load the fix); for untrusted guests apply Red Hat's userspace-networking workaround.",
+   "Someone with admin rights inside a guest VM can corrupt memory in the host's QEMU process and has been shown to run code there, breaking isolation between tenants. Only matters for us on self-run KVM/Proxmox hosts; Hyper-V and Azure are not affected by this flaw.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -3677,6 +3829,7 @@
   "note": "Tallies differ by source: BleepingComputer counts 1,541 flaws and Security Boulevard 1,323 with 102 critical. Bars are to scale.",
   "list": [
    "<b>SMB signing flaw with no patch.</b> CVE-2026-126983 lets someone who intercepts AES-GMAC-signed SMB sessions with Multichannel change files on Windows 11 and Server 2022/2025. Microsoft is still building the fix; meanwhile require SMB encryption, switch signing to AES-CMAC or disable Multichannel on sensitive file servers.",
+   "<b>Defender web protection gap on iPhone.</b> On iOS 27, Apple Connectivity Assist can switch traffic to cellular so phishing and blocked sites still open while Defender for Endpoint reports a block (Message Center MC1603750). No fix date yet: have users turn off Connectivity Assist in Wi-Fi settings, globally and per network.",
    "<b>IIS: verify, do not assume.</b> Three layers are needed: the December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519) and the cumulative update (IIS2Bleed, on the CISA exploited list, deadline passed on 19 December). Remember the less obvious IIS hosts: Exchange, SharePoint, WSUS and Remote Desktop Web. Confirm the reboot and rotate machine keys on anything exposed before patching.",
    "<b>Partner admin access is another way in.</b> Dicker Data's Microsoft CSP environment was used on 19-20 December to create admins in customer tenants via Temporary Access Passes. Review GDAP partner roles and hunt for zz*/zed*/gdapops* accounts and TAP creation since 18 December.",
    "<b>Exchange: new script for key rotation.</b> Microsoft's Exchange team has released Reset-ExchangeAspNetKeys.ps1, because keys stolen through IIS2Bleed keep working after the patch. It was tested only on Subscription Edition RTM and CU1. Exchange 2016 and 2019 are out of support, and the script shows a warning there. Patch first, then rotate.",
@@ -3701,7 +3854,8 @@
    "<b>Classic Outlook stays until at least 2035.</b> Microsoft has extended support from 2029 and dropped the automatic move to new Outlook planned for March 2027, per Windows Latest and SecurityOnline. Nothing to install: review any migration plan built around the March date, and keep classic Outlook in the patch scope for longer.",
    "<b>Azure outage of 13-14 December explained.</b> Microsoft says its own internal security scan hit a dormant Host Agent bug, so storage servers were taken offline and 26 services, including Key Vault, AKS and VMs, were disrupted for about 18.5 hours. No malicious activity was found; a permanent fix is planned for April 2027.",
    "<b>Office Online Server ends on 31 December.</b> After that date Microsoft ships no more fixes. Its guidance of 15 December: install the 10 December IIS out-of-band fix and the 8 December .NET fix on every OOS server (DR and test included), remove internet exposure, and move to Microsoft 365 or desktop Office.",
-   "<b>Teams: custom blocked-file list.</b> Admins can now replace Microsoft's default list of weaponizable file extensions in Teams chats (Messaging settings > Messaging safety, or Set-CsTeamsMessagingConfiguration, 1-250 extensions); a custom list stops Microsoft's automatic updates to it, so keep the default unless you need to add types."
+   "<b>Teams: custom blocked-file list.</b> Admins can now replace Microsoft's default list of weaponizable file extensions in Teams chats (Messaging settings > Messaging safety, or Set-CsTeamsMessagingConfiguration, 1-250 extensions); a custom list stops Microsoft's automatic updates to it, so keep the default unless you need to add types.",
+   "<b>Exchange Online SMTP basic auth</b> will be turned off by default in late January 2027: inventory printers, scanners and scripts that still send mail with basic auth."
   ]
  },
  "stories": [
@@ -5004,9 +5158,201 @@
   [
    "The Hacker News: ByteDance UI-TARS CVE-2026-81735 exploited",
    "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+  ],
+  [
+   "BleepingComputer: CISA confirms SonicWall auth bypass now exploited",
+   "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
+  ],
+  [
+   "BleepingComputer: Microsoft Defender fails to block malicious sites on iPhones",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/"
+  ],
+  [
+   "The Hacker News: CISA warns of SonicWall, Movable Type and Rocket flaws",
+   "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+  ],
+  [
+   "The Hacker News: BunkerBuster Linux kernel flaw",
+   "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
   ]
  ],
  "news": [
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+   "Google says an attacker abused a flaw tied to an employee credential to enter a standalone Gemini testing environment on 24-25 December and copy model code, with no sign of customer or training data access.",
+   "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
+   "A vhost-net use-after-free in QEMU (CVE-2026-137688, preliminary CVSS 8.2 from Red Hat) lets a guest admin reach the host process; Proxmox has patched builds and VMs must be fully stopped and started to pick up the fix.",
+   "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+   "Anthropic pulled a device-fingerprinting module from Claude Desktop that it described as a fraud-prevention test and says it will remove similar code from its mobile apps.",
+   "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "SecurityWeek",
+   "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
+   "Phoenix Contact says a cyberattack stole data, disrupted business and forced some IT systems offline; it sees signs of ransomware preparation, but no group has claimed it.",
+   "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "SecurityWeek",
+   "Red Hat Investigating Ansible Galaxy Hack",
+   "Ansible Galaxy has been offline since 26 December; credentials were rotated and sessions ended, and researchers advise checking every collection downloaded since 7 December.",
+   "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "SecurityWeek",
+   "Citrix Cloud Service Hacked via Known Apache Vulnerability",
+   "The Endpoint Management cloud breach used CVE-2026-90436 in Apache Axis 1.x; customer databases, backups and service secrets were taken, so Citrix advises replacing certificates, API keys, AD/Entra and VPN/Wi-Fi credentials.",
+   "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "BleepingComputer",
+   "Blackboard confirms security breach behind global LMS outage",
+   "Blackboard says a security breach caused the worldwide outage of its learning management platform.",
+   "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "BleepingComputer",
+   "Mistral AI discloses breach, asks users to rotate credentials",
+   "Mistral AI reports a breach of its Vibe sandbox service and asks affected users to rotate any credentials used there.",
+   "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "SecurityWeek",
+   "HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure",
+   "SecurityWeek reports that attackers began exploiting the Halo2Shell flaw in self-hosted HaloPSA a day after it became public.",
+   "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "BleepingComputer",
+   "Academic publishing giant Springer Nature hit by cyberattack",
+   "Springer Nature took some systems and digital platforms offline while it investigates an attack detected on Christmas Eve.",
+   "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "BleepingComputer",
+   "Anthropic removes Claude app system scanner after privacy backlash",
+   "Anthropic disabled a device-fingerprinting module in the Claude desktop app after a researcher described the data it collected.",
+   "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "SecurityWeek",
+   "PaperCut Rolls Out Patches for Exploited Zero-Days",
+   "SecurityWeek reports PaperCut has released fixes for the NG/MF flaws that attackers were already exploiting.",
+   "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "BleepingComputer",
+   "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+   "Halo told self-hosted HaloPSA customers to take servers offline until patched because attackers are exploiting a critical flaw after public exploit code appeared.",
+   "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "BleepingComputer",
+   "Microsoft to disable Exchange Online basic auth by default in January",
+   "Microsoft will switch off SMTP basic authentication for Exchange Online by default in late January 2027, so legacy devices and scripts that send mail need OAuth or another method.",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "BleepingComputer",
+   "Microsoft Teams now lets admins block custom file extensions",
+   "Teams admins can now edit the list of file extensions that Teams treats as dangerous and blocks in chats and channels.",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "BleepingComputer",
+   "Japan suspends some online services after My Number Portal breach",
+   "Japan took some government online services offline after unauthorized access to application systems that may have exposed data on about 300,000 people.",
+   "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type and Rocket Software Flaws",
+   "CISA's 28 December KEV batch covers the SonicWall SMA 1000 auth bypass, a Movable Type Perl code injection and an unauthenticated WebSocket proxy flaw in Rocket's RTE Web, all due 31 December.",
+   "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+   "Livewire 4.4.14 fixes a no-login code execution bug (GHSA-cj62-77f8-5j8p) reachable through any component that uses pagination; no attacks reported.",
+   "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "The Hacker News",
+   "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+   "CVE-2026-157642 lets crafted fragmented IPv6 traffic slip past netfilter rules to blocked ports such as SSH; upstream fixes exist but RHEL, Debian and many Ubuntu kernels are still waiting.",
+   "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "BleepingComputer",
+   "CISA confirms SonicWall auth bypass now exploited in attacks",
+   "CISA put the SMA 1000 management API bypass on its exploited list with a 31 December federal deadline, although SonicWall still says customer exploitation is unconfirmed.",
+   "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "BleepingComputer",
+   "Microsoft Defender fails to block malicious sites on iPhones",
+   "On iOS 27, Apple Connectivity Assist can move traffic to cellular and bypass Defender for Endpoint web protection blocks; Microsoft advises turning the feature off and has no fix date.",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/"
+  ],
+  [
+   "2026-12-29",
+   "news",
+   "BleepingComputer",
+   "Citrix discloses breach, urges customers to rotate credentials",
+   "Citrix says attackers who got into its Endpoint Management cloud service on Christmas Eve stole credentials and API keys, and asks customers to rotate them.",
+   "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
+  ],
   [
    "2026-12-29",
    "news",
@@ -7255,7 +7601,7 @@
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Feed copy stale (October); article of 29 Dec found by search"
+   "Feed served a stale October copy at 15:06; last good read earlier today"
   ],
   [
    "News",

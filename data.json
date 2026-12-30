@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "generated": "Wednesday 30 December 2026, 08:05 CET",
+ "generated": "Wednesday 30 December 2026, 16:06 CET",
  "headline": "Today is the CISA KEV deadline for Grafana CVE-2025-4123 and three older flaws, tomorrow for SonicWall SMA 1000 and Rocket TE Web, and 1 January for GLPI and Nu HTML Checker: finish PaperCut NG/MF, HaloPSA and XenMobile patching, update any GLPI, and rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions)",
  "lede": "The morning rescan found that CISA added four exploited flaws to KEV on 29 December (GLPI GenericObject and core, the Nu HTML Checker flaw behind the W3C breach, and CAREL boss), all due 1 January; there is still no new Microsoft advisory. Attackers keep using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph, while PaperCut NG/MF, self-hosted HaloPSA (now CVE-2026-160777), Citrix XenMobile Server and mailcow SOGo are under attack with fixes available. KEV deadlines fall today (Grafana, Chromium, AEM, Liferay), tomorrow (SonicWall SMA 1000, Rocket TE Web, Movable Type) and on 1 January; Office Online Server leaves support tomorrow.",
  "figs": [
@@ -569,6 +569,46 @@
      "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
     ]
    ]
+  ],
+  [
+   "Dec 30",
+   "x",
+   "TODAY: iVerify reports the P7 iPhone stealer, spread through a DarkSword-derived exploit kit on fake video sites, on thousands of devices in 90+ countries.",
+   "Old, unpatched iPhones can be taken over just by opening a malicious page. Enforcing a current iOS version on managed devices removes most of the exposure.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 30",
+   "p",
+   "TODAY: Ubiquiti bulletin 075 fixes ten UniFi OS flaws (CVE-2026-162355 and -162356 at 9.6, -162357 login bypass at 9.0) in 6.1.13, Express 7 5.2.18 and UniFi OS Server 6.0.27; 15:05 check found no new CISA KEV additions or Microsoft advisories.",
+   "Not exploited yet, but UniFi consoles reachable from untrusted networks should be updated this week; the Microsoft and KEV picture is unchanged.",
+   [
+    [
+     "Ubiquiti Security Advisory Bulletin 075",
+     "https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6"
+    ],
+    [
+     "SecurityOnline",
+     "https://securityonline.info/unifi-os-vulnerabilities-cve-2026-162355/"
+    ]
+   ]
+  ],
+  [
+   "Dec 30",
+   "p",
+   "TODAY: Researchers publish details of glibc CVE-2026-136270, a local root flaw in default installs of most major Linux distributions; upstream fix dates from 8 December.",
+   "Any attacker with a low-privilege shell on an unpatched Linux host can become root, so patch glibc where users or services run untrusted code.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/"
+    ]
+   ]
   ]
  ],
  "queue": [
@@ -594,6 +634,10 @@
     [
      "Pluto Security",
      "https://pluto.security/blog/cvss-10-in-bytedance/"
+    ],
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/"
     ]
    ]
   ],
@@ -1985,6 +2029,10 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+    ],
+    [
+     "BleepingComputer",
+     "https://bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials"
     ]
    ]
   ],
@@ -3770,6 +3818,61 @@
      "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
     ]
    ]
+  ],
+  [
+   "P1",
+   "P7 iPhone stealer (DarkSword-derived exploit kit, no CVE named)",
+   "iPhone / iOS (versions targeted not specified; a second Coruna-linked stealer targets iOS 13.7 to 17.2.1)",
+   "Apple",
+   null,
+   1,
+   "Exploited in the wild (iVerify, reported 30 Dec): thousands of devices infected in late December; source advises updating to iOS 27.3.1 or 18.7.13",
+   "Check Intune / Defender for Endpoint mobile inventory for iPhones below iOS 27.3.1 (18.7.13 on older models) and enforce a minimum OS version through compliance policy; block noncompliant devices from Microsoft 365 with Conditional Access.",
+   "Visiting a booby-trapped website is enough for the exploit kit to install a stealer that takes iCloud Keychain items, notes, messenger images and wallet data. For us this means company iPhones on old iOS could leak saved passwords and tokens used for Microsoft 365.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "CVE-2026-162355, CVE-2026-162356, CVE-2026-162357 (+7, Ubiquiti bulletin 075)",
+   "Ubiquiti UniFi OS: Cloud Keys, Cloud Gateways, Dream Machines/Routers/Wall, Enterprise Firewalls, NVRs and NAS 6.1.12 and earlier (fixed 6.1.13); Express 7 5.2.17 and earlier (fixed 5.2.18); UniFi OS Server 6.0.24 and earlier (fixed 6.0.27)",
+   "Ubiquiti",
+   9.6,
+   0,
+   "Fixed 30 Dec; three flaws rated critical (9.6, 9.6, 9.0); no exploitation or public exploit reported; not in CISA KEV",
+   "Update UniFi consoles, gateways, NVRs and UniFi OS Server to the fixed builds; until then block internet access to the console's management interface and keep guest and untrusted VLANs away from it",
+   "Most of the flaws need a low-privileged UniFi account on the network to leak data or change accounts and settings, but CVE-2026-162357 can bypass login without an account under conditions Ubiquiti does not describe. Relevant to branch offices or sites that run UniFi gear; earlier UniFi OS critical flaws were exploited within weeks of disclosure.",
+   [
+    [
+     "Ubiquiti Security Advisory Bulletin 075",
+     "https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6"
+    ],
+    [
+     "SecurityOnline",
+     "https://securityonline.info/unifi-os-vulnerabilities-cve-2026-162355/"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "CVE-2026-136270 (glib*hit)",
+   "GNU C Library (glibc): default installs of Debian 11-13, Ubuntu Desktop 20.04-26.04, RHEL 8 and 9, Fedora 45, Amazon Linux 2023, openSUSE Leap 15.6, Arch (Alpine/musl and most container images not affected)",
+   "GNU / Linux distributions",
+   null,
+   0,
+   "Patched upstream 8 Dec; no exploitation and no public exploit reported; no CVSS given in coverage",
+   "Apply distribution glibc updates on Linux servers, jump hosts and VDI; prioritise multi-user systems",
+   "A local user who can run standard setuid tools (su, sudo, passwd, umount) can abuse the OUTPUT_CHARSET environment variable to become root. It needs an existing foothold, but turns any low-privilege access on our Linux hosts into full control.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -5169,9 +5272,129 @@
   [
    "Orca Security: mailcow SOGo CVE-2026-160795",
    "https://orca.security/resources/blog/actively-exploited-sogo-flaw-in-mailcow-exposes-every-mailbox-on-the-server-cve-2026-160795/"
+  ],
+  [
+   "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos (The Hacker News)",
+   "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+  ],
+  [
+   "Ubiquiti Security Advisory Bulletin 075",
+   "https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6"
+  ],
+  [
+   "SecurityOnline",
+   "https://securityonline.info/unifi-os-vulnerabilities-cve-2026-162355/"
+  ],
+  [
+   "26-year-old Linux glibc flaw gives hackers root on most distros (BleepingComputer)",
+   "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/"
   ]
  ],
  "news": [
+  [
+   "2026-12-30",
+   "news",
+   "BleepingComputer",
+   "26-year-old Linux glibc flaw gives hackers root on most distros",
+   "Researchers detail CVE-2026-136270, a local glibc flaw that lets users abuse the OUTPUT_CHARSET variable with setuid tools to gain root on many default Linux installs; glibc patched it on 8 December.",
+   "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "BleepingComputer",
+   "Coinbase says Christmas Day hack didn't affect customer funds",
+   "Coinbase says a crypto theft it suffered over Christmas did not touch customer funds.",
+   "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "BleepingComputer",
+   "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+   "Coverage of the BunkerBuster netfilter IPv6 fragment flaw, which can let remote traffic slip past Linux firewall rules on many unpatched distribution kernels.",
+   "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/"
+  ],
+  [
+   "2026-12-30",
+   "pl",
+   "Sekurak",
+   "Wyciek danych użytkowników parkingów w Wieluniu",
+   "The Wieluń municipality says an attack on Paymove, its parking-fee billing provider, exposed data of people who paid for parking.",
+   "https://sekurak.pl/wyciek-danych-uzytkownikow-parkingow-w-wieluniu/"
+  ],
+  [
+   "2026-12-30",
+   "pl",
+   "Sekurak",
+   "Włamanie do infrastruktury Alwaysdata. Atakujący uzyskał dostęp do danych klientów",
+   "French hosting provider Alwaysdata had an intruder inside its infrastructure for about a day, with access to customer data.",
+   "https://sekurak.pl/wlamanie-do-infrastruktury-alwaysdata-atakujacy-uzyskal-dostep-do-danych-klientow/"
+  ],
+  [
+   "2026-12-30",
+   "pl",
+   "Sekurak",
+   "Czy wektorem ataku mogą być pliki konfiguracyjne agentów AI? Kulisy kampanii AI Hulud.",
+   "Researchers describe a wormable Shai-Hulud-style campaign that spreads through AI agent configuration files committed to repositories rather than through poisoned packages.",
+   "https://sekurak.pl/czy-wektorem-ataku-moga-byc-pliki-konfiguracyjne-agentow-ai-kulisy-kampanii-ai-hulud/"
+  ],
+  [
+   "2026-12-30",
+   "pl",
+   "Sekurak",
+   "Uniwersytet Arizony odciął dostęp do części swoich systemów. Trwa dochodzenie w sprawie incydentu",
+   "After an incident on 24 December the University of Arizona temporarily cut access to several systems, including Microsoft 365 and Zoom, while it investigates.",
+   "https://sekurak.pl/uniwersytet-arizony-odcial-dostep-do-czesci-swoich-systemow-trwa-dochodzenie-w-sprawie-incydentu/"
+  ],
+  [
+   "2026-12-29",
+   "pl",
+   "Sekurak",
+   "Niezidentyfikowani atakujący wykradli kod modeli AI od Google (Gemini 4 Hydrogen oraz Gemini 4 Carbon).",
+   "Google says attackers exploited a weakness in an employee credential to reach a test environment and steal production AI model code.",
+   "https://sekurak.pl/niezydentyfikowani-atakujacy-wykradli-kod-modeli-ai-od-google-gemini-4-hydrogen-oraz-gemini-4-carbon/"
+  ],
+  [
+   "2026-12-29",
+   "pl",
+   "Sekurak",
+   "Aplikacja Claude Desktop miała zbierać informacje o sprzęcie, systemie i aktywności niektórych użytkowników",
+   "A user found a telemetry module in Claude Desktop that gathered device and system configuration data during Windows testing.",
+   "https://sekurak.pl/aplikacja-claude-desktop-miala-zbierac-informacje-o-sprzecie-systemie-i-aktywnosci-niektorych-uzytkownikow/"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "SecurityWeek",
+   "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+   "The maximum-severity UI-TARS agent flaw is now under attack, and because the fix never reached npm, packages installed from there stay vulnerable.",
+   "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "BleepingComputer",
+   "Apache Software Foundation discloses breach, resets credentials",
+   "ASF says intruders found on 8 December reached internal systems, credentials and backups after abusing CVE-2026-149407 on a public Apache Syncope demo instance.",
+   "https://bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "SecurityOnline",
+   "UniFi OS Vulnerabilities Fixed, CVE-2026-162355 CVSS 9.6",
+   "Ubiquiti bulletin 075 fixes ten UniFi OS flaws, three rated critical, across Cloud Keys, gateways, Dream Machines, NVRs and UniFi OS Server; no attacks reported yet.",
+   "https://securityonline.info/unifi-os-vulnerabilities-cve-2026-162355/"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "The Hacker News",
+   "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+   "iVerify reports a P7 data stealer, delivered by a DarkSword-derived iOS exploit kit on fake video sites, has hit thousands of iPhones in 90+ countries and hides its server list in logo images.",
+   "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+  ],
   [
    "2026-12-30",
    "news",

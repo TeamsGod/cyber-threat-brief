@@ -1,8 +1,8 @@
 {
  "date": "2026-12-31",
- "generated": "Thursday 31 December 2026, 02:05 CET",
+ "generated": "Thursday 31 December 2026, 09:05 CET",
  "headline": "Today is the CISA deadline for SonicWall SMA 1000, Rocket TE Web and Movable Type, and by 2 January vCenter must be on 8.0 U3n / 9.0.2.0400 / 9.1.2.0100 and PaperCut on 26.0.8: finish those, keep the Exchange OWA mitigation in place and rotate Entra app secrets for Ivanti cloud ITSM and Click",
- "lede": "The overnight full rescan found nothing new since late on 30 December: no new KEV batch, no Microsoft advisory or out-of-band update. The 30 December KEV additions are now confirmed by a second outlet: VMware vCenter CVE-2026-149566 (the November builds are still vulnerable), three Trellix HX flaws and four PaperCut NG/MF flaws, all due 2 January, while stolen SaaS app credentials (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click) are still used to read Microsoft 365 mail through Graph. KEV deadlines fall today (SonicWall SMA 1000, Rocket TE Web, Movable Type), on 1 January (GLPI, Nu HTML Checker, CAREL boss) and on 2 January, and Office Online Server leaves support today.",
+ "lede": "The 06:05 full rescan found nothing new to patch since the previous runs: no new CISA KEV batch, no Microsoft advisory or out-of-band update, and no new CERT-EU advisory. The 30 December KEV additions still stand (VMware vCenter CVE-2026-149566 with the November builds still vulnerable, three Trellix HX flaws and four PaperCut NG/MF flaws, all due 2 January), while stolen SaaS app credentials (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click) are still used to read Microsoft 365 mail through Graph. KEV deadlines fall today (SonicWall SMA 1000, Rocket TE Web, Movable Type), on 1 January (GLPI, Nu HTML Checker, CAREL boss) and on 2 January, and Office Online Server leaves support today.",
  "figs": [
   [
    "53",
@@ -366,7 +366,7 @@
    "Dec 31",
    "d",
    "TODAY: CISA KEV deadline for SonicWall SMA 1000 CVE-2026-152654, Rocket Terminal Emulator Web CVE-2026-155261 and Movable Type CVE-2026-139968.",
-   "Federal deadline tomorrow; treat it as ours if we have SMA 1000 appliances or Rocket TE Web.",
+   "The federal deadline is today; treat it as ours if we have SMA 1000 appliances or Rocket TE Web.",
    [
     [
      "BleepingComputer",
@@ -569,12 +569,16 @@
   [
    "Dec 31",
    "d",
-   "TODAY: 00:05 full rescan of the monitored feeds found no new KEV additions, Microsoft advisories or out-of-band updates since the 23:06 check; the reported 30 December KEV batch (vCenter, Trellix HX, PaperCut) is now also confirmed by IT-Connect.",
-   "Nothing new to patch overnight; the work today is the SonicWall SMA 1000, Rocket TE Web and Movable Type deadline and finishing vCenter and PaperCut before 2 January.",
+   "TODAY: 06:05 full rescan of the monitored feeds found no new KEV additions, Microsoft advisories, out-of-band updates or CERT-EU advisories; new overnight items are incidents (Rhode Island courts, Slovakia government) and a Unit 42 report on fake IT support calls ending in AzCopy data theft.",
+   "Nothing new to patch; the work today is the SonicWall SMA 1000, Rocket TE Web and Movable Type deadline, finishing vCenter and PaperCut before 2 January, and a quick hunt for AzCopy runs on user endpoints.",
    [
     [
-     "IT-Connect",
-     "https://www.it-connect.tech/vmware-vcenter-vulnerability-patched-in-december-is-now-under-active-exploitation-cve-2026-149566/"
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/"
+    ],
+    [
+     "The Record",
+     "https://therecord.media/slovakia-cyberattack-government-office"
     ]
    ]
   ]
@@ -913,6 +917,10 @@
     [
      "The Hacker News (27 Dec)",
      "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+    ],
+    [
+     "The Hacker News (Lupovis, 31 Dec)",
+     "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
     ]
    ]
   ],
@@ -5335,6 +5343,94 @@
  "news": [
   [
    "2026-12-30",
+   "news",
+   "BleepingComputer",
+   "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+   "Unit 42 tracked callers posing as IT support (20 Nov-10 Dec) who got staff to run remote tools and a SynkLoader backdoor, then used Microsoft AzCopy to push about 44 GB of Outlook mailboxes and Office files to Azure storage.",
+   "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "BleepingComputer",
+   "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+   "BleepingComputer covers the NSA confirmation of weaknesses in some elliptic-curve, DSA and Diffie-Hellman setups, the same guidance that pushes faster moves to stronger or post-quantum algorithms.",
+   "https://bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "The Record",
+   "Rhode Island cancels New Year court dates after cyberattack",
+   "Rhode Island courts cancelled hearings around the New Year after a cyber incident hit court systems.",
+   "https://therecord.media/rhode-island-cancels-court-dates-after-incident"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "The Record",
+   "Slovakia confirms cyberattack on government systems",
+   "Slovak authorities confirmed that a government office was hit by a cyberattack; another EU public-sector incident close to home.",
+   "https://therecord.media/slovakia-cyberattack-government-office"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "The Record",
+   "Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand",
+   "Singapore is dealing with a run of cyberattacks, including an HIV treatment provider that disclosed a ransom demand.",
+   "https://therecord.media/singapore-cyberattacks-hiv-ai"
+  ],
+  [
+   "2026-12-30",
+   "pl",
+   "Kapitan Hack",
+   "Zero-day w ServiceNow wykorzystywany w atakach",
+   "Kapitan Hack covers the exploited ServiceNow AI Platform sandbox escape CVE-2026-138442 (CVSS 9.3) that CISA ordered agencies to patch; self-hosted Zurich, Australia, Brazil and Yokohama releases need the fix.",
+   "https://kapitanhack.pl/zero-day-w-servicenow-wykorzystywany-w-atakach/"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "Security Affairs",
+   "P7 iPhone Stealer Hides C2 Servers Inside Nike, Facebook and Telegram Logos",
+   "Security Affairs reports that the P7 iPhone stealer hides its command servers inside brand logo images, which makes network blocking harder.",
+   "https://securityaffairs.com/206879/malware/p7-iphone-stealer-hides-c2-servers-inside-nike-facebook-and-telegram-logos.html"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "Help Net Security",
+   "Companies gave AI agents power they're struggling to take back",
+   "Help Net Security rounds up reports showing firms granted AI agents broad access and now find it hard to scope or revoke.",
+   "https://www.helpnetsecurity.com/2026/12/30/ai-agents-ai-agent-security-controls-reports/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "The Hacker News",
+   "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+   "NSA and CISA say DSA, IKE Diffie-Hellman groups 22-24 and pairing-based elliptic-curve cryptography should be mitigated now, alongside NIST's accelerated schedule that disallows sub-384-bit curves such as P-256 for new signatures after 2027; no attacks on deployed systems are reported.",
+   "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "The Hacker News",
+   "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+   "Zoho says social engineering gave attackers two employee accounts, one used to copy customer contact, contract and billing records (not credentials or app data), so expect convincing invoice and payment-redirection fraud aimed at Zoho customers.",
+   "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "The Hacker News",
+   "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+   "Lupovis saw an AI-driven crew probing HaloPSA's anonymous ticket API from 3 December, weeks before Halo2Shell (CVE-2026-160777) went public, and a second crew chaining HaloPSA, ActiveMQ and PaperCut bugs to drop a Monero miner; it advises hunting ticket text since 1 December and auditing email templates.",
+   "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+  ],
+  [
+   "2026-12-30",
    "research",
    "Unit 42",
    "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
@@ -7147,7 +7243,7 @@
    "Poland",
    "Sekurak",
    "https://sekurak.pl/",
-   ""
+   "Newest post 30 Dec"
   ],
   [
    "Poland",
@@ -7159,13 +7255,13 @@
    "Poland",
    "Kapitan Hack",
    "https://kapitanhack.pl/",
-   "Newest post 29 Dec"
+   "Newest post 30 Dec"
   ],
   [
    "Poland",
    "Niebezpiecznik",
    "https://niebezpiecznik.pl/",
-   ""
+   "Newest post 30 Dec"
   ],
   [
    "Poland",
@@ -7177,109 +7273,109 @@
    "Research",
    "Google Threat Intelligence (Mandiant)",
    "https://cloud.google.com/blog/topics/threat-intelligence",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "Research",
    "Google Project Zero",
    "https://projectzero.google/",
-   "Not re-read in the 00:05 run; newest known post 18 Dec"
+   "Not re-read in the 06:05 run; newest known post 18 Dec"
   ],
   [
    "Research",
    "Google Security Blog",
    "https://blog.google/security/",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "Research",
    "Microsoft Threat Intelligence",
    "https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/",
-   "Newest post 23 Dec"
+   "Not re-read in the 06:05 run; newest known post 23 Dec"
   ],
   [
    "Research",
    "Cisco Talos",
    "https://blog.talosintelligence.com/",
-   "Not re-read in the 00:05 run; newest known post 17 Dec"
+   "Not re-read in the 06:05 run; newest known post 17 Dec"
   ],
   [
    "Research",
    "Palo Alto Unit 42",
    "https://unit42.paloaltonetworks.com/",
-   "Newest post 30 Dec"
+   "Newest post 30 Dec (via BleepingComputer coverage)"
   ],
   [
    "Research",
    "Check Point Research",
    "https://research.checkpoint.com/",
-   "Not re-read in the 00:05 run; newest known post 9 Dec"
+   "Not re-read in the 06:05 run; newest known post 9 Dec"
   ],
   [
    "Research",
    "Kaspersky Securelist",
    "https://securelist.com/",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "Research",
    "ESET Research",
    "https://www.eset.com/blog/en/research/",
-   "Not re-read in the 00:05 run; newest known post 17 Dec"
+   "Not re-read in the 06:05 run; newest known post 17 Dec"
   ],
   [
    "Research",
    "Huntress",
    "https://www.huntress.com/blog",
-   "Newest post 30 Dec (careers); newest research 29 Dec"
+   "Not re-read in the 06:05 run; newest research 29 Dec"
   ],
   [
    "Research",
    "watchTowr Labs",
    "https://labs.watchtowr.com/",
-   "Not re-read in the 00:05 run; newest known post 5 Nov"
+   "Not re-read in the 06:05 run; newest known post 5 Nov"
   ],
   [
    "Research",
    "Rapid7",
    "https://www.rapid7.com/blog/",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "Research",
    "Dragos (OT/ICS)",
    "https://www.dragos.com/blog/",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   ""
+   "Feed copy ends 30 Dec 14:27 UTC; newer 30 Dec items found via search"
   ],
   [
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Newest item 30 Dec"
+   "Newest item 31 Dec"
   ],
   [
    "News",
    "SecurityWeek",
    "https://www.securityweek.com/",
-   ""
+   "Newest dated item 30 Dec"
   ],
   [
    "News",
    "Dark Reading",
    "https://www.darkreading.com/",
-   "Newest item 30 Dec (opinion)"
+   "Not re-read in the 06:05 run; newest known item 30 Dec"
   ],
   [
    "News",
    "The Record",
    "https://therecord.media/",
-   "Reader copy ends 29 Dec"
+   "Newest item 30 Dec"
   ],
   [
    "News",
@@ -7291,19 +7387,19 @@
    "News",
    "Krebs on Security",
    "https://krebsonsecurity.com/",
-   "Listing copy ends 21 Dec (links not readable); newer posts found via digest"
+   "Not re-read in the 06:05 run; newest known post via digest"
   ],
   [
    "News",
    "Security Affairs",
    "https://securityaffairs.com/",
-   ""
+   "Copy ends 30 Dec"
   ],
   [
    "News",
    "SANS ISC",
    "https://isc.sans.edu/",
-   "Homepage lists only a podcast (28 Dec); no diaries visible"
+   "Not re-read in the 06:05 run"
   ],
   [
    "News",
@@ -7315,25 +7411,25 @@
    "News",
    "CyberScoop",
    "https://cyberscoop.com/",
-   "Not read in the 00:05 run; earlier items kept"
+   "Not read in the 06:05 run; earlier items kept"
   ],
   [
    "News",
    "SC Media",
    "https://www.scworld.com/",
-   "Not re-read in the 00:05 run; newest known item 28 Dec"
+   "Not re-read in the 06:05 run; newest known item 28 Dec"
   ],
   [
    "News",
    "CSO Online",
    "https://www.csoonline.com/",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "News",
    "Infosecurity Magazine",
    "https://www.infosecurity-magazine.com/",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "News",
@@ -7345,19 +7441,19 @@
    "News",
    "Cyber Security Hub",
    "https://www.cshub.com/",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "News",
    "CyberBrief (daily)",
    "https://daily.cyberbrief.news/",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "Catalog not read directly; 30 Dec batch of eight confirmed via IT-Connect and iPCRiME"
+   "Catalog not read directly; search found no KEV batch after 30 Dec"
   ],
   [
    "Official",
@@ -7369,31 +7465,31 @@
    "Official",
    "CERT-EU threat intelligence",
    "https://cert.europa.eu/publications/threat-intelligence",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read in the 06:05 run; earlier items kept"
   ],
   [
    "Official",
    "CERT-EU security advisories",
    "https://cert.europa.eu/publications/security-advisories",
-   "Feed ends 10 Dec; no new advisories"
+   "Newest advisory 21 Dec (Keycloak); nothing new"
   ],
   [
    "Official",
    "CISA cybersecurity advisories",
    "https://www.cisa.gov/news-events/cybersecurity-advisories",
-   "Alert page refuses the reader; checked via search"
+   "Alert page refuses the reader; checked via search, nothing new"
   ],
   [
    "Official",
    "NSA cybersecurity advisories",
    "https://www.nsa.gov/Cybersecurity/Cybersecurity-Advisories-Guidance/",
-   "Not re-read in the 00:05 run; earlier items kept"
+   "Not re-read; crypto guidance of 30 Dec covered via news"
   ],
   [
    "Official",
    "FBI IC3 public service announcements",
    "https://www.ic3.gov/PSA",
-   "Newest PSA 17 Dec"
+   "Not re-read in the 06:05 run; newest PSA 17 Dec"
   ],
   [
    "Official",

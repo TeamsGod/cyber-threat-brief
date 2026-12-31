@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "generated": "Thursday 31 December 2026, 09:05 CET",
+ "generated": "Thursday 31 December 2026, 17:05 CET",
  "headline": "Today is the CISA deadline for SonicWall SMA 1000, Rocket TE Web and Movable Type, and by 2 January vCenter must be on 8.0 U3n / 9.0.2.0400 / 9.1.2.0100 and PaperCut on 26.0.8: finish those, keep the Exchange OWA mitigation in place and rotate Entra app secrets for Ivanti cloud ITSM and Click",
  "lede": "The 06:05 full rescan found nothing new to patch since the previous runs: no new CISA KEV batch, no Microsoft advisory or out-of-band update, and no new CERT-EU advisory. The 30 December KEV additions still stand (VMware vCenter CVE-2026-149566 with the November builds still vulnerable, three Trellix HX flaws and four PaperCut NG/MF flaws, all due 2 January), while stolen SaaS app credentials (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click) are still used to read Microsoft 365 mail through Graph. KEV deadlines fall today (SonicWall SMA 1000, Rocket TE Web, Movable Type), on 1 January (GLPI, Nu HTML Checker, CAREL boss) and on 2 January, and Office Online Server leaves support today.",
  "figs": [
@@ -579,6 +579,30 @@
     [
      "The Record",
      "https://therecord.media/slovakia-cyberattack-government-office"
+    ]
+   ]
+  ],
+  [
+   "Dec 31",
+   "p",
+   "TODAY: 15:05 check found no new CISA KEV additions, Microsoft advisories or out-of-band updates, and no new CERT-EU advisory; GitHub says it fixed an undisclosed Actions control-plane flaw with no user action required.",
+   "Nothing new to patch; GitHub's fix needs no action from us, so the priorities set this morning stand.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 31",
+   "x",
+   "TODAY: ZeroTier discloses a breach of its Legacy Central platform (18-22 Dec) through a suspected zero-day; hosted controller keys may have been exposed and users are told to recreate networks and reset MFA.",
+   "If any team or vendor uses ZeroTier-hosted networks for remote access, an attacker holding controller keys could add rogue devices to those networks; self-hosted controllers are not affected.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
     ]
    ]
   ]
@@ -3808,6 +3832,10 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+    ],
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
     ]
    ]
   ],
@@ -5341,6 +5369,102 @@
   ]
  ],
  "news": [
+  [
+   "2026-12-31",
+   "news",
+   "The Hacker News",
+   "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+   "ZeroTier says attackers used a suspected zero-day in its Legacy Central platform between 18 and 22 Dec, may have reached hosted controller keys, and asks users to recreate networks and reset MFA.",
+   "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "SecurityWeek",
+   "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+   "SecurityWeek notes that the vCenter bug CISA just added to KEV is the third vCenter flaw marked as exploited in about two months.",
+   "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "SecurityWeek",
+   "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+   "Weekly roundup covering blocked attacks on Anthropic, a paid Starlink hacking finding and a Linux backdoor, among other short items.",
+   "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "SecurityWeek",
+   "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+   "Zoho says attackers socially engineered two employee accounts and copied customer record information.",
+   "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "SecurityWeek",
+   "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+   "US agencies list the public-key algorithms they consider weakened by AI-assisted cryptanalysis and push faster migration to post-quantum schemes.",
+   "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "BleepingComputer",
+   "New Vim flaw allows Linux, macOS command execution when opening files",
+   "BleepingComputer reports that a crafted text file can make terminal Vim run operating-system commands when opened; patch 9.2.1608 fixes it.",
+   "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "BleepingComputer",
+   "Princess Cruises phishing emails use real customer booking data",
+   "Phishing emails aimed at Princess Cruises customers include genuine booking details, making the lures harder to spot.",
+   "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "The Hacker News",
+   "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+   "GitHub says it fixed an undisclosed control-plane issue that could have let an attacker compromise some Actions workflows; it reports no exploitation, no user action needed, and the 30 December Actions delays were side effects of the fix.",
+   "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+  ],
+  [
+   "2026-12-21",
+   "gov",
+   "CERT-EU",
+   "2026-029: Critical Vulnerability in Keycloak",
+   "CERT-EU advisory urging Keycloak operators to update for the critical identity-brokering flaw already tracked in this brief's queue.",
+   "https://cert.europa.eu/publications/security-advisories/2026-029/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "The Hacker News",
+   "Anthropic Also Faced Cyberattack Similar to One That Led to Google's Gemini 4 Code Theft",
+   "Anthropic says it stopped an intrusion attempt resembling the one that led to the Google Gemini code theft and has found no sign of material impact.",
+   "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "The Hacker News",
+   "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+   "Write-up of CISA's 30 December KEV batch covering Trellix HX Console, VMware vCenter and PaperCut NG/MF, with federal fixes due 2 January.",
+   "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "The Hacker News",
+   "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+   "Android's system network stack now prefers a hybrid post-quantum key exchange for TLS 1.3 on supported Android 12+ devices.",
+   "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html"
+  ],
   [
    "2026-12-30",
    "news",

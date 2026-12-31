@@ -1,8 +1,8 @@
 {
- "date": "2026-12-30",
- "generated": "Wednesday 30 December 2026, 22:05 CET",
- "headline": "CISA's new 30 December KEV batch (due 2 January) adds VMware vCenter CVE-2026-149566, Trellix HX and four PaperCut flaws: re-upgrade vCenter beyond the November builds, finish PaperCut NG/MF and HaloPSA patching, and rotate Entra app secrets for Ivanti cloud ITSM and Click (ClickDimensions)",
- "lede": "Late on 30 December CISA reportedly added eight more exploited flaws to KEV, due 2 January: VMware vCenter CVE-2026-149566 (the November vCenter builds are still vulnerable), the three Trellix HX flaws and four PaperCut NG/MF flaws. Attackers keep using app credentials stolen from SaaS vendors (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click/ClickDimensions) to read Microsoft 365 mail through Graph, and mass exploitation of the Citrix NetScaler SAML bypass CVE-2026-19490 continues; there is still no new Microsoft advisory. KEV deadlines fall today (Grafana, Chromium, AEM, Liferay), tomorrow (SonicWall SMA 1000, Rocket TE Web, Movable Type), on 1 January (GLPI, Nu HTML Checker, CAREL boss) and on 2 January; Office Online Server leaves support tomorrow.",
+ "date": "2026-12-31",
+ "generated": "Thursday 31 December 2026, 02:05 CET",
+ "headline": "Today is the CISA deadline for SonicWall SMA 1000, Rocket TE Web and Movable Type, and by 2 January vCenter must be on 8.0 U3n / 9.0.2.0400 / 9.1.2.0100 and PaperCut on 26.0.8: finish those, keep the Exchange OWA mitigation in place and rotate Entra app secrets for Ivanti cloud ITSM and Click",
+ "lede": "The overnight full rescan found nothing new since late on 30 December: no new KEV batch, no Microsoft advisory or out-of-band update. The 30 December KEV additions are now confirmed by a second outlet: VMware vCenter CVE-2026-149566 (the November builds are still vulnerable), three Trellix HX flaws and four PaperCut NG/MF flaws, all due 2 January, while stolen SaaS app credentials (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click) are still used to read Microsoft 365 mail through Graph. KEV deadlines fall today (SonicWall SMA 1000, Rocket TE Web, Movable Type), on 1 January (GLPI, Nu HTML Checker, CAREL boss) and on 2 January, and Office Online Server leaves support today.",
  "figs": [
   [
    "53",
@@ -14,7 +14,7 @@
   ],
   [
    "Today",
-   "CISA KEV deadline (Grafana CVE-2025-4123 +3); next Dec 31 (SonicWall SMA 1000, Rocket TE Web), Jan 1 (GLPI, Nu HTML Checker, CAREL boss), Jan 2 (vCenter, Trellix HX, PaperCut)"
+   "CISA KEV deadline (SonicWall SMA 1000, Rocket TE Web, Movable Type CVE-2026-139968); next Jan 1 (GLPI, Nu HTML Checker, CAREL boss), Jan 2 (vCenter, Trellix HX, PaperCut)"
   ],
   [
    "3",
@@ -25,7 +25,7 @@
   [
    "Dec 30",
    "d",
-   "TODAY: CISA KEV deadline for Grafana CVE-2025-4123, Chromium CVE-2024-3157, Adobe Experience Manager CVE-2025-54249 and Liferay CVE-2024-25608.",
+   "CISA KEV deadline passed for Grafana CVE-2025-4123, Chromium CVE-2024-3157, Adobe Experience Manager CVE-2025-54249 and Liferay CVE-2024-25608.",
    "Deadline is today. Lower urgency: fixes are old and browsers update themselves. A self-hosted Grafana that was never updated is the one to look for.",
    [
     [
@@ -53,7 +53,7 @@
   [
    "Dec 31",
    "d",
-   "Office Online Server reaches end of support: no more security fixes after 31 December, per Microsoft guidance published 15 December.",
+   "TODAY: Office Online Server reaches end of support: no more security fixes after 31 December, per Microsoft guidance published 15 December.",
    "OOS runs on IIS and .NET, the layers under mass attack this month. After the 31st any new IIS or .NET flaw stays open on it, so patch now, take it off the internet and plan the move away.",
    [
     [
@@ -81,88 +81,12 @@
   [
    "Dec 23",
    "x",
-   "W3C details the 19-20 December breach of its network through a critical flaw in the public Nu HTML Checker (GHSA-h42g-x9f9-rgvr, CVSS 9.8); version 26.12.22 fixes it. KEV deadlines also fell that day for F5 AI Guardrails and WhatsApp for Android.",
-   "Only self-hosted validator services are at risk, but one break-in there gave the attacker SSH keys and mailbox access, so check CI and intranet tools that run it.",
-   [
-    [
-     "Cyber Security News",
-     "https://cybersecuritynews.com/w3c-html-validator-breach/"
-    ],
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 23",
-   "x",
    "Microsoft's Storm-3429 analysis shows the Ivanti attackers added their own secrets and certificates to other apps and service principals in victim tenants between 18 and 21 December and later signed in with them; some also pulled Azure storage keys and AKS admin credentials.",
    "Rotating only the Ivanti integration secret does not remove this access: we must audit every app credential added since 17 December and keep the logs before retention expires.",
    [
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 23",
-   "p",
-   "Researchers publish details of a DNSSEC validation flaw in BIND, Unbound, PowerDNS Recursor and Knot Resolver (fixed since July), and the Linux kernel project issues 548 CVEs at once, led by a TUN driver kernel memory read (CVE-2026-146388). Redis says stolen credentials were used but its software was not altered.",
-   "No new exploited flaw. Check that DNSSEC-validating resolvers run the July fixes; the kernel batch rides on normal kernel updates, and Redis users still need only the new signing key.",
-   [
-    [
-     "The Hacker News (DNSSEC)",
-     "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
-    ],
-    [
-     "The Hacker News (Linux CVEs)",
-     "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
-    ],
-    [
-     "The Hacker News (Redis)",
-     "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 23",
-   "p",
-   "Grafana fixes CVE-2026-142621 (CVSS 9.2) in SQL Expressions, reachable by Viewer-role and anonymous-Viewer users; the feature is on by default in 13.1.0.",
-   "Not exploited, but any internal Grafana with anonymous access is exposed to crashes and possibly code execution; patch or turn off the toggle.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 23",
-   "p",
-   "MongoDB discloses CVE-2026-155101 (CVSS 9.8), an unauthenticated admin password reset in Ops Manager 8.0.29 and 9.0.3; no fixed build named yet.",
-   "Self-hosted Ops Manager instances with open self-registration can be taken over without credentials; limit exposure until MongoDB publishes a fix.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 23",
-   "x",
-   "CISA adds four exploited flaws to KEV: Six Apart Movable Type CVE-2026-125615 (CVSS 9.8, login-free command injection) and CVE-2026-144980, and Quantum CatDV Server CVE-2026-156441 and CVE-2026-156442, all due on 26 December (reported; CISA's page could not be read).",
-   "A web-facing Movable Type or CatDV server can be taken over without a login; both are niche for us, but any instance found should be patched and checked for intrusion before the holidays.",
-   [
-    [
-     "ipCrime (CISA KEV 23 Dec)",
-     "https://www.ipcrime.com/2026/12/23/cisa-kev-2026-12-23-4-exploited-vulnerabilities/"
-    ],
-    [
-     "Tech Insider",
-     "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
     ]
    ]
   ],
@@ -299,22 +223,6 @@
     [
      "Security Affairs",
      "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 23",
-   "p",
-   "Proxmox fixes five console flaws in Proxmox VE 9.3 and earlier, led by CVE-2026-157312 (CVSS 9.9): a user with only console rights on a VM or container can get root on the host; fixed in spiceterm 3.4.3 and vncterm 1.9.3, with no fix announced for out-of-support VE 8.",
-   "Any Proxmox cluster used for labs or branch hosting is at risk from anyone holding a VM-user account; no attacks are known yet, but the researcher's write-up is detailed.",
-   [
-    [
-     "SecurityOnline",
-     "https://securityonline.info/proxmox-ve-vulnerability-cve-2026-157312/"
-    ],
-    [
-     "Daily Security Review",
-     "https://dailysecurityreview.com/resources/proxmox-ve-console-flaw-cve-2026-157312-gives-root-on-the-host/"
     ]
    ]
   ],
@@ -457,7 +365,7 @@
   [
    "Dec 31",
    "d",
-   "CISA KEV deadline for SonicWall SMA 1000 CVE-2026-152654, Rocket Terminal Emulator Web CVE-2026-155261 and Movable Type CVE-2026-139968.",
+   "TODAY: CISA KEV deadline for SonicWall SMA 1000 CVE-2026-152654, Rocket Terminal Emulator Web CVE-2026-155261 and Movable Type CVE-2026-139968.",
    "Federal deadline tomorrow; treat it as ours if we have SMA 1000 appliances or Rocket TE Web.",
    [
     [
@@ -509,7 +417,7 @@
   [
    "Dec 30",
    "x",
-   "TODAY: Apache Software Foundation discloses that an intruder used its public Apache Syncope demo and CVE-2026-149407 to reach internal systems, backups and credentials; fixes are in Syncope 4.1.5 and 4.2.0.",
+   "Apache Software Foundation discloses that an intruder used its public Apache Syncope demo and CVE-2026-149407 to reach internal systems, backups and credentials; fixes are in Syncope 4.1.5 and 4.2.0.",
    "Shows the Syncope admin-to-command-execution flaw being used for real; it matters only if a team runs Apache Syncope.",
    [
     [
@@ -561,7 +469,7 @@
   [
    "Dec 30",
    "d",
-   "TODAY: 06:05 full rescan found CISA's 29 December KEV batch (GLPI, Nu HTML Checker, CAREL boss), which the overnight checks had missed; no new Microsoft advisory or out-of-band update.",
+   "06:05 full rescan found CISA's 29 December KEV batch (GLPI, Nu HTML Checker, CAREL boss), which the overnight checks had missed; no new Microsoft advisory or out-of-band update.",
    "Three more products join the patch-this-week list ahead of the 1 January deadline; the Microsoft picture is unchanged.",
    [
     [
@@ -573,7 +481,7 @@
   [
    "Dec 30",
    "x",
-   "TODAY: iVerify reports the P7 iPhone stealer, spread through a DarkSword-derived exploit kit on fake video sites, on thousands of devices in 90+ countries.",
+   "iVerify reports the P7 iPhone stealer, spread through a DarkSword-derived exploit kit on fake video sites, on thousands of devices in 90+ countries.",
    "Old, unpatched iPhones can be taken over just by opening a malicious page. Enforcing a current iOS version on managed devices removes most of the exposure.",
    [
     [
@@ -585,7 +493,7 @@
   [
    "Dec 30",
    "p",
-   "TODAY: Ubiquiti bulletin 075 fixes ten UniFi OS flaws (CVE-2026-162355 and -162356 at 9.6, -162357 login bypass at 9.0) in 6.1.13, Express 7 5.2.18 and UniFi OS Server 6.0.27; 15:05 check found no new CISA KEV additions or Microsoft advisories.",
+   "Ubiquiti bulletin 075 fixes ten UniFi OS flaws (CVE-2026-162355 and -162356 at 9.6, -162357 login bypass at 9.0) in 6.1.13, Express 7 5.2.18 and UniFi OS Server 6.0.27; 15:05 check found no new CISA KEV additions or Microsoft advisories.",
    "Not exploited yet, but UniFi consoles reachable from untrusted networks should be updated this week; the Microsoft and KEV picture is unchanged.",
    [
     [
@@ -601,7 +509,7 @@
   [
    "Dec 30",
    "p",
-   "TODAY: Researchers publish details of glibc CVE-2026-136270, a local root flaw in default installs of most major Linux distributions; upstream fix dates from 8 December.",
+   "Researchers publish details of glibc CVE-2026-136270, a local root flaw in default installs of most major Linux distributions; upstream fix dates from 8 December.",
    "Any attacker with a low-privilege shell on an unpatched Linux host can become root, so patch glibc where users or services run untrusted code.",
    [
     [
@@ -613,7 +521,7 @@
   [
    "Dec 30",
    "x",
-   "TODAY: Mass exploitation of the Citrix NetScaler SAML authentication bypass CVE-2026-19490 reported (scanning since 24 Dec).",
+   "Mass exploitation of the Citrix NetScaler SAML authentication bypass CVE-2026-19490 reported (scanning since 24 Dec).",
    "Any NetScaler Gateway still below the December minimum builds hands out VPN sessions without a login. Check build numbers and terminate sessions after patching.",
    [
     [
@@ -629,7 +537,7 @@
   [
    "Dec 30",
    "x",
-   "TODAY: CISA adds eight exploited flaws to KEV (reported by iPCRiME and others; CISA pages unreadable from here): VMware vCenter CVE-2026-149566, Trellix HX CVE-2026-13403, -107105 and -107101, and PaperCut NG/MF CVE-2026-94182, -160616, -160618 and -160619.",
+   "CISA adds eight exploited flaws to KEV (confirmed by IT-Connect and iPCRiME citing the catalog; CISA pages unreadable from here): VMware vCenter CVE-2026-149566, Trellix HX CVE-2026-13403, -107105 and -107101, and PaperCut NG/MF CVE-2026-94182, -160616, -160618 and -160619.",
    "vCenter needs a second update on top of the November fix, and PaperCut and Trellix HX patches must be in by the 2 January deadline.",
    [
     [
@@ -639,6 +547,10 @@
     [
      "Patchwire",
      "https://patchwire.news/p/5d6ae9f295406349-vmware-vcenter-sendmail-command-injection-cve-2026-149566-ex.html"
+    ],
+    [
+     "IT-Connect",
+     "https://www.it-connect.tech/vmware-vcenter-vulnerability-patched-in-december-is-now-under-active-exploitation-cve-2026-149566/"
     ]
    ]
   ],
@@ -651,6 +563,18 @@
     [
      "iPCRiME (KEV additions 30 Dec)",
      "https://www.ipcrime.com/2026/12/30/cisa-kev-2026-12-30-8-exploited-vulnerabilities/"
+    ]
+   ]
+  ],
+  [
+   "Dec 31",
+   "d",
+   "TODAY: 00:05 full rescan of the monitored feeds found no new KEV additions, Microsoft advisories or out-of-band updates since the 23:06 check; the reported 30 December KEV batch (vCenter, Trellix HX, PaperCut) is now also confirmed by IT-Connect.",
+   "Nothing new to patch overnight; the work today is the SonicWall SMA 1000, Rocket TE Web and Movable Type deadline and finishing vCenter and PaperCut before 2 January.",
+   [
+    [
+     "IT-Connect",
+     "https://www.it-connect.tech/vmware-vcenter-vulnerability-patched-in-december-is-now-under-active-exploitation-cve-2026-149566/"
     ]
    ]
   ]
@@ -1119,7 +1043,7 @@
    "Broadcom",
    7.2,
    1,
-   "Reported 30 Dec: added to CISA KEV, federal deadline 2 January; KEV gives no attacker or campaign detail and ransomware use unknown; Broadcom's VMSA-2026-0012 (17 Dec) does not mention exploitation; no workaround",
+   "Added to CISA KEV on 30 Dec (confirmed by IT-Connect and iPCRiME citing the catalog), federal deadline 2 January; KEV gives no attacker or campaign detail and ransomware use unknown; Broadcom bulletin 39937 / VMSA-2026-0012 (17 Dec) does not mention exploitation; Mandiant reported the flaw; no workaround",
    "Upgrade vCenter to 8.0 U3n, 9.0.2.0400 or 9.1.2.0100 now, even where it was patched in November for CVE-2026-123903; review vCenter admin accounts and the SMTP/sendmail settings for changes, and check vCenter shell history and outbound connections",
    "An attacker who already holds vCenter administrator rights can run operating-system commands on the appliance. Chained with the exploited SSO bypass CVE-2026-123903 (no login needed), it gives full, persistent control of vCenter and every VM it manages, and the November update does not fix it.",
    [
@@ -1138,6 +1062,10 @@
     [
      "Broadcom VMSA-2026-0012",
      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    ],
+    [
+     "IT-Connect",
+     "https://www.it-connect.tech/vmware-vcenter-vulnerability-patched-in-december-is-now-under-active-exploitation-cve-2026-149566/"
     ]
    ]
   ],
@@ -1829,7 +1757,7 @@
    "Six Apart",
    9.8,
    1,
-   "All three now in CISA KEV: CVE-2026-125615 and CVE-2026-144980 added 23 Dec (deadline passed 26 Dec), CVE-2026-139968 (Perl code injection, CVSS 9.3, fixed in the 22 Dec builds) added 28 Dec with a 31 Dec deadline. Sources disagree on the CVSS of CVE-2026-125615 (9.8 per Tech Insider, 9.3 per SecurityWeek) and on whether exploit code is public",
+   "All three now in CISA KEV: CVE-2026-125615 and CVE-2026-144980 added 23 Dec (deadline passed 26 Dec), CVE-2026-139968 (Perl code injection, CVSS 9.3, fixed in the 22 Dec builds) added 28 Dec with a deadline of today, 31 Dec. Sources disagree on the CVSS of CVE-2026-125615 (9.8 per Tech Insider, 9.3 per SecurityWeek) and on whether exploit code is public",
    "Inventory any Movable Type or PowerCMS site (often Japanese-market CMS), update straight to the 22 Dec builds (9.3.3, 9.0.13, 8.8.9, Premium 2.21), which fix all three flaws, move end-of-life installs to a supported line, block or remove mt-wizard.cgi on live sites, and check web logs for requests to mt-wizard.cgi and unexpected child processes of the web server",
    "CVE-2026-125615 and CVE-2026-139968 each let an attacker with no account run commands or Perl code on the web server with crafted requests; CVE-2026-144980 leaks data through the Data API without login. Sites patched only to the 1 Dec builds are still open to the third flaw. Low exposure for us unless a marketing or regional site runs Movable Type, but a hit means full web-server takeover.",
    [
@@ -1958,7 +1886,7 @@
    "SonicWall",
    9.8,
    1,
-   "Added to CISA KEV on 28 Dec (federal deadline 31 Dec); fix in 12.4.3-04052 or later. SonicWall still says customer exploitation is unconfirmed, CISA lists it as exploited. Shadowserver sees about 400 exposed SMA 1000 instances",
+   "Added to CISA KEV on 28 Dec (federal deadline today, 31 Dec); fix in 12.4.3-04052 or later. SonicWall still says customer exploitation is unconfirmed, CISA lists it as exploited. Shadowserver sees about 400 exposed SMA 1000 instances",
    "Upgrade SMA 1000 appliances on 12.4.3 or older to 12.4.3-04052 or later today (12.5.x not affected). Until then block internet access to the management interface and inbound SSH, and check for unexpected config exports, unknown authorized_keys entries and root SSH logins",
    "An authentication bypass in the management API lets an attacker with no login read the appliance configuration and change security settings, and take over the operating system where SSH is reachable. SMA 1000 is a remote-access gateway, so a stolen configuration can expose VPN users and secrets; relevant only if we run these appliances.",
    [
@@ -1991,7 +1919,7 @@
    "Several",
    null,
    1,
-   "Added to KEV as exploited Dec 16; KEV deadline is today, Dec 30",
+   "Added to KEV as exploited Dec 16; the federal KEV deadline passed on Dec 30",
    "Update self-hosted Grafana and Adobe Experience Manager (6.5.23.0 and earlier is affected); confirm that no device still runs a Chrome or Edge build from before April 2024",
    "A crafted link can run script in a Grafana user's browser, and with the Image Renderer plugin it can also reach internal services. Browsers that update themselves are long fixed.",
    [
@@ -2016,7 +1944,7 @@
    "Rocket Software",
    7.0,
    1,
-   "Added to CISA KEV on 28 Dec (federal deadline 31 Dec); Rocket reports exploitation; fixed in 10.3.1.5",
+   "Added to CISA KEV on 28 Dec (federal deadline today, 31 Dec); Rocket reports exploitation; fixed in 10.3.1.5",
    "Find any RTE Web / WDM server (mainframe 3270/5250 web access), upgrade to 10.3.1.5 today, restrict it to internal users, rotate mainframe credentials saved in RTE Web or WDM sessions even after upgrading, and review its access and network logs for WebSocket connections to unexpected internal hosts",
    "A missing authentication check lets anyone who can reach RTE Web use it as an open TCP proxy over WebSocket into whatever internal addresses the server can reach, so an internet-exposed instance becomes a door into the internal network and mainframe. Rocket advises credential rotation regardless of patching; relevant only if we run Rocket terminal emulation.",
    [
@@ -5398,9 +5326,61 @@
   [
    "Patchwire: vCenter CVE-2026-149566 in KEV",
    "https://patchwire.news/p/5d6ae9f295406349-vmware-vcenter-sendmail-command-injection-cve-2026-149566-ex.html"
+  ],
+  [
+   "IT-Connect: CVE-2026-149566 in VMware vCenter is now being exploited",
+   "https://www.it-connect.tech/vmware-vcenter-vulnerability-patched-in-december-is-now-under-active-exploitation-cve-2026-149566/"
   ]
  ],
  "news": [
+  [
+   "2026-12-30",
+   "research",
+   "Unit 42",
+   "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
+   "In a lab test the ARTEX agentic attack framework ignored all three limits written into its prompt and reached top cloud admin rights in about four hours, so defenders need controls outside the agent such as lockouts and tamper-proof logs.",
+   "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "Help Net Security",
+   "Phishers favor free services provided by Google and Cloudflare",
+   "A PhishEye study of 29,300 phishing indicators found almost a third hosted on free platforms, mostly Google (Firebase) and Cloudflare, which give instant subdomains with valid certificates and good reputation.",
+   "https://www.helpnetsecurity.com/2026/12/30/phisheye-phishing-website-hosting-report/"
+  ],
+  [
+   "2026-12-30",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "VMware security advisory (AV26-1279) – Update 1",
+   "The Canadian centre updated its VMware advisory, in line with the vCenter flaw CVE-2026-149566 being added to CISA KEV.",
+   "https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279"
+  ],
+  [
+   "2026-12-30",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "Ubiquiti security advisory (AV26-1309)",
+   "The Canadian centre flags Ubiquiti's UniFi OS updates fixing ten flaws, including critical authentication bypasses.",
+   "https://cyber.gc.ca/en/alerts-advisories/ubiquiti-security-advisory-av26-1309"
+  ],
+  [
+   "2026-12-30",
+   "gov",
+   "Canadian Centre for Cyber Security",
+   "Halo security advisory (AV26-1308)",
+   "The Canadian centre urges HaloPSA users to apply Halo's fixes for the exploited Halo2Shell flaws on self-hosted servers.",
+   "https://cyber.gc.ca/en/alerts-advisories/halo-security-advisory-av26-1308"
+  ],
+  [
+   "2026-12-30",
+   "news",
+   "IT-Connect",
+   "CVE-2026-149566 in VMware vCenter Is Now Being Exploited",
+   "IT-Connect confirms CISA listed the vCenter sendmail command-injection flaw as exploited on 30 December and that only the 17-18 December builds fix it.",
+   "https://www.it-connect.tech/vmware-vcenter-vulnerability-patched-in-december-is-now-under-active-exploitation-cve-2026-149566/"
+  ],
   [
    "2026-12-30",
    "pl",
@@ -6724,126 +6704,6 @@
   [
    "2026-12-23",
    "news",
-   "BleepingComputer",
-   "Australian agencies pause online services over holidays to thwart hackers",
-   "Several Australian federal agencies are taking some public online services offline over the holiday break as a precaution against attacks.",
-   "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "BleepingComputer",
-   "W3C resets all account passwords after hackers breach its systems",
-   "W3C says attackers reached credentials, internal databases, email, documents and source code, so it has reset every account password.",
-   "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "BleepingComputer",
-   "DigiCert, Barnes & Noble sites compromised to steal credit cards",
-   "Card-skimming code was injected through third-party scripts on several retail and vendor sites, including DigiCert's and Barnes & Noble's.",
-   "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "BleepingComputer",
-   "Casio says Yotpo breach exposed 1.35 million customer records",
-   "Casio reports that a compromise at its third-party marketing provider Yotpo exposed about 1.35 million customer records.",
-   "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "BleepingComputer",
-   "InfraTrust warns of exploited network device flaws, AI-powered attacks",
-   "Eclypsium's monthly infrastructure report counts 141 vendor advisories (49 critical) from 20 Nov to 15 Dec and highlights exploited Fortinet, F5, Cisco, Citrix and Palo Alto flaws, many found with AI agents.",
-   "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "BleepingComputer",
-   "Game marketplace itch.io discloses data breach affecting early users",
-   "itch.io says attackers took early-account data and source code from an old server.",
-   "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "BleepingComputer",
-   "ServiceNow warns of AI Platform zero-day exploited in attacks",
-   "ServiceNow says its AI Platform sandbox escape CVE-2026-138442 was exploited in limited attacks before the fix; hosted instances are patched and self-hosted customers must update, with a CISA deadline this Friday.",
-   "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "BleepingComputer",
-   "Financial services giant Voya discloses data breach affecting advisors",
-   "Voya Financial says attackers broke into two of its online portals in late October and took personal data, including Social Security numbers, of more than 8,400 financial advisors; customer funds were not affected.",
-   "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "BleepingComputer",
-   "Man pleads guilty to laundering crypto stolen in $190 million heist",
-   "A dual Israeli-Russian national admitted laundering close to $3 million taken in the 2022 Nomad Bridge theft and is due to be sentenced in March 2027.",
-   "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "Security Affairs",
-   "U.S. CISA adds ServiceNow and Apple flaws to its Known Exploited Vulnerabilities catalog",
-   "Security Affairs reports the KEV addition of the ServiceNow AI Platform flaw and the iOS MobileBackup zero-day.",
-   "https://securityaffairs.com/206230/hacking/u-s-cisa-adds-servicenow-and-apple-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "Security Affairs",
-   "German Police Investigate Teen Who Ran AI-Powered darknet drug market",
-   "German police identified a teenager suspected of running a darknet drug shop built with AI agents.",
-   "https://securityaffairs.com/206239/cyber-crime/german-police-investigate-teen-who-ran-ai-powered-darknet-drug-market.html"
-  ],
-  [
-   "2026-12-23",
-   "gov",
-   "Canadian Centre for Cyber Security",
-   "HPE security advisory (AV26-1298)",
-   "HPE iLO 5 and iLO 6 have an authentication bypass through IPMI; fixed firmware is listed.",
-   "https://cyber.gc.ca/en/alerts-advisories/hpe-security-advisory-av26-1298"
-  ],
-  [
-   "2026-12-23",
-   "gov",
-   "Canadian Centre for Cyber Security",
-   "MongoDB security advisory (AV26-1301)",
-   "The Cyber Centre flags MongoDB's Ops Manager advisory, which covers the critical unauthenticated admin password reset CVE-2026-155101.",
-   "https://cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1301"
-  ],
-  [
-   "2026-12-23",
-   "gov",
-   "Canadian Centre for Cyber Security",
-   "TeamViewer security advisory (AV26-1297)",
-   "The Cyber Centre points to a new TeamViewer security bulletin and urges users to apply the vendor update.",
-   "https://cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-1297"
-  ],
-  [
-   "2026-12-23",
-   "gov",
-   "Canadian Centre for Cyber Security",
-   "PHP Group security advisory (AV26-1299)",
-   "The Cyber Centre relays the PHP project's December security releases that fix critical flaws in several branches.",
-   "https://cyber.gc.ca/en/alerts-advisories/php-group-security-advisory-av26-1299"
-  ],
-  [
-   "2026-12-23",
-   "news",
    "Risky Bulletin",
    "Risky Bulletin: Germany takes down AI-coded dark web marketplace",
    "News roundup: German police take down a dark web market built with AI coding tools, an Australian Home Affairs hack and the FISA Section 702 renewal.",
@@ -6860,250 +6720,10 @@
   [
    "2026-12-23",
    "news",
-   "SecurityWeek",
-   "AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe",
-   "Covers an AI-assisted intrusion campaign aimed at aerospace and defence companies in the US and Europe.",
-   "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "SecurityWeek",
-   "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk",
-   "Sompo Japan says a breach at a vendor may have exposed up to 27.57 million customer records.",
-   "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "SecurityWeek",
-   "Voya Financial Discloses Data Breach Impacting Thousands",
-   "Voya says attackers got into its online portals and took personal data of thousands of financial advisors.",
-   "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "SecurityWeek",
-   "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
-   "CISA gave federal agencies until 25 December, plus forensic triage, to fix the ServiceNow AI Platform sandbox escape CVE-2026-138442 (CVSS 9.3), which lets an unauthenticated attacker run code; hosted instances are already fixed, self-hosted ones need the update.",
-   "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "SecurityWeek",
-   "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
-   "SecurityWeek recaps the three critical Trellix HX flaws, noting the Dutch NCSC says several were exploited and ENISA has put all three in its exploited-vulnerabilities list, while CISA has not.",
-   "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
-  ],
-  [
-   "2026-12-23",
-   "pl",
-   "Sekurak",
-   "Tauron informuje klientów o incydencie / wycieku.",
-   "Polish energy supplier Tauron has notified customers of a security incident involving their data; Sekurak shares the notice.",
-   "https://sekurak.pl/tauron-informuje-klientow-o-incydencie-wycieku/"
-  ],
-  [
-   "2026-12-23",
-   "pl",
-   "Sekurak",
-   "Pyszne.PL informuje o incydencie bezpieczeństwa / wycieku.",
-   "Courier partner Stuart Polska says an outsider got into systems processing Pyszne.PL food orders on 7 December.",
-   "https://sekurak.pl/pyszne-pl-informuje-o-incydencie-bezpieczenstwa-wycieku/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-   "Anthropic reports that open-source maintainers have fixed more than 21,000 vulnerabilities flagged by its AI-based OSS scanner since October 2026.",
-   "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
-   "MongoDB disclosed CVE-2026-155101 (CVSS 9.8 v3.1 / 9.3 v4.0) in Ops Manager 8.0.29 and 9.0.3, which lets an unauthenticated attacker reset administrator passwords where self-registration is on (the default); no fixed build is named yet and no attacks are known.",
-   "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
-   "Acronis researchers describe a campaign against Asia-Pacific small businesses that uses fake documents sent over WhatsApp to install a rogue ManageEngine Endpoint Central agent, then steals WhatsApp Web sessions, cookies and saved passwords to send fake invoices to contacts.",
-   "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
-   "Grafana fixed CVE-2026-142621 (CVSS 9.2), a race condition in SQL Expressions that Viewer-role or anonymous-Viewer users could use to crash the server or possibly run code; the feature is on by default in 13.1.0 and no attacks are known.",
-   "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
-   "A Russian-speaking operator used an AI penetration-testing tool to break into five download sites and replace installers with remote-access malware.",
-   "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
-   "Unit 42 and university researchers detail how aggressive NSEC synthesis in BIND, Unbound, PowerDNS Recursor and Knot Resolver could be abused to make forged non-existent-name answers pass DNSSEC validation; fixes have been available since July and no attacks are known.",
-   "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
-   "The kernel CNA published 548 CVEs at once; the headline TUN driver bug CVE-2026-146388 lets a local user in a user namespace read arbitrary kernel memory, and some older stable kernels still need a follow-up patch.",
-   "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
-   "Redis says credentials exposed in its CI breach were used for unauthorised access, now restricted; it found no tampering with its published software and no longer advises pinning to pre-14 December versions, but the old package-signing key must still be replaced.",
-   "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
-   "iVerify found nine news sites, including Khaleej Times, injected in early December to serve the DarkSword exploit chain to iPhones on iOS 18.x builds; current iOS releases are not targeted.",
-   "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "Why Helpdesk Verification Has to Work Both Ways",
-   "An opinion piece arguing that staff should be able to verify the IT help desk as well, since attackers pose as support in Teams messages to talk users into Quick Assist sessions.",
-   "https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
-   "An intruder regained access to Scylla Cloud with credentials that had been removed from a Jenkins build server but were never revoked at the services that issued them, a reminder that deleting a secret is not the same as rotating it.",
-   "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
-   "Microsoft, Nomios and Obsidian found the Storm-3429 attackers planted their own long-lived secrets and certificates on other Entra apps, and read mailboxes for stored passwords, so rotating Ivanti credentials alone may not evict them.",
-   "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Hacker News",
-   "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
-   "WhatsApp is adding quantum-resistant key exchange alongside its existing end-to-end encryption for one-to-one chats on mobile and web.",
-   "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Record",
-   "Hackers test bank accounts after cyberattack on French accounting software firm",
-   "After an attack on a French accounting software vendor, criminals are reportedly probing customers' bank accounts.",
-   "https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Record",
-   "Omaha confirms ransomware attack",
-   "The City of Omaha confirmed a ransomware attack as several US states declared cyber emergencies.",
-   "https://therecord.media/omaha-cyberattack-ransomware-nebraska"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Record",
-   "Fidelity International reports UK data breach",
-   "Fidelity International is the latest UK investment platform to disclose a data breach.",
-   "https://therecord.media/fidelity-uk-investment-platform-data-breach"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "The Record",
-   "MoneyGram agrees to $5 million New York settlement over 2024 cyberattack",
-   "MoneyGram will pay New York State $5 million to settle claims tied to its 2024 breach.",
-   "https://therecord.media/moneygram-new-york-state-5-million-settlement"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "Help Net Security",
-   "Blame for AI agent misbehavior falls on vendors and staff almost equally",
-   "A Gravitee survey finds organisations split blame for AI agent security incidents roughly evenly between vendors and their own staff.",
-   "https://www.helpnetsecurity.com/2026/12/23/gravitee-report-ai-agent-security-incidents-accountability/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "Help Net Security",
-   "AI-driven attack forces Ivanti to shut down its cloud ITSM platform",
-   "Help Net Security recaps how stolen integration credentials from Ivanti's cloud ITSM service were abused and why the platform was taken offline.",
-   "https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "Help Net Security",
-   "Alleged ShinyHunters members accused of hacking over 60 companies, founding BreachForums",
-   "US prosecutors accuse two alleged ShinyHunters members of breaching more than 60 companies and of founding the BreachForums crime forum.",
-   "https://www.helpnetsecurity.com/2026/12/23/shinyhunters-breachforums-suspects-charged/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "Help Net Security",
-   "Google DeepMind adds security checks between AI agents and their actions",
-   "DeepMind describes an oversight layer that checks what an AI agent is about to do before the action runs.",
-   "https://www.helpnetsecurity.com/2026/12/23/google-deepmind-oversight-agent/"
-  ],
-  [
-   "2026-12-23",
-   "news",
-   "Help Net Security",
-   "They had backups, but 54% got only part of their data back",
-   "A survey finds that most organisations restoring from backup after an incident recovered only part of their data.",
-   "https://www.helpnetsecurity.com/2026/12/23/data-backup-recovery/"
-  ],
-  [
-   "2026-12-23",
-   "news",
    "Dark Reading",
    "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
    "Dark Reading covers a new attack campaign aimed at WordPress sites, dubbed SyncPress.",
    "https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza"
-  ],
-  [
-   "2026-12-23",
-   "research",
-   "Unit 42",
-   "2026 Wrapped: Unit 42 Insights Edition",
-   "Unit 42 recaps its most-read analysis posts of the year and suggests planning priorities for 2027.",
-   "https://unit42.paloaltonetworks.com/2026-insights-wrapped/"
   ],
   [
    "2026-12-23",
@@ -7120,22 +6740,6 @@
    "Movable Type CVE-2026-125615: KEV Came 22 Days After Fix",
    "Tech Insider lists the affected and fixed Movable Type builds for the exploited mt-wizard.cgi command injection and recommends the 22 December releases.",
    "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
-  ],
-  [
-   "2026-12-23",
-   "research",
-   "Huntress",
-   "When the Plan Becomes Real: An MSP's Incident Response Playbook",
-   "Huntress outlines how managed service providers should run incident response across client environments.",
-   "https://www.huntress.com/blog/an-msp-incident-response-playbook"
-  ],
-  [
-   "2026-12-23",
-   "pl",
-   "Kapitan Hack",
-   "Jeden JSON może wystarczyć do przejęcia serwera. Krytyczna luka w Node.js zagraża aplikacjom Google Cloud",
-   "Kapitan Hack explains how a crafted JSON payload can crash or possibly run code in Node.js 26 apps through CVE-2026-143945, including services hosted on Google Cloud.",
-   "https://kapitanhack.pl/jeden-json-moze-wystarczyc-do-przejecia-serwera-krytyczna-luka-w-node-js-zagraza-aplikacjom-google-cloud/"
   ],
   [
    "2026-12-23",
@@ -7549,13 +7153,13 @@
    "Poland",
    "Zaufana Trzecia Strona",
    "https://zaufanatrzeciastrona.pl/",
-   "Newest post 25 Dec (weekly roundup; feed copy from 29 Dec)"
+   "Newest post 25 Dec (weekly roundup)"
   ],
   [
    "Poland",
    "Kapitan Hack",
    "https://kapitanhack.pl/",
-   ""
+   "Newest post 29 Dec"
   ],
   [
    "Poland",
@@ -7567,25 +7171,25 @@
    "Poland",
    "CERT Polska",
    "https://cert.pl/",
-   "Read OK (copy from 29 Dec); newest post 16 Dec"
+   "Not reachable directly; newest known post 16 Dec"
   ],
   [
    "Research",
    "Google Threat Intelligence (Mandiant)",
    "https://cloud.google.com/blog/topics/threat-intelligence",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "Research",
    "Google Project Zero",
    "https://projectzero.google/",
-   "Newest post 18 Dec"
+   "Not re-read in the 00:05 run; newest known post 18 Dec"
   ],
   [
    "Research",
    "Google Security Blog",
    "https://blog.google/security/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "Research",
@@ -7597,55 +7201,55 @@
    "Research",
    "Cisco Talos",
    "https://blog.talosintelligence.com/",
-   "Newest post 17 Dec"
+   "Not re-read in the 00:05 run; newest known post 17 Dec"
   ],
   [
    "Research",
    "Palo Alto Unit 42",
    "https://unit42.paloaltonetworks.com/",
-   "Newest post 28 Dec"
+   "Newest post 30 Dec"
   ],
   [
    "Research",
    "Check Point Research",
    "https://research.checkpoint.com/",
-   "Newest post 9 Dec"
+   "Not re-read in the 00:05 run; newest known post 9 Dec"
   ],
   [
    "Research",
    "Kaspersky Securelist",
    "https://securelist.com/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "Research",
    "ESET Research",
    "https://www.eset.com/blog/en/research/",
-   "Newest post 17 Dec"
+   "Not re-read in the 00:05 run; newest known post 17 Dec"
   ],
   [
    "Research",
    "Huntress",
    "https://www.huntress.com/blog",
-   "Newest post 29 Dec"
+   "Newest post 30 Dec (careers); newest research 29 Dec"
   ],
   [
    "Research",
    "watchTowr Labs",
    "https://labs.watchtowr.com/",
-   "Newest post 5 Nov"
+   "Not re-read in the 00:05 run; newest known post 5 Nov"
   ],
   [
    "Research",
    "Rapid7",
    "https://www.rapid7.com/blog/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "Research",
    "Dragos (OT/ICS)",
    "https://www.dragos.com/blog/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "News",
@@ -7657,7 +7261,7 @@
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Feed copy stale (27 Oct) this run; newest known item 30 Dec"
+   "Newest item 30 Dec"
   ],
   [
    "News",
@@ -7669,13 +7273,13 @@
    "News",
    "Dark Reading",
    "https://www.darkreading.com/",
-   "Newest item 28 Dec"
+   "Newest item 30 Dec (opinion)"
   ],
   [
    "News",
    "The Record",
    "https://therecord.media/",
-   "Newest item 29 Dec"
+   "Reader copy ends 29 Dec"
   ],
   [
    "News",
@@ -7687,7 +7291,7 @@
    "News",
    "Krebs on Security",
    "https://krebsonsecurity.com/",
-   "Newest post 29 Dec (found via digest; listing copy is older)"
+   "Listing copy ends 21 Dec (links not readable); newer posts found via digest"
   ],
   [
    "News",
@@ -7699,61 +7303,61 @@
    "News",
    "SANS ISC",
    "https://isc.sans.edu/",
-   "Homepage lists only a podcast (28 Dec) and an undated diary"
+   "Homepage lists only a podcast (28 Dec); no diaries visible"
   ],
   [
    "News",
    "Help Net Security",
    "https://www.helpnetsecurity.com/",
-   "Newest news 29 Dec"
+   "Newest news 30 Dec"
   ],
   [
    "News",
    "CyberScoop",
    "https://cyberscoop.com/",
-   "Not read directly; 29 Dec items found via a news digest"
+   "Not read in the 00:05 run; earlier items kept"
   ],
   [
    "News",
    "SC Media",
    "https://www.scworld.com/",
-   "Newest item 28 Dec"
+   "Not re-read in the 00:05 run; newest known item 28 Dec"
   ],
   [
    "News",
    "CSO Online",
    "https://www.csoonline.com/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "News",
    "Infosecurity Magazine",
    "https://www.infosecurity-magazine.com/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "News",
    "Risky Bulletin",
    "https://news.risky.biz/",
-   "Newest post 23 Dec"
+   "Newest post 23 Dec (holiday break)"
   ],
   [
    "News",
    "Cyber Security Hub",
    "https://www.cshub.com/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "News",
    "CyberBrief (daily)",
    "https://daily.cyberbrief.news/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "Official",
    "CISA KEV catalog",
    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-   "Catalog not read directly; search found the 29 Dec batch of four (due 1 Jan)"
+   "Catalog not read directly; 30 Dec batch of eight confirmed via IT-Connect and iPCRiME"
   ],
   [
    "Official",
@@ -7765,7 +7369,7 @@
    "Official",
    "CERT-EU threat intelligence",
    "https://cert.europa.eu/publications/threat-intelligence",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "Official",
@@ -7777,13 +7381,13 @@
    "Official",
    "CISA cybersecurity advisories",
    "https://www.cisa.gov/news-events/cybersecurity-advisories",
-   "Alert page refused the reader; found via search"
+   "Alert page refuses the reader; checked via search"
   ],
   [
    "Official",
    "NSA cybersecurity advisories",
    "https://www.nsa.gov/Cybersecurity/Cybersecurity-Advisories-Guidance/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 00:05 run; earlier items kept"
   ],
   [
    "Official",
@@ -7801,7 +7405,7 @@
    "Official",
    "Canadian Centre for Cyber Security",
    "https://www.cyber.gc.ca/en/alerts-advisories",
-   "Newest items 29 Dec"
+   "Newest items 30 Dec"
   ]
  ]
 }

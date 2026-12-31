@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "generated": "Thursday 31 December 2026, 17:05 CET",
+ "generated": "Thursday 31 December 2026, 23:06 CET",
  "headline": "Today is the CISA deadline for SonicWall SMA 1000, Rocket TE Web and Movable Type, and by 2 January vCenter must be on 8.0 U3n / 9.0.2.0400 / 9.1.2.0100 and PaperCut on 26.0.8: finish those, keep the Exchange OWA mitigation in place and rotate Entra app secrets for Ivanti cloud ITSM and Click",
  "lede": "The 06:05 full rescan found nothing new to patch since the previous runs: no new CISA KEV batch, no Microsoft advisory or out-of-band update, and no new CERT-EU advisory. The 30 December KEV additions still stand (VMware vCenter CVE-2026-149566 with the November builds still vulnerable, three Trellix HX flaws and four PaperCut NG/MF flaws, all due 2 January), while stolen SaaS app credentials (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click) are still used to read Microsoft 365 mail through Graph. KEV deadlines fall today (SonicWall SMA 1000, Rocket TE Web, Movable Type), on 1 January (GLPI, Nu HTML Checker, CAREL boss) and on 2 January, and Office Online Server leaves support today.",
  "figs": [
@@ -603,6 +603,54 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 31",
+   "p",
+   "TODAY: 20:05 check found no new CISA KEV additions, Microsoft advisories or out-of-band updates, no new CERT-EU advisory and no new exploited zero-day since 19:05.",
+   "Nothing new to patch tonight; the priorities set this morning stand, with the SonicWall SMA 1000, Rocket TE Web and Movable Type deadline ending today.",
+   [
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/"
+    ],
+    [
+     "CERT-EU",
+     "https://cert.europa.eu/publications/security-advisories/"
+    ]
+   ]
+  ],
+  [
+   "Dec 31",
+   "p",
+   "TODAY: 21:05 check found no new CISA KEV additions, Microsoft advisories or out-of-band updates and no new exploited zero-days; new news covers the Zoho, Vail Resorts and Nestlé (Entra ID directory) breaches.",
+   "No change to patch priorities; the Nestlé leak is a reminder that a stolen Entra ID directory export gives attackers a full staff list for phishing.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 31",
+   "p",
+   "TODAY: 23:06 check found no new CISA KEV additions, Microsoft advisories or out-of-band updates, no new CERT-EU advisory and no new exploited zero-day since the 22:05 run.",
+   "Nothing new to act on; the KEV deadlines for SonicWall SMA 1000, Rocket TE Web and Movable Type end today, and those for 1 and 2 January still stand.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+    ],
+    [
+     "CERT-EU",
+     "https://cert.europa.eu/publications/security-advisories/"
     ]
    ]
   ]
@@ -5369,6 +5417,54 @@
   ]
  ],
  "news": [
+  [
+   "2026-12-30",
+   "news",
+   "BleepingComputer",
+   "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+   "BleepingComputer reports that the NSA has confirmed weaknesses in elliptic-curve, DSA and Diffie-Hellman cryptography, adding pressure to plan migration away from those algorithms.",
+   "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "BleepingComputer",
+   "Vail Resorts data breach exposed personal info of 8.9 million guests",
+   "Have I Been Pwned counted 8.9 million unique emails in Vail Resorts data that the Inception extortion gang leaked on 6 December, including names, contact details, birth dates and partial card details.",
+   "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "BleepingComputer",
+   "Zoho confirms data breach after hackers compromise employee accounts",
+   "Zoho says social engineering gave attackers two employees' work accounts and access to an internal system holding customer interaction records; it says passwords, payment and business data were not taken.",
+   "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "BleepingComputer",
+   "Anthropic confirms failed cyberattacks amid Google AI breach",
+   "Anthropic says it fended off attacks around the time Google lost Gemini model code to intruders and plans to raise security spending; whether one actor was behind both is not known.",
+   "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+  ],
+  [
+   "2026-12-21",
+   "news",
+   "BleepingComputer",
+   "Nestlé data breach exposed information of 1 million accounts",
+   "Over a million accounts' emails and personal details from a Nestlé Microsoft Entra ID directory leaked by the extortion group The Cabal were loaded into Have I Been Pwned; Nestlé confirmed unauthorized access.",
+   "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/"
+  ],
+  [
+   "2026-12-31",
+   "pl",
+   "Sekurak",
+   "Cyberbezpieczeństwo bankowości internetowej i mobilnej według raportu Banku Pekao",
+   "Sekurak reviews a Bank Pekao report on the security of online and mobile banking and the threats customers face.",
+   "https://sekurak.pl/cyberbezpieczenstwo-bankowosci-internetowej-i-mobilnej-wedlug-raportu-banku-pekao/"
+  ],
   [
    "2026-12-31",
    "news",

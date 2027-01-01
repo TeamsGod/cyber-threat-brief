@@ -1,8 +1,8 @@
 {
- "date": "2026-12-31",
- "generated": "Thursday 31 December 2026, 23:06 CET",
- "headline": "Today is the CISA deadline for SonicWall SMA 1000, Rocket TE Web and Movable Type, and by 2 January vCenter must be on 8.0 U3n / 9.0.2.0400 / 9.1.2.0100 and PaperCut on 26.0.8: finish those, keep the Exchange OWA mitigation in place and rotate Entra app secrets for Ivanti cloud ITSM and Click",
- "lede": "The 06:05 full rescan found nothing new to patch since the previous runs: no new CISA KEV batch, no Microsoft advisory or out-of-band update, and no new CERT-EU advisory. The 30 December KEV additions still stand (VMware vCenter CVE-2026-149566 with the November builds still vulnerable, three Trellix HX flaws and four PaperCut NG/MF flaws, all due 2 January), while stolen SaaS app credentials (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click) are still used to read Microsoft 365 mail through Graph. KEV deadlines fall today (SonicWall SMA 1000, Rocket TE Web, Movable Type), on 1 January (GLPI, Nu HTML Checker, CAREL boss) and on 2 January, and Office Online Server leaves support today.",
+ "date": "2027-01-01",
+ "generated": "Friday 1 January 2027, 04:07 CET",
+ "headline": "Today is the CISA deadline for GLPI, Nu HTML Checker and CAREL boss, and tomorrow vCenter must be on 8.0 U3n / 9.0.2.0400 / 9.1.2.0100, PaperCut on 26.0.8 or 25.0.15 and Trellix HX patched: finish those, keep the Exchange OWA mitigation in place and rotate Entra app secrets for Ivanti cloud ITSM and Click.",
+ "lede": "The New Year full rescan found nothing new to patch since the last 31 December run: no new CISA KEV batch, no Microsoft advisory or out-of-band update, and no new CERT-EU advisory. The 30 December KEV additions (VMware vCenter CVE-2026-149566, three Trellix HX flaws and PaperCut NG/MF) fall due on 2 January, while stolen SaaS app credentials (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click) are still used to read Microsoft 365 mail through Graph. Office Online Server left support on 31 December, and the next Microsoft fixes are expected on Patch Tuesday, 12 January.",
  "figs": [
   [
    "53",
@@ -14,7 +14,7 @@
   ],
   [
    "Today",
-   "CISA KEV deadline (SonicWall SMA 1000, Rocket TE Web, Movable Type CVE-2026-139968); next Jan 1 (GLPI, Nu HTML Checker, CAREL boss), Jan 2 (vCenter, Trellix HX, PaperCut)"
+   "CISA KEV deadline (GLPI, Nu HTML Checker, CAREL boss); next Jan 2 (vCenter, Trellix HX, PaperCut)"
   ],
   [
    "3",
@@ -53,7 +53,7 @@
   [
    "Dec 31",
    "d",
-   "TODAY: Office Online Server reaches end of support: no more security fixes after 31 December, per Microsoft guidance published 15 December.",
+   "Office Online Server reached end of support: no more security fixes after 31 December, per Microsoft guidance published 15 December.",
    "OOS runs on IIS and .NET, the layers under mass attack this month. After the 31st any new IIS or .NET flaw stays open on it, so patch now, take it off the internet and plan the move away.",
    [
     [
@@ -79,18 +79,6 @@
    ]
   ],
   [
-   "Dec 23",
-   "x",
-   "Microsoft's Storm-3429 analysis shows the Ivanti attackers added their own secrets and certificates to other apps and service principals in victim tenants between 18 and 21 December and later signed in with them; some also pulled Azure storage keys and AKS admin credentials.",
-   "Rotating only the Ivanti integration secret does not remove this access: we must audit every app credential added since 17 December and keep the logs before retention expires.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
-    ]
-   ]
-  ],
-  [
    "Dec 26",
    "d",
    "CISA KEV deadline for Movable Type CVE-2026-125615 and CVE-2026-144980 and Quantum CatDV CVE-2026-156441 and CVE-2026-156442 (reported).",
@@ -103,18 +91,6 @@
     [
      "Tech Insider",
      "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
-    ]
-   ]
-  ],
-  [
-   "Dec 23",
-   "p",
-   "Microsoft discloses CVE-2026-126983, an SMB signing flaw in Windows 11 and Windows Server 2022/2025 with AES-GMAC and Multichannel; no update yet, workarounds published (reported 24 Dec).",
-   "Not exploited, but an attacker on our network path could tamper with signed SMB traffic. Apply SMB encryption or the AES-CMAC workaround on sensitive file servers until a fix ships.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
     ]
    ]
   ],
@@ -365,8 +341,8 @@
   [
    "Dec 31",
    "d",
-   "TODAY: CISA KEV deadline for SonicWall SMA 1000 CVE-2026-152654, Rocket Terminal Emulator Web CVE-2026-155261 and Movable Type CVE-2026-139968.",
-   "The federal deadline is today; treat it as ours if we have SMA 1000 appliances or Rocket TE Web.",
+   "CISA KEV deadline for SonicWall SMA 1000 CVE-2026-152654, Rocket Terminal Emulator Web CVE-2026-155261 and Movable Type CVE-2026-139968.",
+   "The federal deadline passed on 31 December; any SMA 1000 appliance or Rocket TE Web still unpatched should be treated as possibly compromised.",
    [
     [
      "BleepingComputer",
@@ -457,8 +433,8 @@
   [
    "Jan 1",
    "d",
-   "CISA KEV deadline for Nu HTML Checker CVE-2026-161211, GLPI CVE-2026-52728 and CVE-2020-15175, and CAREL boss CVE-2026-149358.",
-   "Holiday deadline: patch GLPI and any self-hosted validator before New Year, as attackers count on thin holiday staffing.",
+   "TODAY: CISA KEV deadline for Nu HTML Checker CVE-2026-161211, GLPI CVE-2026-52728 and CVE-2020-15175, and CAREL boss CVE-2026-149358.",
+   "The federal deadline is today; GLPI and any self-hosted Nu HTML Checker must be patched or taken offline now, as attackers count on thin holiday staffing.",
    [
     [
      "CISA",
@@ -569,7 +545,7 @@
   [
    "Dec 31",
    "d",
-   "TODAY: 06:05 full rescan of the monitored feeds found no new KEV additions, Microsoft advisories, out-of-band updates or CERT-EU advisories; new overnight items are incidents (Rhode Island courts, Slovakia government) and a Unit 42 report on fake IT support calls ending in AzCopy data theft.",
+   "The 06:05 full rescan of the monitored feeds found no new KEV additions, Microsoft advisories, out-of-band updates or CERT-EU advisories; new overnight items are incidents (Rhode Island courts, Slovakia government) and a Unit 42 report on fake IT support calls ending in AzCopy data theft.",
    "Nothing new to patch; the work today is the SonicWall SMA 1000, Rocket TE Web and Movable Type deadline, finishing vCenter and PaperCut before 2 January, and a quick hunt for AzCopy runs on user endpoints.",
    [
     [
@@ -584,20 +560,8 @@
   ],
   [
    "Dec 31",
-   "p",
-   "TODAY: 15:05 check found no new CISA KEV additions, Microsoft advisories or out-of-band updates, and no new CERT-EU advisory; GitHub says it fixed an undisclosed Actions control-plane flaw with no user action required.",
-   "Nothing new to patch; GitHub's fix needs no action from us, so the priorities set this morning stand.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 31",
    "x",
-   "TODAY: ZeroTier discloses a breach of its Legacy Central platform (18-22 Dec) through a suspected zero-day; hosted controller keys may have been exposed and users are told to recreate networks and reset MFA.",
+   "ZeroTier discloses a breach of its Legacy Central platform (18-22 Dec) through a suspected zero-day; hosted controller keys may have been exposed and users are told to recreate networks and reset MFA.",
    "If any team or vendor uses ZeroTier-hosted networks for remote access, an attacker holding controller keys could add rogue devices to those networks; self-hosted controllers are not affected.",
    [
     [
@@ -607,42 +571,10 @@
    ]
   ],
   [
-   "Dec 31",
+   "Jan 1",
    "p",
-   "TODAY: 20:05 check found no new CISA KEV additions, Microsoft advisories or out-of-band updates, no new CERT-EU advisory and no new exploited zero-day since 19:05.",
-   "Nothing new to patch tonight; the priorities set this morning stand, with the SonicWall SMA 1000, Rocket TE Web and Movable Type deadline ending today.",
-   [
-    [
-     "SecurityWeek",
-     "https://www.securityweek.com/"
-    ],
-    [
-     "CERT-EU",
-     "https://cert.europa.eu/publications/security-advisories/"
-    ]
-   ]
-  ],
-  [
-   "Dec 31",
-   "p",
-   "TODAY: 21:05 check found no new CISA KEV additions, Microsoft advisories or out-of-band updates and no new exploited zero-days; new news covers the Zoho, Vail Resorts and Nestlé (Entra ID directory) breaches.",
-   "No change to patch priorities; the Nestlé leak is a reminder that a stolen Entra ID directory export gives attackers a full staff list for phishing.",
-   [
-    [
-     "BleepingComputer",
-     "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/"
-    ],
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
-    ]
-   ]
-  ],
-  [
-   "Dec 31",
-   "p",
-   "TODAY: 23:06 check found no new CISA KEV additions, Microsoft advisories or out-of-band updates, no new CERT-EU advisory and no new exploited zero-day since the 22:05 run.",
-   "Nothing new to act on; the KEV deadlines for SonicWall SMA 1000, Rocket TE Web and Movable Type end today, and those for 1 and 2 January still stand.",
+   "TODAY: 00:05 full rescan and the hourly checks through 04:07 found no new CISA KEV additions, Microsoft advisories, out-of-band updates or CERT-EU advisories; only new item is the exploited Forgejo flaw CVE-2026-159194 (P1).",
+   "Nothing new to patch; today is the KEV deadline for GLPI, Nu HTML Checker and CAREL boss, and vCenter, Trellix HX and PaperCut are due tomorrow.",
    [
     [
      "The Hacker News",
@@ -651,6 +583,30 @@
     [
      "CERT-EU",
      "https://cert.europa.eu/publications/security-advisories/"
+    ]
+   ]
+  ],
+  [
+   "Jan 12",
+   "p",
+   "January 2027 Patch Tuesday (second Tuesday of the month); watch for the permanent Exchange OWA fix and the SMB signing CVE-2026-126983 fix.",
+   "This is the earliest scheduled date for fixes to the two Microsoft issues that today rely on mitigations only; plan test and rollout windows for the week of 12 January.",
+   [
+    [
+     "MSRC Security Update Guide",
+     "https://msrc.microsoft.com/update-guide"
+    ]
+   ]
+  ],
+  [
+   "Dec 24",
+   "p",
+   "Forgejo ships 15.0.15 and 17.0.5 to fix CVE-2026-159194, an Actions secret-theft flaw already abused against Codeberg.",
+   "Self-hosted Forgejo instances let any signed-in user steal repository secrets until patched; low exposure for us unless a team runs Forgejo.",
+   [
+    [
+     "SecurityOnline",
+     "https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/"
     ]
    ]
   ]
@@ -3979,6 +3935,27 @@
      "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/"
     ]
    ]
+  ],
+  [
+   "P1",
+   "CVE-2026-159194",
+   "Forgejo self-hosted Git forge before 15.0.15 (LTS) and 16.0.0 to before 17.0.5 (16.x unsupported)",
+   "Forgejo",
+   9.9,
+   1,
+   "Exploited before the fix against the Forgejo organization on Codeberg (unauthorized commits seen 22 Dec); fixed in 15.0.15 and 17.0.5 (24 Dec); not in CISA KEV",
+   "If anyone runs Forgejo (or a Codeberg mirror workflow), upgrade to 15.0.15 or 17.0.5, or set ENABLED=false under [actions] in app.ini until patched; rotate repository secrets and review pull_request_target runs and unexpected commits.",
+   "Any low-privileged signed-in user can trigger pull_request_target Actions workflows with a crafted base ref and steal repository secrets (deploy keys, cloud tokens), which can lead on to CI/CD and cloud compromise. Exposure for us is low unless a team hosts Forgejo; secrets stolen before patching stay valid until rotated.",
+   [
+    [
+     "SecurityOnline",
+     "https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/"
+    ],
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -5414,9 +5391,49 @@
   [
    "IT-Connect: CVE-2026-149566 in VMware vCenter is now being exploited",
    "https://www.it-connect.tech/vmware-vcenter-vulnerability-patched-in-december-is-now-under-active-exploitation-cve-2026-149566/"
+  ],
+  [
+   "Forgejo zero-day CVE-2026-159194 exploited (SecurityOnline)",
+   "https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/"
+  ],
+  [
+   "ThreatsDay roundup, 1 Jan 2027 (The Hacker News)",
+   "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
   ]
  ],
  "news": [
+  [
+   "2027-01-01",
+   "news",
+   "The Hacker News",
+   "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+   "Weekly roundup covering a ShinyHunters theft of FBI personnel data, a large batch of OpenSSH 10.7 bug fixes, AI-directed ransomware and an exploited Forgejo flaw.",
+   "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+  ],
+  [
+   "2026-12-24",
+   "news",
+   "SecurityOnline",
+   "Forgejo zero-day CVE-2026-159194 exploited",
+   "Forgejo fixed a critical Actions flaw that lets any signed-in user run pull_request_target workflows and read repository secrets; it was abused against Codeberg before the patch.",
+   "https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "Help Net Security",
+   "Chicane: Open-source deception proxy for AI attackers",
+   "A new open-source proxy feeds automated AI-driven attackers decoy responses to slow them down and expose their activity.",
+   "https://www.helpnetsecurity.com/2026/12/31/chicane-open-source-deception-proxy-ai-attackers/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "Help Net Security",
+   "The identity security blind spots attackers are counting on",
+   "A roundup of year-end reports on identity weaknesses such as unmanaged machine identities and over-privileged accounts that attackers exploit.",
+   "https://www.helpnetsecurity.com/2026/12/31/identity-security-trends-2026-reports/"
+  ],
   [
    "2026-12-30",
    "news",
@@ -7463,7 +7480,7 @@
    "Poland",
    "Sekurak",
    "https://sekurak.pl/",
-   "Newest post 30 Dec"
+   "Newest post 31 Dec (sponsored)"
   ],
   [
    "Poland",
@@ -7493,31 +7510,31 @@
    "Research",
    "Google Threat Intelligence (Mandiant)",
    "https://cloud.google.com/blog/topics/threat-intelligence",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "Research",
    "Google Project Zero",
    "https://projectzero.google/",
-   "Not re-read in the 06:05 run; newest known post 18 Dec"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 18 Dec"
   ],
   [
    "Research",
    "Google Security Blog",
    "https://blog.google/security/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "Research",
    "Microsoft Threat Intelligence",
    "https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/",
-   "Not re-read in the 06:05 run; newest known post 23 Dec"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 23 Dec"
   ],
   [
    "Research",
    "Cisco Talos",
    "https://blog.talosintelligence.com/",
-   "Not re-read in the 06:05 run; newest known post 17 Dec"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 17 Dec"
   ],
   [
    "Research",
@@ -7529,49 +7546,49 @@
    "Research",
    "Check Point Research",
    "https://research.checkpoint.com/",
-   "Not re-read in the 06:05 run; newest known post 9 Dec"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 9 Dec"
   ],
   [
    "Research",
    "Kaspersky Securelist",
    "https://securelist.com/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "Research",
    "ESET Research",
    "https://www.eset.com/blog/en/research/",
-   "Not re-read in the 06:05 run; newest known post 17 Dec"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 17 Dec"
   ],
   [
    "Research",
    "Huntress",
    "https://www.huntress.com/blog",
-   "Not re-read in the 06:05 run; newest research 29 Dec"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest research 29 Dec"
   ],
   [
    "Research",
    "watchTowr Labs",
    "https://labs.watchtowr.com/",
-   "Not re-read in the 06:05 run; newest known post 5 Nov"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 5 Nov"
   ],
   [
    "Research",
    "Rapid7",
    "https://www.rapid7.com/blog/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "Research",
    "Dragos (OT/ICS)",
    "https://www.dragos.com/blog/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   "Feed copy ends 30 Dec 14:27 UTC; newer 30 Dec items found via search"
+   "Newest item 31 Dec"
   ],
   [
    "News",
@@ -7583,19 +7600,19 @@
    "News",
    "SecurityWeek",
    "https://www.securityweek.com/",
-   "Newest dated item 30 Dec"
+   "Newest items 31 Dec"
   ],
   [
    "News",
    "Dark Reading",
    "https://www.darkreading.com/",
-   "Not re-read in the 06:05 run; newest known item 30 Dec"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest known item 30 Dec"
   ],
   [
    "News",
    "The Record",
    "https://therecord.media/",
-   "Newest item 30 Dec"
+   "Newest items 30 Dec"
   ],
   [
    "News",
@@ -7607,7 +7624,7 @@
    "News",
    "Krebs on Security",
    "https://krebsonsecurity.com/",
-   "Not re-read in the 06:05 run; newest known post via digest"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest known post via digest"
   ],
   [
    "News",
@@ -7619,13 +7636,13 @@
    "News",
    "SANS ISC",
    "https://isc.sans.edu/",
-   "Not re-read in the 06:05 run"
+   "No diaries listed; newest podcast 28 Dec; InfoCON green"
   ],
   [
    "News",
    "Help Net Security",
    "https://www.helpnetsecurity.com/",
-   "Newest news 30 Dec"
+   "Newest news 31 Dec"
   ],
   [
    "News",
@@ -7637,19 +7654,19 @@
    "News",
    "SC Media",
    "https://www.scworld.com/",
-   "Not re-read in the 06:05 run; newest known item 28 Dec"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest known item 28 Dec"
   ],
   [
    "News",
    "CSO Online",
    "https://www.csoonline.com/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "News",
    "Infosecurity Magazine",
    "https://www.infosecurity-magazine.com/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "News",
@@ -7661,13 +7678,13 @@
    "News",
    "Cyber Security Hub",
    "https://www.cshub.com/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "News",
    "CyberBrief (daily)",
    "https://daily.cyberbrief.news/",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "Official",
@@ -7685,7 +7702,7 @@
    "Official",
    "CERT-EU threat intelligence",
    "https://cert.europa.eu/publications/threat-intelligence",
-   "Not re-read in the 06:05 run; earlier items kept"
+   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
   ],
   [
    "Official",
@@ -7709,7 +7726,7 @@
    "Official",
    "FBI IC3 public service announcements",
    "https://www.ic3.gov/PSA",
-   "Not re-read in the 06:05 run; newest PSA 17 Dec"
+   "Not re-read in the 1 Jan 00:05 holiday run; newest PSA 17 Dec"
   ],
   [
    "Official",

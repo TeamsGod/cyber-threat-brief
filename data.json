@@ -1,15 +1,15 @@
 {
  "date": "2027-01-01",
- "generated": "Friday 1 January 2027, 04:07 CET",
- "headline": "Today is the CISA deadline for GLPI, Nu HTML Checker and CAREL boss, and tomorrow vCenter must be on 8.0 U3n / 9.0.2.0400 / 9.1.2.0100, PaperCut on 26.0.8 or 25.0.15 and Trellix HX patched: finish those, keep the Exchange OWA mitigation in place and rotate Entra app secrets for Ivanti cloud ITSM and Click.",
- "lede": "The New Year full rescan found nothing new to patch since the last 31 December run: no new CISA KEV batch, no Microsoft advisory or out-of-band update, and no new CERT-EU advisory. The 30 December KEV additions (VMware vCenter CVE-2026-149566, three Trellix HX flaws and PaperCut NG/MF) fall due on 2 January, while stolen SaaS app credentials (Ivanti cloud ITSM, tracked by Microsoft as Storm-3429, and Click) are still used to read Microsoft 365 mail through Graph. Office Online Server left support on 31 December, and the next Microsoft fixes are expected on Patch Tuesday, 12 January.",
+ "generated": "Friday 1 January 2027, 12:06 CET",
+ "headline": "Delete the Foxit SSO / directory-sync app secret in Entra ID today (stolen secrets were used in 100 tenants on 31 Dec), then finish today's GLPI, Nu HTML Checker and CAREL KEV items and tomorrow's vCenter 8.0 U3n / 9.0.2.0400 / 9.1.2.0100, PaperCut 26.0.8 / 25.0.15 and Trellix HX deadlines; keep the Exchange OWA mitigation and rotate Ivanti cloud ITSM, Click, MSPbots and Rewst app secrets.",
+ "lede": "Foxit disclosed on 1 January that a cross-tenant flaw in its Admin Console let attackers take customer integration credentials; Huntress saw the stolen Foxit app secrets sign in to 100 Entra ID tenants on 31 December, the fourth SaaS app-secret campaign against Microsoft 365 tenants this fortnight after Ivanti cloud ITSM (Storm-3429), Click and the MSPbots / Rewst breaches. CISA also added HaloPSA Halo2Shell to KEV with a 3 January deadline, while the 30 December additions (vCenter CVE-2026-149566, Trellix HX, PaperCut) fall due tomorrow. No Microsoft advisory, out-of-band update or new CERT-EU advisory has appeared since the morning scan; the next Microsoft fixes are expected on Patch Tuesday, 12 January.",
  "figs": [
   [
-   "53",
+   "54",
    "patch-today items"
   ],
   [
-   "76",
+   "79",
    "queue entries marked exploited"
   ],
   [
@@ -571,22 +571,6 @@
    ]
   ],
   [
-   "Jan 1",
-   "p",
-   "TODAY: 00:05 full rescan and the hourly checks through 04:07 found no new CISA KEV additions, Microsoft advisories, out-of-band updates or CERT-EU advisories; only new item is the exploited Forgejo flaw CVE-2026-159194 (P1).",
-   "Nothing new to patch; today is the KEV deadline for GLPI, Nu HTML Checker and CAREL boss, and vCenter, Trellix HX and PaperCut are due tomorrow.",
-   [
-    [
-     "The Hacker News",
-     "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
-    ],
-    [
-     "CERT-EU",
-     "https://cert.europa.eu/publications/security-advisories/"
-    ]
-   ]
-  ],
-  [
    "Jan 12",
    "p",
    "January 2027 Patch Tuesday (second Tuesday of the month); watch for the permanent Exchange OWA fix and the SMB signing CVE-2026-126983 fix.",
@@ -607,6 +591,110 @@
     [
      "SecurityOnline",
      "https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/"
+    ]
+   ]
+  ],
+  [
+   "Dec 25",
+   "x",
+   "MSPbots discloses unauthorised access to its platform; Huntress sees stolen Microsoft 365 app secrets and IT Glue passwords used against MSPs and their clients.",
+   "Any MSP using MSPbots for our tenant could have had its Entra app secrets copied, which gives app-level access to our mail and directory until those secrets are rotated.",
+   [
+    [
+     "Channel Insider",
+     "https://www.channelinsider.com/security/halopsa-mspbots-security-incidents-msp-response/"
+    ]
+   ]
+  ],
+  [
+   "Dec 26",
+   "x",
+   "Rewst blocks unauthorised access to its Rewst Classic US automation instance; it has not confirmed credential theft but advises rotating every secret stored there.",
+   "Rewst workflows hold Microsoft 365 delegated permissions and RMM keys for client tenants, so partners using it should rotate secrets and disable the Rewst Classic apps in Entra ID.",
+   [
+    [
+     "Field Effect",
+     "https://fieldeffect.com/blog/rewst-classic-us-security-incident"
+    ]
+   ]
+  ],
+  [
+   "Dec 28",
+   "p",
+   "OpenSSH 10.7 ships with 21 CVE fixes, led by Kerberos ticket substitution in sshd (CVE-2026-161184, 8.2) and a client use-after-free in -O proxy mode; no exploitation known.",
+   "Routine Linux and appliance patching; the serious bugs need non-default settings (Kerberos authentication, -O proxy), so exposure for us is low.",
+   [
+    [
+     "Openwall oss-security",
+     "https://www.openwall.com/lists/oss-security/2026/12/28/5"
+    ],
+    [
+     "Corgea",
+     "https://corgea.com/research/openssh-10-7-kerberos-mux-proxy-security-fixes-cve-2026-161184-december-2026/"
+    ]
+   ]
+  ],
+  [
+   "Jan 1",
+   "p",
+   "TODAY: the 06:05 full rescan found no new CISA KEV additions, Microsoft advisories, out-of-band updates or CERT-EU advisories; it added the MSPbots and Rewst Classic MSP-platform breaches and OpenSSH 10.7 to the queue.",
+   "The immediate work is unchanged: meet today's and tomorrow's KEV deadlines and ask partners whether MSPbots or Rewst touch our tenant.",
+   [
+    [
+     "CERT-EU",
+     "https://cert.europa.eu/publications/security-advisories/"
+    ],
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/"
+    ]
+   ]
+  ],
+  [
+   "Jan 1",
+   "x",
+   "TODAY: Foxit confirms attackers used a cross-tenant flaw in its Admin Console to take customer integration credentials; Huntress saw Foxit app secrets used to sign in to 100 Entra ID tenants on 31 Dec.",
+   "Any tenant with Foxit PDF SSO or directory sync has an app secret that may be in attacker hands; it must be deleted by us, the vendor hotfix does not revoke it.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+    ]
+   ]
+  ],
+  [
+   "Dec 31",
+   "x",
+   "CISA adds HaloPSA Halo2Shell CVE-2026-160777 to KEV, federal deadline 3 Jan 2027.",
+   "Confirms active exploitation of self-hosted HaloPSA; if we or an MSP run it, it must be patched and checked for planted API keys before the weekend ends.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+    ]
+   ]
+  ],
+  [
+   "Jan 3",
+   "d",
+   "CISA KEV deadline for HaloPSA CVE-2026-160777 (Halo2Shell).",
+   "Self-hosted HaloPSA must be on 2.250.115 or 2.264.9 by then, with the IoC checks done.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+    ]
+   ]
+  ],
+  [
+   "Jan 1",
+   "p",
+   "TODAY: 11:05 check found no new CISA KEV additions, Microsoft advisories, out-of-band updates or CERT-EU advisories since 10:07; The Hacker News roundup notes Kaseya asking customers to rotate credentials after the Simplesat, Rewst and MSPbots incidents.",
+   "Priorities are unchanged: Foxit app-secret deletion and today's and tomorrow's KEV deadlines; MSP partners on Kaseya-linked tools should confirm their credential rotation.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
     ]
    ]
   ]
@@ -879,6 +967,23 @@
   ],
   [
    "P0",
+   "Foxit Admin Console breach (cross-tenant flaw, no CVE named)",
+   "Foxit Admin Console and Foxit PDF SSO / directory sync: Entra ID app registrations created for Foxit",
+   "Foxit",
+   null,
+   1,
+   "Exploited: Foxit says attackers abused a cross-tenant authorization flaw in its Admin Console and took customer integration settings and credentials (activity since 24 Nov, detected 29 Dec); Huntress saw client-secret sign-ins to Foxit apps in 100 tenants on 31 Dec; Foxit has hotfixed the console and blocked known IPs, but the hotfix does not revoke secrets",
+   "Today: in Entra ID find the Foxit SSO / directory sync app registration, delete its client secret and any older Foxit secrets, and pause directory sync (do not issue a new secret until Foxit says so); check sign-in logs for service principal sign-ins from 149.88.98.71 on 31 Dec; review the app's Graph permissions, admin consent, directory roles and Azure role assignments; export Entra audit/sign-in, Graph activity and Azure Activity logs for 31 Dec",
+   "With a stolen Foxit app secret an attacker can sign in to our tenant as that app, no user or MFA involved, and use whatever Graph permissions it was granted (directory read at least); Huntress saw token requests for Exchange Online, Key Vault, Storage and Azure Resource Manager. Secrets stay valid until we delete them, so the vendor's fix does not protect us.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+    ]
+   ]
+  ],
+  [
+   "P0",
    "CVE-2026-90436",
    "Citrix Endpoint Management - XenMobile Server (on-premises) before 10.15 Rolling Patch 15 and before 10.16 Rolling Patch 10 (Apache Axis 1.4 component)",
    "Citrix (Cloud Software Group)",
@@ -926,10 +1031,14 @@
    "Halo",
    9.3,
    1,
-   "Exploited: Halo confirms limited exploitation of unpatched self-hosted servers (28 Dec); Dutch NCSC-NL advisory NCSC-2026-0602 (29 Dec) assigns CVE-2026-160777 (CVSS 4.0 9.3, tickets API) and CVE-2026-160778 (9.2, knowledge-base voting, not known exploited); fixed in 2.250.115 (stable) and 2.264.9 (beta); hosted instances patched",
+   "Exploited; added to CISA KEV on 31 Dec with a federal deadline of 3 Jan 2027. Exploited: Halo confirms limited exploitation of unpatched self-hosted servers (28 Dec); Dutch NCSC-NL advisory NCSC-2026-0602 (29 Dec) assigns CVE-2026-160777 (CVSS 4.0 9.3, tickets API) and CVE-2026-160778 (9.2, knowledge-base voting, not known exploited); fixed in 2.250.115 (stable) and 2.264.9 (beta); hosted instances patched",
    "Back up the database and keep logs, then upgrade self-hosted HaloPSA to 2.250.115 or 2.264.9 today (or keep it offline); run Halo's IoC checks even after patching (IIS log patterns, new admin API keys, admin password resets, new Windows accounts or scheduled tasks, outbound TCP 4444); make sure Halo's SQL account is not sysadmin and xp_cmdshell is off; rotate credentials stored in the PSA",
    "Without signing in, an attacker can create an admin API key, reset the admin password and run commands on the Windows server, up to SYSTEM. Public exploit code is in use, and a PSA holds credentials and remote-access links to every managed customer, so a compromise spreads to MSP-managed environments; patching does not remove keys or accounts already planted.",
    [
+    [
+     "The Hacker News (CISA KEV, 1 Jan)",
+     "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+    ],
     [
      "NCSC-NL advisory via Ministry of Cyber Affairs",
      "https://ministryofcyberaffairs.com/news/netherlands-ncsc-nl-warns-critical-halo2shell-flaw-cve-2026-160777-is-actively-exploited-on-self-hosted-halopsa-servers-a8e716a1-a272-479b-abe6-7051900f8455"
@@ -945,10 +1054,6 @@
     [
      "The Hacker News (27 Dec)",
      "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
-    ],
-    [
-     "The Hacker News (Lupovis, 31 Dec)",
-     "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
     ]
    ]
   ],
@@ -2070,6 +2175,31 @@
     [
      "iPCrime (KEV list)",
      "https://www.ipcrime.com/2026/12/29/cisa-kev-2026-12-29-4-exploited-vulnerabilities/"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "MSPbots (25 Dec) and Rewst Classic US (26 Dec) breaches (no CVE)",
+   "MSP automation platforms MSPbots and Rewst Classic (US instance app.rewst.io) with Microsoft 365 / Entra, IT Glue, Hudu and RMM integrations",
+   "MSPbots / Rewst",
+   null,
+   1,
+   "Exploited: MSPbots disclosed unauthorised access on 25 Dec and Huntress saw stolen Microsoft 365 app secrets and IT Glue passwords abused; Rewst blocked access to its Classic US instance on 26 Dec and has not confirmed credential theft; no patch involved",
+   "Ask every MSP or outsourcing partner whether they use MSPbots or Rewst Classic for our tenant. If so: disable those enterprise apps in Entra ID, revoke their API keys and tokens, create new secrets for any MSP-registered apps and delete the old ones, rotate passwords reachable through IT Glue/Hudu, and review Entra audit and sign-in logs from 23 Dec",
+   "These platforms store the app secrets, delegated Microsoft permissions and documentation-tool passwords MSPs use to manage client tenants, so an intruder can sign in to our Microsoft 365 as a trusted app, read mail through Graph or add new admins without phishing anyone. Revoking the key in the vendor tool does not help if the secret was already copied; it must be rotated at the source in Entra ID.",
+   [
+    [
+     "Channel Insider",
+     "https://www.channelinsider.com/security/halopsa-mspbots-security-incidents-msp-response/"
+    ],
+    [
+     "Field Effect",
+     "https://fieldeffect.com/blog/rewst-classic-us-security-incident"
+    ],
+    [
+     "Rewst status page",
+     "https://status-us.rewst.io/history/fd4f7ee563a73795"
     ]
    ]
   ],
@@ -3317,6 +3447,31 @@
   ],
   [
    "P2",
+   "CVE-2026-161184 (+20 in OpenSSH 10.7)",
+   "OpenSSH before 10.7 / 10.7p1 (sshd with KerberosAuthentication, ssh client -O proxy multiplexing, portable builds with LDNS)",
+   "OpenBSD / OpenSSH",
+   8.2,
+   0,
+   "Patch released 28 Dec (OpenSSH 10.7); no public exploit, not in CISA KEV; distro packages still arriving",
+   "Pick up OpenSSH 10.7 from your Linux distribution and network-appliance vendors as packages ship; prioritise servers that use KerberosAuthentication and jump hosts where admins use ssh -O proxy",
+   "The worst flaw lets an on-path attacker between sshd and the Kerberos KDC, who already has a valid login, swap tickets to log in as someone else; it only applies when KerberosAuthentication is on (off by default). The client use-after-free needs the non-default -O proxy mode, and the remaining 18 CVEs are rated low (2.8-4.2), so this is routine patching rather than an emergency.",
+   [
+    [
+     "Openwall oss-security",
+     "https://www.openwall.com/lists/oss-security/2026/12/28/5"
+    ],
+    [
+     "Corgea",
+     "https://corgea.com/research/openssh-10-7-kerberos-mux-proxy-security-fixes-cve-2026-161184-december-2026/"
+    ],
+    [
+     "Phoronix",
+     "https://phoronix.com/news/OpenSSH-10.7-Released"
+    ]
+   ]
+  ],
+  [
+   "P2",
    "CVE-2026-135312",
    "Windows Narrator lock-screen bypass",
    "Microsoft",
@@ -3985,6 +4140,8 @@
   ],
   "note": "Tallies differ by source: BleepingComputer counts 1,541 flaws and Security Boulevard 1,323 with 102 critical. Bars are to scale.",
   "list": [
+   "<b>Foxit (1 Jan):</b> stolen client secrets for Foxit SSO / directory sync Entra app registrations were used in 100 tenants on 31 Dec; delete the secret yourself, the vendor hotfix does not revoke it.",
+   "<b>MSP tools are the newest route into tenants.</b> MSPbots (25 Dec) and Rewst Classic US (26 Dec) were breached; both hold Microsoft 365 app secrets and delegated permissions for client tenants. If a partner uses them, disable their enterprise apps in Entra ID and make the partner rotate secrets at the source.",
    "<b>SMB signing flaw with no patch.</b> CVE-2026-126983 lets someone who intercepts AES-GMAC-signed SMB sessions with Multichannel change files on Windows 11 and Server 2022/2025. Microsoft is still building the fix; meanwhile require SMB encryption, switch signing to AES-CMAC or disable Multichannel on sensitive file servers.",
    "<b>Defender web protection gap on iPhone.</b> On iOS 27, Apple Connectivity Assist can switch traffic to cellular so phishing and blocked sites still open while Defender for Endpoint reports a block (Message Center MC1603750). No fix date yet: have users turn off Connectivity Assist in Wi-Fi settings, globally and per network.",
    "<b>IIS: verify, do not assume.</b> Three layers are needed: the December .NET update (NemesIIS), the out-of-band Windows update (CVE-2026-105519) and the cumulative update (IIS2Bleed, on the CISA exploited list, deadline passed on 19 December). Remember the less obvious IIS hosts: Exchange, SharePoint, WSUS and Remote Desktop Web. Confirm the reboot and rotate machine keys on anything exposed before patching.",
@@ -4018,9 +4175,21 @@
  "stories": [
   [
    "Identity",
+   "Foxit Admin Console breach leaks Entra app secrets",
+   "Attackers abused a cross-tenant flaw in Foxit's Admin Console to steal customer integration secrets and used them to sign in to 100 Entra ID tenants on 31 December.",
+   "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+  ],
+  [
+   "Identity",
    "Attackers read Microsoft 365 mail with app secrets stolen from Ivanti",
    "Microsoft tracks the campaign as Storm-3429: integration secrets customers stored in Ivanti's cloud ITSM were used to sign in as the app, search mailboxes through Graph and add attacker-owned secrets to other apps, so rotating only the Ivanti secret is not enough.",
    "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+  ],
+  [
+   "Identity",
+   "MSP automation platforms MSPbots and Rewst breached days apart",
+   "MSPbots and Rewst Classic, tools MSPs use to run scripts and reports across client Microsoft 365 tenants, disclosed intrusions on 25 and 26 December; Huntress saw stolen app secrets and IT Glue passwords used, so clients should have partners rotate secrets and disable the apps.",
+   "https://www.channelinsider.com/security/halopsa-mspbots-security-incidents-msp-response/"
   ],
   [
    "Mail server",
@@ -4063,18 +4232,6 @@
    "Samba and Proxmox fix critical flaws in on-prem infrastructure",
    "Samba's December release fixes 15 flaws, two of them pre-auth and rated 9.8 in the AD DC and RPC services, and Proxmox VE fixes a console flaw that gives VM users root on the host (9.9); neither is known to be exploited.",
    "https://securityonline.info/samba-security-updates-15-flaws-cve-2026-135113/"
-  ],
-  [
-   "Microsoft",
-   "Exchange OWA zero-day still has only a mitigation",
-   "CVE-2026-145693 lets a crafted email run script in a victim's OWA session; Exchange Online is not affected, and the automatic mitigation reaches only servers on the June 2026 update or later.",
-   "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/"
-  ],
-  [
-   "KEV",
-   "GLPI, Nu HTML Checker and CAREL boss join CISA's exploited list",
-   "CISA added four exploited flaws on 29 December, including two in the GLPI service desk and the validator flaw used to breach W3C, with a 1 January federal deadline.",
-   "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
   ]
  ],
  "steps": [
@@ -5399,9 +5556,165 @@
   [
    "ThreatsDay roundup, 1 Jan 2027 (The Hacker News)",
    "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+  ],
+  [
+   "Channel Insider: HaloPSA and MSPbots security incidents",
+   "https://www.channelinsider.com/security/halopsa-mspbots-security-incidents-msp-response/"
+  ],
+  [
+   "Field Effect: Rewst Classic US security incident",
+   "https://fieldeffect.com/blog/rewst-classic-us-security-incident"
+  ],
+  [
+   "Openwall: OpenSSH 10.7 released",
+   "https://www.openwall.com/lists/oss-security/2026/12/28/5"
+  ],
+  [
+   "Corgea: OpenSSH 10.7 security fixes",
+   "https://corgea.com/research/openssh-10-7-kerberos-mux-proxy-security-fixes-cve-2026-161184-december-2026/"
+  ],
+  [
+   "The Hacker News: Foxit Admin Console breach",
+   "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
   ]
  ],
  "news": [
+  [
+   "2027-01-01",
+   "news",
+   "The Hacker News",
+   "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+   "Anthropic disclosed that chat, project and artifact titles were sent by mistake to its fraud-detection vendor Sift for more than two years; a data-handling issue rather than an attack, but relevant to any team whose staff use Claude for work.",
+   "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+  ],
+  [
+   "2027-01-01",
+   "news",
+   "The Hacker News",
+   "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+   "Foxit says a cross-tenant flaw in its Admin Console exposed customer integration credentials, and Huntress saw the stolen Entra app secrets used in 100 tenants.",
+   "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+  ],
+  [
+   "2027-01-01",
+   "news",
+   "The Hacker News",
+   "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+   "CISA put the Halo2Shell authentication bypass in HaloPSA into its KEV catalog with a 3 January deadline.",
+   "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+  ],
+  [
+   "2027-01-01",
+   "news",
+   "The Hacker News",
+   "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+   "Zapier disclosed that an intruder using a staff account read customer records and Zap configurations between March and July 2026, so credentials typed into Zap steps should be rotated.",
+   "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+  ],
+  [
+   "2026-12-31",
+   "research",
+   "Unit 42",
+   "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns",
+   "Unit 42 explains how malware hides its command-and-control addresses in blockchain smart contracts (EtherHiding) and how to hunt for it.",
+   "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/"
+  ],
+  [
+   "2026-12-30",
+   "gov",
+   "UK NCSC",
+   "NCSC statement on algorithms requiring post-quantum cryptography migration",
+   "The UK NCSC backs the US agencies' list of algorithms that should move to post-quantum replacements first after AI-assisted cryptanalysis results.",
+   "https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "Dark Reading",
+   "The Good News: Cybersecurity's Bright Spots in 2026",
+   "A year-end look at defensive wins in 2026 despite a record run of breaches.",
+   "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "Help Net Security",
+   "Your AI agent just went rogue, and there's probably no incident plan",
+   "Argues most organisations lack an incident-response playbook for misbehaving AI agents and outlines what one should cover.",
+   "https://www.helpnetsecurity.com/2026/12/31/ai-incident-response-plan/"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "Security Affairs",
+   "U.S. CISA adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog",
+   "Covers the 30 December KEV batch whose federal deadline is 2 January.",
+   "https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+  ],
+  [
+   "2026-12-31",
+   "news",
+   "Security Affairs",
+   "US Warns of New AI-Driven Risks to Encryption and Urges Faster Post-Quantum Migration",
+   "Summarises the joint US guidance naming ECC, DSA and Diffie-Hellman as priorities for post-quantum migration.",
+   "https://securityaffairs.com/206951/security/us-warns-of-new-ai-driven-risks-to-encryption-and-urges-faster-post-quantum-migration.html"
+  ],
+  [
+   "2026-12-28",
+   "news",
+   "Channel Insider",
+   "HaloPSA and MSPbots Security Incidents: What MSPs Must Do",
+   "MSPbots' breach exposed stored Microsoft 365 app secrets and IT Glue credentials; the article lists revocation and rotation steps for MSPs and their clients.",
+   "https://www.channelinsider.com/security/halopsa-mspbots-security-incidents-msp-response/"
+  ],
+  [
+   "2026-12-27",
+   "research",
+   "Field Effect",
+   "Rewst Classic US security incident",
+   "Rewst blocked unauthorised access to its Classic US instance on 26 December; Field Effect advises rotating every integration secret and disabling related Entra apps.",
+   "https://fieldeffect.com/blog/rewst-classic-us-security-incident"
+  ],
+  [
+   "2026-12-28",
+   "research",
+   "Openwall oss-security",
+   "OpenSSH 10.7 released",
+   "OpenSSH 10.7 fixes a client use-after-free, Kerberos ticket substitution in sshd and many smaller issues, and moves to more frequent releases.",
+   "https://www.openwall.com/lists/oss-security/2026/12/28/5"
+  ],
+  [
+   "2026-12-31",
+   "research",
+   "Check Point Research",
+   "SnowSoul brings multiple ransomware lockers under a new extortion brand",
+   "Check Point links the SnowSoul, QingLong and United Legion ransomware families through shared victim IDs, contacts and infrastructure.",
+   "https://blog.checkpoint.com/security/snowsoul-brings-multiple-ransomware-lockers-under-a-new-extortion-brand/"
+  ],
+  [
+   "",
+   "research",
+   "Fortinet FortiGuard Labs",
+   "Portuguese pop-up campaign uses browser extensions to steal financial data",
+   "A Windows campaign posing as Microsoft software installs a malicious browser extension and remote-access module to steal banking data.",
+   "https://www.fortinet.com/blog/threat-research/portuguese-pop-up-campaign-uses-browser-extensions-to-steal-financial-data"
+  ],
+  [
+   "",
+   "research",
+   "GitGuardian",
+   "Shellpanel: GitHub CI internet scanner",
+   "A December wave planted malicious workflows in 144 more GitHub repositories, about 700 since July, using CI runners to scan the internet for flaws.",
+   "https://blog.gitguardian.com/shellpanel-github-ci-internet-scanner/"
+  ],
+  [
+   "",
+   "research",
+   "Bloom Security",
+   "Instructed to fail",
+   "Bloom found AI-agent instruction files such as AGENTS.md and CLAUDE.md in 141 public repos pointing to package or domain names anyone can register.",
+   "https://bloom.security/blog/instructed-to-fail"
+  ],
   [
    "2027-01-01",
    "news",
@@ -5465,14 +5778,6 @@
    "Anthropic confirms failed cyberattacks amid Google AI breach",
    "Anthropic says it fended off attacks around the time Google lost Gemini model code to intruders and plans to raise security spending; whether one actor was behind both is not known.",
    "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
-  ],
-  [
-   "2026-12-21",
-   "news",
-   "BleepingComputer",
-   "Nestlé data breach exposed information of 1 million accounts",
-   "Over a million accounts' emails and personal details from a Nestlé Microsoft Entra ID directory leaked by the extortion group The Cabal were loaded into Have I Been Pwned; Nestlé confirmed unauthorized access.",
-   "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/"
   ],
   [
    "2026-12-31",
@@ -7053,22 +7358,6 @@
   [
    "2026-12-23",
    "news",
-   "Dark Reading",
-   "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
-   "Dark Reading covers a new attack campaign aimed at WordPress sites, dubbed SyncPress.",
-   "https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza"
-  ],
-  [
-   "2026-12-23",
-   "gov",
-   "CISA",
-   "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-   "CISA listed two Six Apart Movable Type flaws and two Quantum CatDV Server flaws as exploited, with a federal deadline of 26 December (details via ipCrime, as the CISA page could not be read).",
-   "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
-  ],
-  [
-   "2026-12-23",
-   "news",
    "Tech Insider",
    "Movable Type CVE-2026-125615: KEV Came 22 Days After Fix",
    "Tech Insider lists the affected and fixed Movable Type builds for the exploited mt-wizard.cgi command injection and recommends the 22 December releases.",
@@ -7081,14 +7370,6 @@
    "Stormcast: 1.1.1.1 Blocked in Belgium; Apple Emergency Patch; skills.sh Infostealer",
    "The daily SANS podcast covers a Belgian block of Cloudflare's resolver, Apple's emergency iOS fix and the malicious AI skills on skills.sh.",
    "https://isc.sans.edu/podcastdetail/10230"
-  ],
-  [
-   "2026-12-23",
-   "pl",
-   "Niebezpiecznik",
-   "Co można znaleźć w Twojej infrastrukturze, zanim Ty to zauważysz? (sponsored)",
-   "Sponsored post presenting moje.cert.pl, CERT Polska's free service that scans an organisation's domains for vulnerabilities, exposed services and leaked credentials.",
-   "https://niebezpiecznik.pl/post/co-mozna-znalezc-w-twojej-infrastrukturze-zanim-ty-to-zauwazysz/"
   ],
   [
    "2026-12-22",
@@ -7195,14 +7476,6 @@
    "https://cert.pl/posts/2026/12/csirt-bughunting/"
   ],
   [
-   "2026-12-16",
-   "gov",
-   "UK NCSC",
-   "Supporting the UK through the migration to post-quantum cryptography",
-   "The NCSC explains how it will help organisations refocus on moving to post-quantum cryptography.",
-   "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography"
-  ],
-  [
    "2026-12-14",
    "gov",
    "CERT Polska",
@@ -7233,38 +7506,6 @@
    "2026-027: Critical Vulnerabilities in Citrix NetScaler Products",
    "CERT-EU flags 12 Citrix fixes, four critical, in NetScaler ADC, Gateway and SVM, with no exploitation reported at the time.",
    "https://cert.europa.eu/publications/security-advisories/2026-027/"
-  ],
-  [
-   "2026-12-10",
-   "gov",
-   "CERT-EU",
-   "2026-024: Critical Vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys",
-   "CERT-EU covers NemesIIS (CVE-2026-142748, exploited), IIS2Bleed (CVE-2026-145705) and the out-of-band fix for exploited CVE-2026-105519.",
-   "https://cert.europa.eu/publications/security-advisories/2026-024/"
-  ],
-  [
-   "2026-12-09",
-   "research",
-   "Check Point Research",
-   "Caspian Raven Targets Energy and Defense Across the Caucasus",
-   "Check Point profiles a group it calls Caspian Raven going after energy and defence organisations in the Caucasus.",
-   "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/"
-  ],
-  [
-   "2026-12-09",
-   "research",
-   "Check Point Research",
-   "Zero Trust Is Not Enough for AI Security: How Agents Fail Together",
-   "Check Point argues that chains of cooperating AI agents can fail together in ways per-agent zero-trust controls miss.",
-   "https://research.checkpoint.com/2026/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together/"
-  ],
-  [
-   "2026-12-09",
-   "gov",
-   "UK NCSC",
-   "Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
-   "The NCSC urges immediate mitigation of the exploited ASP.NET flaw CVE-2026-142748 (NemesIIS).",
-   "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"
   ],
   [
    "2026-12-05",
@@ -7480,7 +7721,7 @@
    "Poland",
    "Sekurak",
    "https://sekurak.pl/",
-   "Newest post 31 Dec (sponsored)"
+   "Newest post 31 Dec (sponsored); read OK at 06:05"
   ],
   [
    "Poland",
@@ -7492,7 +7733,7 @@
    "Poland",
    "Kapitan Hack",
    "https://kapitanhack.pl/",
-   "Newest post 30 Dec"
+   "Feed reader failed; homepage read, newest dated post 29 Dec"
   ],
   [
    "Poland",
@@ -7504,97 +7745,97 @@
    "Poland",
    "CERT Polska",
    "https://cert.pl/",
-   "Not reachable directly; newest known post 16 Dec"
+   "Copy read; newest post 16 Dec"
   ],
   [
    "Research",
    "Google Threat Intelligence (Mandiant)",
    "https://cloud.google.com/blog/topics/threat-intelligence",
-   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
+   "Not re-read in the 06:05 holiday run; earlier items kept"
   ],
   [
    "Research",
    "Google Project Zero",
    "https://projectzero.google/",
-   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 18 Dec"
+   "Not re-read in the 06:05 holiday run; newest known post 18 Dec"
   ],
   [
    "Research",
    "Google Security Blog",
    "https://blog.google/security/",
-   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
+   "Not re-read in the 06:05 holiday run; earlier items kept"
   ],
   [
    "Research",
    "Microsoft Threat Intelligence",
    "https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/",
-   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 23 Dec"
+   "Newest post 23 Dec"
   ],
   [
    "Research",
    "Cisco Talos",
    "https://blog.talosintelligence.com/",
-   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 17 Dec"
+   "Newest post 17 Dec"
   ],
   [
    "Research",
    "Palo Alto Unit 42",
    "https://unit42.paloaltonetworks.com/",
-   "Newest post 30 Dec (via BleepingComputer coverage)"
+   "Newest post 31 Dec"
   ],
   [
    "Research",
    "Check Point Research",
    "https://research.checkpoint.com/",
-   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 9 Dec"
+   "Not read directly; 31 Dec Check Point blog item via The Hacker News"
   ],
   [
    "Research",
    "Kaspersky Securelist",
    "https://securelist.com/",
-   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
+   "Not re-read in the 06:05 holiday run; earlier items kept"
   ],
   [
    "Research",
    "ESET Research",
    "https://www.eset.com/blog/en/research/",
-   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 17 Dec"
+   "Not re-read in the 06:05 holiday run; newest known post 17 Dec"
   ],
   [
    "Research",
    "Huntress",
    "https://www.huntress.com/blog",
-   "Not re-read in the 1 Jan 00:05 holiday run; newest research 29 Dec"
+   "Newest research 29 Dec"
   ],
   [
    "Research",
    "watchTowr Labs",
    "https://labs.watchtowr.com/",
-   "Not re-read in the 1 Jan 00:05 holiday run; newest known post 5 Nov"
+   "Not re-read in the 06:05 holiday run; newest known post 5 Nov"
   ],
   [
    "Research",
    "Rapid7",
    "https://www.rapid7.com/blog/",
-   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
+   "Not re-read in the 06:05 holiday run; earlier items kept"
   ],
   [
    "Research",
    "Dragos (OT/ICS)",
    "https://www.dragos.com/blog/",
-   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
+   "Not re-read in the 06:05 holiday run; earlier items kept"
   ],
   [
    "News",
    "BleepingComputer",
    "https://www.bleepingcomputer.com/",
-   "Newest item 31 Dec"
+   "Reader copy ends 31 Dec"
   ],
   [
    "News",
    "The Hacker News",
    "https://thehackernews.com/",
-   "Newest item 31 Dec"
+   "Feed copy stale (October); site items read up to 1 Jan"
   ],
   [
    "News",
@@ -7606,7 +7847,7 @@
    "News",
    "Dark Reading",
    "https://www.darkreading.com/",
-   "Not re-read in the 1 Jan 00:05 holiday run; newest known item 30 Dec"
+   "Newest item 31 Dec"
   ],
   [
    "News",
@@ -7630,7 +7871,7 @@
    "News",
    "Security Affairs",
    "https://securityaffairs.com/",
-   "Copy ends 30 Dec"
+   "Newest items 31 Dec"
   ],
   [
    "News",
@@ -7684,7 +7925,7 @@
    "News",
    "CyberBrief (daily)",
    "https://daily.cyberbrief.news/",
-   "Not re-read in the 1 Jan 00:05 holiday run; earlier items kept"
+   "Archive page loads by script and showed no briefs"
   ],
   [
    "Official",
@@ -7726,19 +7967,19 @@
    "Official",
    "FBI IC3 public service announcements",
    "https://www.ic3.gov/PSA",
-   "Not re-read in the 1 Jan 00:05 holiday run; newest PSA 17 Dec"
+   "Newest PSA 17 Dec"
   ],
   [
    "Official",
    "UK NCSC",
    "https://www.ncsc.gov.uk/",
-   "Newest item 16 Dec"
+   "Newest item 30 Dec"
   ],
   [
    "Official",
    "Canadian Centre for Cyber Security",
    "https://www.cyber.gc.ca/en/alerts-advisories",
-   "Newest items 30 Dec"
+   "Newest items 31 Dec"
   ]
  ]
 }

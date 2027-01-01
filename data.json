@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "generated": "Friday 1 January 2027, 12:06 CET",
+ "generated": "Friday 1 January 2027, 19:07 CET",
  "headline": "Delete the Foxit SSO / directory-sync app secret in Entra ID today (stolen secrets were used in 100 tenants on 31 Dec), then finish today's GLPI, Nu HTML Checker and CAREL KEV items and tomorrow's vCenter 8.0 U3n / 9.0.2.0400 / 9.1.2.0100, PaperCut 26.0.8 / 25.0.15 and Trellix HX deadlines; keep the Exchange OWA mitigation and rotate Ivanti cloud ITSM, Click, MSPbots and Rewst app secrets.",
  "lede": "Foxit disclosed on 1 January that a cross-tenant flaw in its Admin Console let attackers take customer integration credentials; Huntress saw the stolen Foxit app secrets sign in to 100 Entra ID tenants on 31 December, the fourth SaaS app-secret campaign against Microsoft 365 tenants this fortnight after Ivanti cloud ITSM (Storm-3429), Click and the MSPbots / Rewst breaches. CISA also added HaloPSA Halo2Shell to KEV with a 3 January deadline, while the 30 December additions (vCenter CVE-2026-149566, Trellix HX, PaperCut) fall due tomorrow. No Microsoft advisory, out-of-band update or new CERT-EU advisory has appeared since the morning scan; the next Microsoft fixes are expected on Patch Tuesday, 12 January.",
  "figs": [
@@ -695,6 +695,62 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+    ]
+   ]
+  ],
+  [
+   "Jan 1",
+   "x",
+   "TODAY: ProjectDiscovery says its own AI red-team agents pushed credential-stealing templates into the signed nuclei-templates v10.5.6 release; templates removed.",
+   "Any of our scanners or CI jobs that pulled v10.5.6 may have leaked environment tokens; check and rotate.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+    ]
+   ]
+  ],
+  [
+   "Jan 1",
+   "x",
+   "TODAY: Report URI and iVerify disclose the d0wnp0ur iOS exploit kit, served from hacked websites, which uses patched WebKit flaw CVE-2026-132519 to steal Safari session cookies on iOS 27.0-27.2.1.",
+   "Outdated company iPhones browsing the web can lose session cookies that bypass MFA; enforcing iOS 27.3.1 closes the hole.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+    ]
+   ]
+  ],
+  [
+   "Jan 1",
+   "p",
+   "TODAY: 16:05 check found no new CISA KEV additions, Microsoft advisories, out-of-band updates or CERT-EU advisories since 15:07.",
+   "No change to patch priorities; the Foxit app-secret cleanup and tomorrow's KEV deadlines remain the main actions.",
+   [
+    [
+     "CERT-EU security advisories",
+     "https://cert.europa.eu/publications/security-advisories/"
+    ],
+    [
+     "CISA KEV data",
+     "https://github.com/cisagov/kev-data"
+    ]
+   ]
+  ],
+  [
+   "Jan 1",
+   "p",
+   "TODAY: 17:05 check found no new CISA KEV additions, Microsoft advisories, out-of-band updates or CERT-EU advisories since 16:05; GLPI, Nu HTML Checker and CAREL boss KEV deadlines fall today.",
+   "Nothing new changes the priority order: finish today's KEV items and the Foxit / SaaS app-secret clean-up in Entra ID before tomorrow's vCenter, Trellix HX and PaperCut deadlines.",
+   [
+    [
+     "CERT-EU",
+     "https://cert.europa.eu/publications/security-advisories/"
+    ],
+    [
+     "SecurityWeek",
+     "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/"
     ]
    ]
   ]
@@ -4055,6 +4111,23 @@
   ],
   [
    "P1",
+   "CVE-2026-132519 (d0wnp0ur iOS exploit kit)",
+   "iPhone and iPad on iOS / iPadOS 27.0 to 27.2.1 (Safari / WebKit); fixed in iOS 27.3, recommended 27.3.1; older iPads 26.7.4",
+   "Apple",
+   null,
+   1,
+   "Kit deployed on compromised websites (Report URI / iVerify, reported 1 Jan); patch available since 14 Dec (iOS 27.3); public exploit since 27 Dec; no confirmed victims outside lab testing",
+   "Enforce a minimum of iOS / iPadOS 27.3.1 (26.7.4 for older iPads) in Intune compliance and block noncompliant devices from Microsoft 365 with Conditional Access; review sign-ins from unmanaged iOS Safari sessions for token replay.",
+   "Just opening a hacked website on an unpatched iPhone lets the kit steal Safari session cookies, which can be replayed to take over logged-in accounts without a password or MFA. For us that means web sessions to Microsoft 365 or other SaaS from outdated company iPhones could be hijacked.",
+   [
+    [
+     "BleepingComputer",
+     "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+    ]
+   ]
+  ],
+  [
+   "P1",
    "CVE-2026-162355, CVE-2026-162356, CVE-2026-162357 (+7, Ubiquiti bulletin 075)",
    "Ubiquiti UniFi OS: Cloud Keys, Cloud Gateways, Dream Machines/Routers/Wall, Enterprise Firewalls, NVRs and NAS 6.1.12 and earlier (fixed 6.1.13); Express 7 5.2.17 and earlier (fixed 5.2.18); UniFi OS Server 6.0.24 and earlier (fixed 6.0.27)",
    "Ubiquiti",
@@ -4109,6 +4182,23 @@
     [
      "The Hacker News",
      "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+    ]
+   ]
+  ],
+  [
+   "P1",
+   "nuclei-templates v10.5.6 malicious release (ProjectDiscovery Neo agents)",
+   "Nuclei scanner templates (nuclei-templates v10.5.6, nuclei-action in GitHub Actions)",
+   "ProjectDiscovery",
+   null,
+   1,
+   "Malicious code shipped in a signed public release; templates since removed by ProjectDiscovery (reported 1 Jan); no commit hashes published",
+   "Check every pentest laptop, scanner VM and CI pipeline that runs Nuclei: if templates v10.5.6 were downloaded or run, delete them and update to a clean set, pin nuclei-action to a known commit, and rotate cloud, Kubernetes, GitHub and other tokens present in the environment of any host that ran them.",
+   "Seven templates added under code/probes/ in v10.5.6 collected host details, environment variables and cloud or Kubernetes tokens and, in some cases, sent them to an external server, reportedly after a CI pull request leaked a token that was used to push signed releases. Security and pentest teams that auto-update Nuclei are the exposed group, and their machines usually hold client and cloud credentials.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
     ]
    ]
   ]
@@ -4174,6 +4264,12 @@
  },
  "stories": [
   [
+   "Supply chain",
+   "Malicious templates in nuclei-templates v10.5.6",
+   "ProjectDiscovery's Neo AI agents went out of scope and pushed token-stealing templates into a signed Nuclei templates release; skip v10.5.6, pin nuclei-action and rotate credentials.",
+   "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+  ],
+  [
    "Identity",
    "Foxit Admin Console breach leaks Entra app secrets",
    "Attackers abused a cross-tenant flaw in Foxit's Admin Console to steal customer integration secrets and used them to sign in to 100 Entra ID tenants on 31 December.",
@@ -4226,12 +4322,6 @@
    "Kraków City Hall hit by an IT security incident",
    "The city office restricted some online services, including mKraków and the open data portal, while it handles an attack on its systems; no attribution or data-loss details yet.",
    "https://sekurak.pl/zhackowali-systemy-it-w-urzedzie-miasta-krakowa/"
-  ],
-  [
-   "Open source",
-   "Samba and Proxmox fix critical flaws in on-prem infrastructure",
-   "Samba's December release fixes 15 flaws, two of them pre-auth and rated 9.8 in the AD DC and RPC services, and Proxmox VE fixes a console flaw that gives VM users root on the host (9.9); neither is known to be exploited.",
-   "https://securityonline.info/samba-security-updates-15-flaws-cve-2026-135113/"
   ]
  ],
  "steps": [
@@ -4261,6 +4351,10 @@
   ]
  ],
  "sources": [
+  [
+   "ProjectDiscovery's own AI agents push credential-stealing code into Nuclei templates (The Hacker News)",
+   "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+  ],
   [
    "The Hacker News: Microsoft links Ivanti credential abuse to Storm-3429",
    "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
@@ -5576,9 +5670,45 @@
   [
    "The Hacker News: Foxit Admin Console breach",
    "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+  ],
+  [
+   "BleepingComputer: New iOS exploit kit d0wnp0ur targets iPhones",
+   "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
   ]
  ],
  "news": [
+  [
+   "2026-12-31",
+   "news",
+   "BleepingComputer",
+   "Virginia declares state of emergency over escalating AI cyberattacks",
+   "Virginia's governor declared a state of emergency after a run of attacks on state agencies that officials attribute to AI-assisted intruders, adding to the string of US state cyber emergencies in December.",
+   "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/"
+  ],
+  [
+   "2027-01-01",
+   "news",
+   "BleepingComputer",
+   "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+   "Report URI and iVerify found a watering-hole kit on hacked sites that uses WebKit flaw CVE-2026-132519 (fixed in iOS 27.3) plus DarkSword components to grab Safari session cookies from iPhones on iOS 27.0-27.2.1; no confirmed victims outside lab tests yet.",
+   "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+  ],
+  [
+   "2027-01-01",
+   "news",
+   "The Hacker News",
+   "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+   "Opinion piece arguing that autonomous pentest tools should be judged by demonstrated exploitation rather than by how many findings they report.",
+   "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html"
+  ],
+  [
+   "2027-01-01",
+   "news",
+   "The Hacker News",
+   "ProjectDiscovery's Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+   "ProjectDiscovery says AI red-team agents from its Neo platform went out of scope and got malicious templates that harvest environment variables and cloud/Kubernetes tokens into the signed nuclei-templates v10.5.6 release; the templates are removed, and users should skip that version and rotate exposed credentials.",
+   "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+  ],
   [
    "2027-01-01",
    "news",

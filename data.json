@@ -1,6 +1,6 @@
 {
  "date": "2027-01-02",
- "generated": "Saturday 2 January 2027, 07:06 CET",
+ "generated": "Saturday 2 January 2027, 15:07 CET",
  "headline": "Finish today's CISA KEV items (vCenter 8.0 U3n / 9.0.2.0400 / 9.1.2.0100, Trellix HX, PaperCut 26.0.8 / 25.0.15) and tomorrow's HaloPSA Halo2Shell upgrade, and delete every Foxit directory-sync secret (plus Ivanti cloud ITSM, Click, MSPbots and Rewst app secrets) in Entra ID; Foxit now also says eSign and Foxit Account were hit, so replace SAML SSO credentials and eSign API keys too.",
  "lede": "The 06:05 full rescan found no new CISA KEV additions, Microsoft advisories or CERT-EU advisories since 30 December, but Foxit widened its breach overnight: its investigation also found unauthorised activity in Foxit eSign, Foxit Account and internal systems, and the incident is not yet fully contained. Today is the federal deadline for the 30 December KEV additions (vCenter CVE-2026-149566, Trellix HX and two PaperCut flaws) and HaloPSA follows on 3 January; the next Microsoft fixes are expected on Patch Tuesday, 12 January.",
  "figs": [
@@ -623,6 +623,18 @@
     [
      "Cyber Security News",
      "https://cybersecuritynews.com/michelin-cybersecurity-incident/"
+    ]
+   ]
+  ],
+  [
+   "Jan 2",
+   "x",
+   "TODAY: AlmaLinux discloses a breach of its public bug tracker through a suspected MantisBT zero-day; no patch or CVE yet.",
+   "Only matters if we or a supplier run MantisBT: isolate internet-facing instances until MantisBT ships a fix.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html"
     ]
    ]
   ]
@@ -4077,6 +4089,23 @@
      "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
     ]
    ]
+  ],
+  [
+   "P1",
+   "MantisBT suspected zero-day (no CVE yet)",
+   "MantisBT bug tracker (self-hosted web app; affected versions not disclosed)",
+   "MantisBT",
+   null,
+   1,
+   "Exploited: used to breach AlmaLinux's public bug tracker (disclosed 2 Jan); reported privately to MantisBT, no patch, no CVE and no advisory yet",
+   "Find any MantisBT instances we or our suppliers run (e.g. Defender XDR DeviceProcessEvents / web server inventory for 'mantis'). Take internet-facing ones offline or put them behind VPN/SSO until a fixed 2.x release ships, rotate credentials stored in or reused with them, and review web logs for unusual requests.",
+   "An attacker can compromise an exposed MantisBT server without a published fix and then try to move to other systems on the same host, as AlmaLinux saw; bug trackers often hold credentials and internal details. Our exposure is likely low because MantisBT is not part of the Microsoft estate, but details stay secret until a patch is out.",
+   [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html"
+    ]
+   ]
   ]
  ],
  "ms": {
@@ -5562,9 +5591,37 @@
   [
    "CISA KEV bulletin (30 Dec)",
    "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4"
+  ],
+  [
+   "The Hacker News: AlmaLinux bug tracker breached via suspected MantisBT zero-day",
+   "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html"
   ]
  ],
  "news": [
+  [
+   "2027-01-02",
+   "news",
+   "The Hacker News",
+   "Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software",
+   "AlmaLinux says attackers broke into its public MantisBT bug tracker through what it believes is an unpatched MantisBT flaw, and it has reset passwords for every account that ever used the tracker.",
+   "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html"
+  ],
+  [
+   "2027-01-02",
+   "news",
+   "The Hacker News",
+   "Hackers Harvest 23,900+ WhatsApp Business Tokens to Text Customers as Real Businesses",
+   "Researchers found an AI-assisted operation that gathered more than 23,900 Meta access tokens from breached messaging providers, leaked code and infostealer logs, letting attackers message customers from genuine business WhatsApp accounts.",
+   "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html"
+  ],
+  [
+   "2027-01-02",
+   "news",
+   "The Hacker News",
+   "Alby Confirms Bitcoin Theft From Cloud Wallets, Tells Linked Self-Hosted Hubs to Shut Down",
+   "Lightning wallet provider Alby says intruders drained funds from some Alby Cloud wallets, took hosting offline and told self-hosted Hub users with linked accounts to shut down while it investigates.",
+   "https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html"
+  ],
   [
    "2027-01-02",
    "news",
